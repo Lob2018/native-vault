@@ -29,10 +29,17 @@ Powered by the Foreign Function & Memory (FFM) API (**Project Panama**), this li
 
 > [!CAUTION]
 > OS key stores lack native isolation for cross-application keys:
-> * NativeVault prevents key collisions:
->   * **Windows & macOS**: concatenating the key with the namespace defined at instantiation.
->   * **Linux**: isolating keys using the namespace as a distinct schema name/attribute group.
+> * NativeVault prevents key collisions across platforms:
+>   * **Linux**: namespace as the `libsecret` schema name; key in the `key` attribute.
+>   * **macOS**: namespace as `kSecAttrService`; key in `kSecAttrAccount`.
+>   * **Windows**: namespace as prefix of `TargetName`; key as suffix of `TargetName` (`namespace.key`).
 > * **Reserved Keys**: Keys starting with **`__nv_`** are reserved for internal mechanisms (such as integrity checks) and throw an `IllegalArgumentException` if used.
+
+| OS | Namespace | Key |
+| :--- | :--- | :--- |
+| Linux | `libsecret` schema name | `key` attribute |
+| macOS | `kSecAttrService` | `kSecAttrAccount` |
+| Windows | `TargetName` prefix | `TargetName` suffix (`namespace.key`) |
 ```xml
 <dependency>
     <groupId>fr.softsf</groupId>

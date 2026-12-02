@@ -28,7 +28,6 @@ class AbstractVaultStrategyBoundaryITest {
     private static final String OS_NAME = System.getProperty("os.name").toLowerCase(Locale.ROOT);
     private static final boolean IS_WINDOWS = OS_NAME.contains("win");
     private static final boolean IS_MAC = OS_NAME.contains("mac");
-    private static final boolean IS_LINUX = OS_NAME.contains("lin");
 
     private NativeVault vault;
     private char[] maxKey;
@@ -46,7 +45,7 @@ class AbstractVaultStrategyBoundaryITest {
                 IS_WINDOWS
                         ? AbstractVaultStrategy.MAX_KEY_BYTE_SIZE / 2
                         : AbstractVaultStrategy.MAX_KEY_BYTE_SIZE;
-        int maxUserKeyLength = maxKeyChars - (IS_LINUX ? 0 : (namespace.length + 1));
+        int maxUserKeyLength = maxKeyChars - (IS_WINDOWS ? (namespace.length + 1) : 0);
 
         maxKey = new char[maxUserKeyLength];
         Arrays.fill(maxKey, 'k');

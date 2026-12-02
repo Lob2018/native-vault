@@ -16,7 +16,7 @@ import fr.softsf.vault.strategy.WindowsCredentialManagerStrategy;
 
 /**
  * Zero-JNI/JNA facade class managing native credential operations via the Project Panama Foreign
- * Function & Memory (FFM) API. Designed exclusively for active user session secret stores in
+ * Function &amp; Memory (FFM) API. Designed exclusively for active user session secret stores in
  * desktop applications, featuring strict memory hygiene via {@code char[]} buffers and dynamic
  * strategy detection.
  *
@@ -93,8 +93,18 @@ public final class NativeVault {
     /**
      * Initializes a new instance of the native vault facade with a custom namespace.
      *
-     * @param namespace the isolated namespace character array used as a schema name on Linux or a
-     *     TargetName prefix on Windows/macOS
+     * <p>The namespace is mapped per platform as follows:
+     *
+     * <ul>
+     *   <li>Linux: {@code libsecret} schema name (key stored in the {@code key} attribute)
+     *   <li>macOS: Keychain service name ({@code kSecAttrService}, with key stored in {@code
+     *       kSecAttrAccount})
+     *   <li>Windows: {@code TargetName} prefix ({@code namespace.key})
+     * </ul>
+     *
+     * @param namespace the isolated namespace character array used as a {@code libsecret} schema
+     *     name on Linux, {@code kSecAttrService} on macOS, or a {@code TargetName} prefix on
+     *     Windows
      * @throws IllegalArgumentException if {@code namespace} is null or empty
      * @throws NativeVaultException if the strategy integrity check fails
      * @throws UnsupportedOperationException if the operating system is not supported
@@ -137,8 +147,9 @@ public final class NativeVault {
     /**
      * Detects and returns the appropriate native vault strategy based on the operating system.
      *
-     * @param namespace the isolated namespace character array used as a schema name on Linux or a
-     *     TargetName prefix on Windows/macOS
+     * @param namespace the isolated namespace character array used as a {@code libsecret} schema
+     *     name on Linux, {@code kSecAttrService} on macOS, or a {@code TargetName} prefix on
+     *     Windows
      * @return the matching vault strategy
      * @throws IllegalArgumentException if {@code namespace} is null or empty
      * @throws UnsupportedOperationException if the operating system is not supported

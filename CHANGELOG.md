@@ -4,6 +4,10 @@
 ## Unreleased - 
 
 
+📚 docs Doxygen
+
+([492732668ed0b8e](https://github.com/Lob2018/native-vault/commit/492732668ed0b8eaecc63bdb4113bd56ae1f1123))
+
 🐛 fix CrossPlatformVaultLoader, AbstractVaultStrategy, LinuxKeyringStrategy, MacKeychainStrategy, WindowsCredentialManagerStrategy: Fix Linux namespace isolation and harden native calls
 CrossPlatformVaultLoader:
   - Add a Linker.Option varargs parameter forwarded to downcallHandle (firstVariadicArg, captureCallState)
