@@ -1,5 +1,9 @@
 <map id="fr.softsf.vault.strategy.MacKeychainStrategy.createDictionary" name="fr.softsf.vault.strategy.MacKeychainStrategy.createDictionary">
-<area shape="rect" id="Node000001" title="Creates a CoreFoundation dictionary from the provided keys and values arrays." alt="" coords="5,5,278,50"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a08fcacfd926372fcc5f26fcfbbb009e4" title="Validates that the provided Arena is not null." alt="" coords="326,5,581,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="278,25,313,28,308,28,278,30"/>
+<area shape="rect" id="Node000001" title="Creates a CoreFoundation dictionary from the provided keys and values arrays." alt="" coords="5,40,278,85"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="332,5,581,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="277,45,318,43,313,44,278,50"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6efa2e82d226ff809cd2c710ae625175" title="Checks that a CoreFoundation creation function returned an object." alt="" coords="326,75,587,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="278,75,313,81,307,81,278,80"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="635,75,883,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="588,94,622,97,616,97,588,100"/>
 </map>

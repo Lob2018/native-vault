@@ -107,12 +107,11 @@ $(function() {
 <div class="contents">
 <div class="textblock"><code>import java.lang.foreign.Arena;</code><br />
 <code>import java.lang.foreign.FunctionDescriptor;</code><br />
+<code>import java.lang.foreign.Linker;</code><br />
 <code>import java.lang.foreign.MemoryLayout;</code><br />
 <code>import java.lang.foreign.MemorySegment;</code><br />
 <code>import java.lang.foreign.ValueLayout;</code><br />
 <code>import java.lang.invoke.MethodHandle;</code><br />
-<code>import java.nio.ByteBuffer;</code><br />
-<code>import java.nio.CharBuffer;</code><br />
 <code>import java.nio.charset.StandardCharsets;</code><br />
 <code>import java.util.Optional;</code><br />
 <code>import fr.softsf.vault.exception.NativeVaultException;</code><br />
@@ -127,7 +126,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:fr_2Esoftsf_2Evault_2Estrategy_2ELinuxKeyringStrategy" id="r_fr_2Esoftsf_2Evault_2Estrategy_2ELinuxKeyringStrategy"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html">fr.softsf.vault.strategy.LinuxKeyringStrategy</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with proper memory cleanup, safe null-terminated string scanning, and heap memory hygiene.  <a href="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with GError reporting, variadic-aware downcalls, libsecret secure memory release and heap memory hygiene.  <a href="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Packages</h2></td></tr>

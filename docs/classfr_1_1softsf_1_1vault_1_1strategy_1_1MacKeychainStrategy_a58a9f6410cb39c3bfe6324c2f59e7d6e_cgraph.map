@@ -1,0 +1,7 @@
+<map id="fr.softsf.vault.strategy.MacKeychainStrategy.releaseAll" name="fr.softsf.vault.strategy.MacKeychainStrategy.releaseAll">
+<area shape="rect" id="Node000001" title="Releases the tracked CoreFoundation objects (CFRelease), whatever happened before." alt="" coords="5,5,235,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a0a36af77c25803c7d3e3d3d03e97267d" title="Calls CFRelease to release a CoreFoundation object." alt="" coords="283,5,511,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,25,270,28,265,28,235,30"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="559,5,808,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="511,25,546,28,541,28,511,30"/>
+</map>

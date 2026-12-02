@@ -1,0 +1,11 @@
+<map id="fr.softsf.vault.strategy.MacKeychainStrategy.MacKeychainStrategy" name="fr.softsf.vault.strategy.MacKeychainStrategy.MacKeychainStrategy">
+<area shape="rect" id="Node000001" title="Initializes a new instance of the MacKeychainStrategy with a custom namespace." alt="" coords="5,44,256,106"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="304,52,546,97"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,72,291,74,285,75,256,77"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="614,5,832,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="546,56,601,52,596,53,547,62"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="594,91,851,136"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="547,88,581,95,576,95,547,93"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="899,14,1096,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="832,34,886,36,881,36,832,39"/>
+</map>

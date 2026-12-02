@@ -1,7 +1,11 @@
 var searchData=
 [
-  ['validatearena_0',['validateArena',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a08fcacfd926372fcc5f26fcfbbb009e4',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
-  ['validatedatasize_1',['validateDataSize',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa',1,'fr::softsf::vault::strategy::AbstractVaultStrategy']]],
-  ['validatekey_2',['validateKey',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623',1,'fr::softsf::vault::strategy::AbstractVaultStrategy']]],
-  ['validatesecret_3',['validateSecret',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a8d4ad2ef26310f0e005024bdf1b256a8',1,'fr::softsf::vault::strategy::AbstractVaultStrategy']]]
+  ['secitemadd_0',['secItemAdd',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a78b36d0c1d67d38e1a48770e20ed3e44',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
+  ['secitemcopymatching_1',['secItemCopyMatching',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6314f290a60ad5ca44593f7f5535db8d',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
+  ['secitemdelete_2',['secItemDelete',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#aec520c2187264c5522bed17f2741a0bb',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
+  ['secitemupdate_3',['secItemUpdate',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a42761df9e21fb5d73ea29e77b8d701c1',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
+  ['setallowreservedkeysfortest_4',['setAllowReservedKeysForTest',['../classfr_1_1softsf_1_1vault_1_1NativeVault.html#a07f3726b34e5ec168ef5a009d9fae0b8',1,'fr::softsf::vault::NativeVault']]],
+  ['setsecret_5',['setSecret',['../classfr_1_1softsf_1_1vault_1_1NativeVault.html#ae8e94d0dcf1d55a0072197025e127972',1,'fr::softsf::vault::NativeVault']]],
+  ['setup_6',['setUp',['../classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#a83d5dd4f2de63ca28b79473d69498b1c',1,'fr.softsf.vault.NativeVaultITest.setUp()'],['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a2f14cc5b2618446f4b3a83c7ccb09ded',1,'fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.setUp()']]],
+  ['store_7',['store',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af05331da149ba9e778224fa87e536223',1,'fr.softsf.vault.strategy.LinuxKeyringStrategy.store()'],['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#adc566c61a21820c55f139965e9a5faf8',1,'fr.softsf.vault.strategy.MacKeychainStrategy.store()'],['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a15217f263bff77cbc489f884248e7863',1,'fr.softsf.vault.strategy.AbstractVaultStrategy.store()'],['../classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html#aaeaaf1eb0b4b2b15a8fba88765ae02b3',1,'fr.softsf.vault.strategy.WindowsCredentialManagerStrategy.store()']]]
 ];

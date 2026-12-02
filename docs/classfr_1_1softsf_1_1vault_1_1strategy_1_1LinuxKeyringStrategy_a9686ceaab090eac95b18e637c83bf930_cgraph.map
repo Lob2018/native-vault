@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.LinuxKeyringStrategy.throwIfError" name="fr.softsf.vault.strategy.LinuxKeyringStrategy.throwIfError">
+<area shape="rect" id="Node000001" title="Throws a NativeVaultException carrying the GLib message when libsecret filled the GError out paramete..." alt="" coords="5,5,245,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af76fa6000ac7e14463766d3a9c2a293c" title="Frees a GLib GError with g_error_free." alt="" coords="293,5,522,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="245,25,280,28,274,28,245,30"/>
+</map>

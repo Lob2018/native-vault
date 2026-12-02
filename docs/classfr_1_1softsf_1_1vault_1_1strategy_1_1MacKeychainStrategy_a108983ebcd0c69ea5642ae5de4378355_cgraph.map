@@ -1,7 +1,18 @@
 <map id="fr.softsf.vault.strategy.MacKeychainStrategy.createCFString" name="fr.softsf.vault.strategy.MacKeychainStrategy.createCFString">
-<area shape="rect" id="Node000001" title="Creates a CoreFoundation string segment from the given character data." alt="" coords="5,40,265,85"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a7d2c817b7ac15769804eef7329743bad" title="Encodes character data into UTF&#45;8 format using a ByteBuffer wrapper." alt="" coords="321,5,560,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,45,308,42,303,44,266,50"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a08fcacfd926372fcc5f26fcfbbb009e4" title="Validates that the provided Arena is not null." alt="" coords="313,75,568,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="265,74,300,81,295,81,265,80"/>
+<area shape="rect" id="Node000001" title="Creates a CoreFoundation string from the given character data (CoreFoundation copies it)." alt="" coords="5,152,265,197"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a8b520604446cb2e7eb0b1ced98fee694" title="Allocates a segment holding the encoded data followed by a NUL terminator (one zero byte,..." alt="" coords="335,32,552,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="191,149,312,102,333,97,328,100,314,108,194,154"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="319,117,568,162"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="264,157,306,155,301,156,266,162"/>
+<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6efa2e82d226ff809cd2c710ae625175" title="Checks that a CoreFoundation creation function returned an object." alt="" coords="313,187,574,231"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="265,186,300,192,295,193,265,192"/>
+<area shape="rect" id="Node000008" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a616807be3fb16da61f893b8344accd6d" title="Overwrites the specified memory segment with zeros to ensure security." alt="" coords="337,256,550,301"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="191,195,314,241,339,251,334,251,312,246,190,200"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ab5fc6149020bf8167eb403a5c6418371" title="Validates the arguments shared by the allocation helpers, then encodes the characters." alt="" coords="622,5,889,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="552,48,609,43,604,45,553,53"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="658,75,854,119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="552,72,645,84,640,85,553,77"/>
+<area shape="rect" id="Node000007" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="632,221,880,266"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="575,221,619,228,614,228,575,226"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="550,264,613,259,619,259,550,269"/>
 </map>

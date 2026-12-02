@@ -4,6 +4,63 @@
 ## Unreleased - 
 
 
+🐛 fix CrossPlatformVaultLoader, AbstractVaultStrategy, LinuxKeyringStrategy, MacKeychainStrategy, WindowsCredentialManagerStrategy: Fix Linux namespace isolation and harden native calls
+CrossPlatformVaultLoader:
+  - Add a Linker.Option varargs parameter forwarded to downcallHandle (firstVariadicArg, captureCallState)
+  - Throw a clear UnsatisfiedLinkError with the original cause when a native library cannot be opened
+  - Add Javadoc
+AbstractVaultStrategy:
+  - Add validateName to reject null, empty and NUL-containing names, and call it from validateKey
+  - Add allocateTerminated to append the NUL terminator (1 byte, or 2 for UTF-16) to native strings
+  - Add isNullPointer, wipe and decodeToChars helpers (exact-size decoding, heap buffers wiped)
+  - Wipe the temporary encoded buffer in allocateSegment and validateDataSize
+  - Add nativeFailure to convert Throwable from method handles into NativeVaultException (Errors rethrown)
+  - Replace the catch and rethrow in concatNamespaceAndKey with a finally that wipes the array on failure
+  - Add Javadoc
+LinuxKeyringStrategy:
+  - Fix namespace isolation: keep the schema name intact and NUL-terminated instead of zero-filling it
+  - Hold the schema in a GC-managed Arena.ofAuto instead of a shared arena
+  - Fix the SecretSchema layout with the reserved int and its padding
+  - Read gboolean as a 32-bit int
+  - Declare store, lookup and clear as variadic with Linker.Option.firstVariadicArg (6, 3 and 3)
+  - Pass a GError out parameter and throw NativeVaultException with the libsecret message instead of ignoring errors
+  - Release returned passwords with secret_password_free instead of g_free
+  - Use allocateTerminated for keys and secrets, and decode secrets into an exact-size array
+  - Fail explicitly when a native secret is not NUL-terminated within bounds
+  - Remove throws Throwable from private helpers
+  - Add constants for the label, GError message offset and maximum message size
+  - Add Javadoc
+MacKeychainStrategy:
+  - Change the item layout: the namespace is stored in kSecAttrService and the key in kSecAttrAccount, so items stored with the previous layout are no longer found
+  - Pass the addresses of the kCFTypeDictionary key and value callbacks instead of values read from them
+  - Report OSStatus errors, with errSecItemNotFound mapped to empty or false
+  - Throw NativeVaultException when SecItemAdd or SecItemUpdate fails instead of returning false
+  - Release every CoreFoundation object in a finally, attaching release failures as suppressed exceptions
+  - Decode secrets directly from native memory into an exact-size array
+  - Wrap each method handle call in a small helper and remove throws Throwable
+  - Add constants ERR_SEC_DUPLICATE_ITEM and ERR_SEC_ITEM_NOT_FOUND
+  - Add Javadoc
+WindowsCredentialManagerStrategy:
+  - Use allocateTerminated for the UTF-16 TargetName
+  - Pass the secret segment directly as credential blob and remove the extra copy
+  - Capture GetLastError with Linker.Option.captureCallState on CredWriteW, CredReadW and CredDeleteW
+  - Treat ERROR_NOT_FOUND (1168) as empty or false and throw NativeVaultException with the Win32 code otherwise
+  - Throw NativeVaultException when store fails instead of returning false
+  - Decode secrets into an exact-size array and guard the maximum blob size
+  - Wrap method handle calls and remove throws Throwable from private helpers
+  - Add constants ERROR_NOT_FOUND and CAPTURE_LAYOUT
+  - Add Javadoc
+- Tests pass.
+
+([319963dc1be711a](https://github.com/Lob2018/native-vault/commit/319963dc1be711a713835595ded7ac45648c722d))
+
+🐛 fix CrossPlatformVaultLoader, WindowsCredentialManagerStrategy: Fix native library loading and enhance error handling
+-CrossPlatformVaultLoader : Add support for resolving and loading the Kernel32 system library.
+-WindowsCredentialManagerStrategy : Implement allocateWideString for proper UTF-16LE null-terminated native strings and integrate GetLastError diagnostics on CredWriteW failures.
+-Tests pass.
+
+([8169de38a69a5c4](https://github.com/Lob2018/native-vault/commit/8169de38a69a5c42d5e3c9df6f8658bfacab1a0a))
+
 📚 docs Doxygen with updated UML class diagram
 
 ([14f5fd6f81aaa5a](https://github.com/Lob2018/native-vault/commit/14f5fd6f81aaa5a2b4c1741d5f612f8e37e1f3f9))

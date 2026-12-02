@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.MacKeychainStrategy.secItemDelete" name="fr.softsf.vault.strategy.MacKeychainStrategy.secItemDelete">
+<area shape="rect" id="Node000001" title="Calls SecItemDelete to remove the Keychain items matching a query." alt="" coords="5,5,265,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="313,5,562,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="265,25,299,28,294,28,265,30"/>
+</map>

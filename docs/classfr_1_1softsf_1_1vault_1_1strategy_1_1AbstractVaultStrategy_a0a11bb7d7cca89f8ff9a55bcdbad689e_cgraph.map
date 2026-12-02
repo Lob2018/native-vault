@@ -1,0 +1,7 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategy.allocateSegment" name="fr.softsf.vault.strategy.AbstractVaultStrategy.allocateSegment">
+<area shape="rect" id="Node000001" title="Allocates and populates a memory segment for the given character data." alt="" coords="5,32,223,93"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ab5fc6149020bf8167eb403a5c6418371" title="Validates the arguments shared by the allocation helpers, then encodes the characters." alt="" coords="271,5,538,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,47,258,45,252,46,224,52"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="306,75,502,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,73,293,83,288,84,223,78"/>
+</map>

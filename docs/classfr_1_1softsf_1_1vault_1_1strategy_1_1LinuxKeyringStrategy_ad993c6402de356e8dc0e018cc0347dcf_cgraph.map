@@ -1,6 +1,7 @@
 <map id="fr.softsf.vault.strategy.LinuxKeyringStrategy.delete" name="fr.softsf.vault.strategy.LinuxKeyringStrategy.delete">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,29,209,69"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a9af02b8d6b95ef402b5e7a7ab4446843" title="Allocates and populates a memory segment for the given key using the provided arena." alt="" coords="257,29,501,69"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,47,244,47,244,52,209,52"/>
-<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="329,30,326,20,334,10,352,5,379,3,411,5,428,13,426,18,410,11,379,8,353,10,337,15,331,21,334,28"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,209,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a9686ceaab090eac95b18e637c83bf930" title="Throws a NativeVaultException carrying the GLib message when libsecret filled the GError out paramete..." alt="" coords="257,5,496,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,25,244,27,238,28,209,30"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af76fa6000ac7e14463766d3a9c2a293c" title="Frees a GLib GError with g_error_free." alt="" coords="544,5,773,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="496,25,531,28,526,28,496,30"/>
 </map>

@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['linuxkeyringstrategy_0',['LinuxKeyringStrategy',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#ab1e1b9a7c246bff1469f472dfff24963',1,'fr::softsf::vault::strategy::LinuxKeyringStrategy']]],
-  ['loadnativefunction_1',['loadNativeFunction',['../classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#a3f149a0566540c2cacf5ffbdfa37d6d5',1,'fr::softsf::vault::internal::CrossPlatformVaultLoader']]]
+  ['identityquery_0',['identityQuery',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6f52ac10be449e6bda08f49be626f920',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
+  ['isnullpointer_1',['isNullPointer',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39',1,'fr::softsf::vault::strategy::AbstractVaultStrategy']]]
 ];

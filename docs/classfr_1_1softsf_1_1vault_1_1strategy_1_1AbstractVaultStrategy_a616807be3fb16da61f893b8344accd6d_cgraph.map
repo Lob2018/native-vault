@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategy.zeroFill" name="fr.softsf.vault.strategy.AbstractVaultStrategy.zeroFill">
+<area shape="rect" id="Node000001" title="Overwrites the specified memory segment with zeros to ensure security." alt="" coords="5,5,218,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="266,5,514,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="218,25,253,28,247,28,218,30"/>
+</map>

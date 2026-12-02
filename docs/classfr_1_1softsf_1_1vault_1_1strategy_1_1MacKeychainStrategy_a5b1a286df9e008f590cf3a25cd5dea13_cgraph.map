@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.MacKeychainStrategy.cfDataLength" name="fr.softsf.vault.strategy.MacKeychainStrategy.cfDataLength">
+<area shape="rect" id="Node000001" title="Calls CFDataGetLength to get the size of a CoreFoundation data object." alt="" coords="5,5,257,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="305,5,554,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="257,25,292,28,287,28,257,30"/>
+</map>

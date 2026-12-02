@@ -1,0 +1,11 @@
+<map id="fr.softsf.vault.strategy.LinuxKeyringStrategy.retrieve" name="fr.softsf.vault.strategy.LinuxKeyringStrategy.retrieve">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,40,219,85"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a3dd9f8b408dc38eceb329630b39fca6e" title="Returns the length in bytes of a NUL&#45;terminated native string, without the terminator." alt="" coords="267,5,518,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,47,254,44,249,46,220,52"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a7f217c31b8efc28e420a954d58b0b8a2" title="Looks up a password in the Secret Service with secret_password_lookup_sync, using the strategy&#39;s sche..." alt="" coords="290,75,495,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="219,73,277,82,271,83,219,78"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a9686ceaab090eac95b18e637c83bf930" title="Throws a NativeVaultException carrying the GLib message when libsecret filled the GError out paramete..." alt="" coords="566,75,805,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="495,94,554,97,548,97,495,100"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af76fa6000ac7e14463766d3a9c2a293c" title="Frees a GLib GError with g_error_free." alt="" coords="853,75,1083,119"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="806,94,840,97,835,97,806,100"/>
+</map>

@@ -6,4 +6,6 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,119,259,121,254,122,225,124"/>
 <area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="293,176,512,238"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="221,150,284,171,279,171,221,156"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="581,184,777,229"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="512,204,568,207,563,207,512,209"/>
 </map>

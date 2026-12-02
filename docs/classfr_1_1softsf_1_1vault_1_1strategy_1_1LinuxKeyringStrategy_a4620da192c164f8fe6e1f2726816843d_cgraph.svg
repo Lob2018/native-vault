@@ -69,7 +69,7 @@ var sectionId = 'dynsection-2';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#a3f149a0566540c2cacf5ffbdfa37d6d5" target="_top" xlink:title="Loads a native function handle from a given library and function name.">
+<g id="a_Node000002"><a xlink:href="classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#a05242508acb48b5867e222aa4d0b8936" target="_top" xlink:title="Loads a native function handle from a given library and function name.">
 <polygon fill="white" stroke="#666666" points="386.75,-46.25 188.5,-46.25 188.5,0 386.75,0 386.75,-46.25"/>
 <text xml:space="preserve" text-anchor="start" x="196.5" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.internal.</text>
 <text xml:space="preserve" text-anchor="start" x="196.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">CrossPlatformVaultLoader.loadNative</text>

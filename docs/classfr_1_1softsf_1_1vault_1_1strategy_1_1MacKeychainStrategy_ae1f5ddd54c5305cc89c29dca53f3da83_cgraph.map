@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.MacKeychainStrategy.track" name="fr.softsf.vault.strategy.MacKeychainStrategy.track">
+<area shape="rect" id="Node000001" title="Registers a CoreFoundation object so that it is released once the operation ends, and returns it unch..." alt="" coords="5,5,203,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="251,5,499,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,25,238,27,232,28,203,30"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.MacKeychainStrategy.secItemAdd" name="fr.softsf.vault.strategy.MacKeychainStrategy.secItemAdd">
+<area shape="rect" id="Node000001" title="Calls SecItemAdd to add a new item to the Keychain." alt="" coords="5,5,247,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="295,5,544,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="247,25,282,28,276,28,247,30"/>
+</map>

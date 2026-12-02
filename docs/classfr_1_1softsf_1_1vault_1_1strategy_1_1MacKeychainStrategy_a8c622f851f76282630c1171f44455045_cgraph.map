@@ -1,7 +1,15 @@
 <map id="fr.softsf.vault.strategy.MacKeychainStrategy.[static initializer]" name="fr.softsf.vault.strategy.MacKeychainStrategy.[static initializer]">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,211,67"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#a3f149a0566540c2cacf5ffbdfa37d6d5" title="Loads a native function handle from a given library and function name." alt="" coords="259,5,523,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,34,246,36,241,36,211,39"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#aeed3e009ec172bcb4d9879fe723f7de8" title="Resolves and returns the appropriate symbol lookup instance based on the library name." alt="" coords="571,5,812,67"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="523,34,558,36,552,36,523,39"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,36,211,97"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a4bc3f5ae06eca538bbf77dac77bc8be5" title="Reads an exported Security / CoreFoundation constant." alt="" coords="281,5,501,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="211,50,268,44,263,46,212,55"/>
+<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#a05242508acb48b5867e222aa4d0b8936" title="Loads a native function handle from a given library and function name." alt="" coords="259,74,523,136"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="211,78,246,85,241,85,211,83"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a7f217c31b8efc28e420a954d58b0b8a2" title="Looks up a password in the Secret Service with secret_password_lookup_sync, using the strategy&#39;s sche..." alt="" coords="589,5,794,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="501,25,576,27,570,28,502,30"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a9686ceaab090eac95b18e637c83bf930" title="Throws a NativeVaultException carrying the GLib message when libsecret filled the GError out paramete..." alt="" coords="860,5,1100,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="795,25,847,27,842,28,795,30"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af76fa6000ac7e14463766d3a9c2a293c" title="Frees a GLib GError with g_error_free." alt="" coords="1148,5,1377,50"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1100,25,1135,28,1129,28,1100,30"/>
+<area shape="rect" id="Node000007" href="$classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#aeed3e009ec172bcb4d9879fe723f7de8" title="Resolves and returns the appropriate symbol lookup instance based on the library name." alt="" coords="571,74,812,136"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="523,102,558,105,552,105,523,108"/>
 </map>

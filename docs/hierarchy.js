@@ -5,6 +5,7 @@ var hierarchy =
     [ "Exception", null, [
       [ "fr.softsf.vault.exception.NativeVaultException", "classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html", null ]
     ] ],
+    [ "fr.softsf.vault.strategy.MacKeychainStrategy.KeychainTask&lt; T &gt;", "interfacefr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy_1_1KeychainTask.html", null ],
     [ "fr.softsf.vault.strategy.LinuxKeyringStrategy", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html", [
       [ "fr.softsf.vault.strategy.AbstractVaultStrategy", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html", [
         [ "fr.softsf.vault.strategy.MacKeychainStrategy", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html", null ]

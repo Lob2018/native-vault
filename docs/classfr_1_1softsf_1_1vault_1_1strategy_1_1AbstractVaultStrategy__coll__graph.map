@@ -1,9 +1,9 @@
 <map id="fr.softsf.vault.strategy.AbstractVaultStrategy" name="fr.softsf.vault.strategy.AbstractVaultStrategy">
-<area shape="rect" id="Node000001" title="Sealed polymorphic strategy interface defining OS&#45;native credential store contracts using character a..." alt="" coords="318,845,586,1621"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,357,288,446"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,457,320,866,315,867,167,462"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html" title="Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with proper memory ..." alt="" coords="312,62,592,741"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="453,753,455,846,449,845,451,758"/>
-<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html" title="Windows Credential Manager implementation of the VaultStrategy interface utilizing the FFM API with p..." alt="" coords="616,5,936,797"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="618,809,589,889,584,887,615,814"/>
+<area shape="rect" id="Node000001" title="Sealed polymorphic strategy interface defining OS&#45;native credential store contracts using character a..." alt="" coords="318,1155,586,2330"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,511,288,601"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,613,320,1220,315,1220,161,618"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html" title="Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with GError reporti..." alt="" coords="312,42,592,1070"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="453,1082,455,1155,449,1155,451,1088"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html" title="Windows Credential Manager implementation of the VaultStrategy interface utilizing the FFM API with N..." alt="" coords="616,5,936,1107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="623,1119,589,1251,584,1249,621,1123"/>
 </map>
