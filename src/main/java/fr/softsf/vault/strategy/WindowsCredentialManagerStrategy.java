@@ -8,15 +8,14 @@ package fr.softsf.vault.strategy;
 import java.lang.foreign.Arena;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.GroupLayout;
+import java.lang.foreign.Linker;
 import java.lang.foreign.MemoryLayout;
 import java.lang.foreign.MemorySegment;
+import java.lang.foreign.StructLayout;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.VarHandle;
-import java.nio.ByteBuffer;
-import java.nio.CharBuffer;
 import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
 import java.util.Optional;
 
 import fr.softsf.vault.exception.NativeVaultException;
@@ -24,7 +23,9 @@ import fr.softsf.vault.internal.CrossPlatformVaultLoader;
 
 /**
  * Windows Credential Manager implementation of the VaultStrategy interface utilizing the FFM API
- * with proper segment reinterpretation, record mapping, and error handling.
+ * with NUL-terminated wide strings, {@code GetLastError} reporting and heap memory hygiene.
+ *
+ * <p>The credential TargetName is {@code namespace + "." + key}.
  *
  * @see <a href="https://learn.microsoft.com/en-us/windows/win32/api/wincred/">Wincred.h Win32 API
  *     Reference</a>
@@ -33,9 +34,9 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
     private static final String LIB_NAME = "Advapi32";
     private static final int CRED_TYPE_GENERIC = 1;
     private static final int CRED_PERSIST_LOCAL_MACHINE = 2;
-    public static final String CREDENTIAL_BLOB_SIZE = "CredentialBlobSize";
-    public static final String CREDENTIAL_BLOB = "CredentialBlob";
-    private static final MethodHandle GET_LAST_ERROR_HANDLE;
+    private static final int ERROR_NOT_FOUND = 1168;
+    private static final String CREDENTIAL_BLOB_SIZE = "CredentialBlobSize";
+    private static final String CREDENTIAL_BLOB = "CredentialBlob";
     private static final GroupLayout CREDENTIAL_LAYOUT =
             MemoryLayout.structLayout(
                     ValueLayout.JAVA_INT.withName("Flags"),
@@ -51,6 +52,13 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
                     ValueLayout.ADDRESS.withName("Attributes"),
                     ValueLayout.ADDRESS.withName("TargetAlias"),
                     ValueLayout.ADDRESS.withName("UserName"));
+
+    /** Layout of the call state captured by the linker (holds the GetLastError value). */
+    private static final StructLayout CAPTURE_LAYOUT = Linker.Option.captureStateLayout();
+
+    public static final String GET_LAST_ERROR = "GetLastError";
+    private static final long LAST_ERROR_OFFSET =
+            CAPTURE_LAYOUT.byteOffset(MemoryLayout.PathElement.groupElement(GET_LAST_ERROR));
 
     /** Represents a mapped view of the native Windows CREDENTIAL structure. */
     private record NativeCredentialRecord(
@@ -111,6 +119,8 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
 
     static {
         try {
+            // The three Cred* calls capture GetLastError: their handles take the capture segment
+            // as a leading parameter.
             WRITE_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_NAME,
@@ -118,7 +128,8 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
                             FunctionDescriptor.of(
                                     ValueLayout.JAVA_INT,
                                     ValueLayout.ADDRESS,
-                                    ValueLayout.JAVA_INT));
+                                    ValueLayout.JAVA_INT),
+                            Linker.Option.captureCallState(GET_LAST_ERROR));
             READ_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_NAME,
@@ -128,7 +139,8 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
                                     ValueLayout.ADDRESS,
                                     ValueLayout.JAVA_INT,
                                     ValueLayout.JAVA_INT,
-                                    ValueLayout.ADDRESS));
+                                    ValueLayout.ADDRESS),
+                            Linker.Option.captureCallState(GET_LAST_ERROR));
             DELETE_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_NAME,
@@ -137,15 +149,11 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
                                     ValueLayout.JAVA_INT,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.JAVA_INT,
-                                    ValueLayout.JAVA_INT));
+                                    ValueLayout.JAVA_INT),
+                            Linker.Option.captureCallState(GET_LAST_ERROR));
             CRED_FREE_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_NAME, "CredFree", FunctionDescriptor.ofVoid(ValueLayout.ADDRESS));
-            GET_LAST_ERROR_HANDLE =
-                    CrossPlatformVaultLoader.loadNativeFunction(
-                            "Kernel32",
-                            "GetLastError",
-                            FunctionDescriptor.of(ValueLayout.JAVA_INT));
         } catch (Throwable t) { // NOSONAR
             if (t instanceof Error error) {
                 throw error;
@@ -160,39 +168,36 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
      *
      * @param namespace the isolated namespace character array used as a TargetName prefix for
      *     Windows credentials
-     * @throws IllegalArgumentException if {@code namespace} is null or empty
+     * @throws IllegalArgumentException if {@code namespace} is null, empty, contains NUL or is too
+     *     long
      */
     public WindowsCredentialManagerStrategy(char[] namespace) {
-        if (namespace == null || namespace.length == 0) {
-            throw new IllegalArgumentException("Namespace cannot be null or empty");
-        }
+        validateKey(namespace);
         this.namespace = namespace.clone();
     }
 
     /**
-     * Allocates a null-terminated UTF-16LE string for Win32 LPWSTR parameters.
+     * Reads the Win32 error code captured by the linker right after a native call.
      *
-     * @param arena the allocation arena
-     * @param data the character data to encode
-     * @return the allocated memory segment
+     * <p>The value must be read from the capture segment passed to that very call: calling {@code
+     * GetLastError} later could return a value overwritten in the meantime by the JVM.
+     *
+     * @param capture the call-state segment filled by the call ({@code CAPTURE_LAYOUT})
+     * @return the {@code GetLastError} value at the time of the call
      */
-    private static MemorySegment allocateWideString(Arena arena, char[] data) {
-        if (arena == null) {
-            throw new IllegalArgumentException("Arena cannot be null");
-        }
-        if (data == null || data.length == 0) {
-            throw new IllegalArgumentException("Data cannot be null or empty");
-        }
-        char[] terminated = Arrays.copyOf(data, data.length + 1);
-        ByteBuffer byteBuffer = StandardCharsets.UTF_16LE.encode(CharBuffer.wrap(terminated));
-        MemorySegment segment = arena.allocate(byteBuffer.remaining());
-        segment.copyFrom(MemorySegment.ofBuffer(byteBuffer));
-        byteBuffer.position(0);
-        while (byteBuffer.hasRemaining()) {
-            byteBuffer.put((byte) 0);
-        }
-        Arrays.fill(terminated, '\0');
-        return segment;
+    private static int lastError(MemorySegment capture) {
+        return capture.get(ValueLayout.JAVA_INT, LAST_ERROR_OFFSET);
+    }
+
+    /**
+     * Builds the exception reporting a failed Credential Manager call.
+     *
+     * @param function the name of the native function that failed
+     * @param code the Win32 error code reported by {@code GetLastError}
+     * @return the exception to throw, carrying the function name and the error code
+     */
+    private static NativeVaultException win32Error(String function, int code) {
+        return new NativeVaultException(function + " failed with Win32 error " + code, null);
     }
 
     @Override
@@ -201,27 +206,25 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
         validateSecret(secret);
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment targetNameSegment = null;
-            MemorySegment credentialSegment;
             MemorySegment secretSeg = null;
-            MemorySegment nativePassword = null;
             char[] namespacedKey = null;
             try {
                 namespacedKey = concatNamespaceAndKey(namespace, key);
-                targetNameSegment = allocateWideString(arena, namespacedKey);
-                credentialSegment = arena.allocate(CREDENTIAL_LAYOUT);
+                // TargetName is a wide C string: it MUST be NUL-terminated (2 bytes).
+                targetNameSegment =
+                        allocateTerminated(arena, namespacedKey, StandardCharsets.UTF_16LE);
+                // The blob is a sized binary buffer: no terminator, and CredWrite copies it.
+                secretSeg = allocateSegment(arena, secret, StandardCharsets.UTF_16LE);
+                MemorySegment credentialSegment = arena.allocate(CREDENTIAL_LAYOUT);
                 NativeCredentialRecord.FLAGS_HANDLE.set(credentialSegment, 0L, 0);
                 NativeCredentialRecord.TYPE_HANDLE.set(credentialSegment, 0L, CRED_TYPE_GENERIC);
                 NativeCredentialRecord.TARGET_NAME_HANDLE.set(
                         credentialSegment, 0L, targetNameSegment);
                 NativeCredentialRecord.COMMENT_HANDLE.set(
                         credentialSegment, 0L, MemorySegment.NULL);
-                secretSeg = allocateSegment(arena, secret, StandardCharsets.UTF_16LE);
-                long secretBytesSize = secretSeg.byteSize();
-                nativePassword = arena.allocate(secretBytesSize);
-                nativePassword.copyFrom(secretSeg);
                 NativeCredentialRecord.BLOB_SIZE_HANDLE.set(
-                        credentialSegment, 0L, (int) secretBytesSize);
-                NativeCredentialRecord.BLOB_HANDLE.set(credentialSegment, 0L, nativePassword);
+                        credentialSegment, 0L, (int) secretSeg.byteSize());
+                NativeCredentialRecord.BLOB_HANDLE.set(credentialSegment, 0L, secretSeg);
                 NativeCredentialRecord.PERSIST_HANDLE.set(
                         credentialSegment, 0L, CRED_PERSIST_LOCAL_MACHINE);
                 NativeCredentialRecord.ATTRIBUTE_COUNT_HANDLE.set(credentialSegment, 0L, 0);
@@ -231,23 +234,19 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
                         credentialSegment, 0L, MemorySegment.NULL);
                 NativeCredentialRecord.USER_NAME_HANDLE.set(
                         credentialSegment, 0L, MemorySegment.NULL);
-                int status = (int) WRITE_HANDLE.invokeExact(credentialSegment, 0);
+                MemorySegment capture = arena.allocate(CAPTURE_LAYOUT);
+                int status = (int) WRITE_HANDLE.invokeExact(capture, credentialSegment, 0);
                 if (status == 0) {
-                    int error = (int) GET_LAST_ERROR_HANDLE.invokeExact();
-                    throw new NativeVaultException(
-                            "CredWriteW failed. "
-                                    + "CredentialBlobSize="
-                                    + secretBytesSize
-                                    + ", GetLastError="
-                                    + error);
+                    throw win32Error("CredWriteW", lastError(capture));
                 }
                 return true;
             } finally {
-                zeroFill(nativePassword);
                 zeroFill(secretSeg);
                 zeroFill(targetNameSegment);
                 zeroFill(namespacedKey);
             }
+        } catch (NativeVaultException e) {
+            throw e;
         } catch (Throwable t) {
             if (t instanceof Error error) {
                 throw error;
@@ -257,54 +256,73 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
         }
     }
 
+    /**
+     * Reads the credential. On success returns the native CREDENTIAL pointer, which the caller must
+     * release with {@link #freeCredential(MemorySegment)}; returns {@link MemorySegment#NULL} when
+     * the credential does not exist.
+     *
+     * @throws NativeVaultException if the call fails for any reason other than "not found"
+     */
+    private static MemorySegment read(Arena arena, MemorySegment targetNameSegment)
+            throws NativeVaultException {
+        MemorySegment outCredPtr = arena.allocate(ValueLayout.ADDRESS);
+        MemorySegment capture = arena.allocate(CAPTURE_LAYOUT);
+        int status;
+        try {
+            status =
+                    (int)
+                            READ_HANDLE.invokeExact(
+                                    capture, targetNameSegment, CRED_TYPE_GENERIC, 0, outCredPtr);
+        } catch (Throwable t) { // NOSONAR
+            throw nativeFailure("CredReadW failed", t);
+        }
+        if (status == 0) {
+            int error = lastError(capture);
+            if (error == ERROR_NOT_FOUND) {
+                return MemorySegment.NULL;
+            }
+            throw win32Error("CredReadW", error);
+        }
+        MemorySegment raw = outCredPtr.get(ValueLayout.ADDRESS, 0);
+        return isNullPointer(raw) ? MemorySegment.NULL : raw;
+    }
+
     @Override
     public Optional<char[]> retrieve(char[] key) throws NativeVaultException {
         validateKey(key);
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment targetNameSegment = null;
-            MemorySegment outCredPtr;
-            MemorySegment rawCredPtr = null;
+            MemorySegment rawCredPtr = MemorySegment.NULL;
             char[] namespacedKey = null;
             try {
                 namespacedKey = concatNamespaceAndKey(namespace, key);
-                targetNameSegment = allocateWideString(arena, namespacedKey);
-                outCredPtr = arena.allocate(ValueLayout.ADDRESS);
-                int status =
-                        (int)
-                                READ_HANDLE.invokeExact(
-                                        targetNameSegment, CRED_TYPE_GENERIC, 0, outCredPtr);
-                if (status == 0) {
-                    return Optional.empty();
-                }
-                rawCredPtr = outCredPtr.get(ValueLayout.ADDRESS, 0);
-                if (rawCredPtr == null
-                        || rawCredPtr.address() == 0
-                        || rawCredPtr.equals(MemorySegment.NULL)) {
+                targetNameSegment =
+                        allocateTerminated(arena, namespacedKey, StandardCharsets.UTF_16LE);
+                rawCredPtr = read(arena, targetNameSegment);
+                if (isNullPointer(rawCredPtr)) {
                     return Optional.empty();
                 }
                 MemorySegment credStruct = rawCredPtr.reinterpret(CREDENTIAL_LAYOUT.byteSize());
                 NativeCredentialRecord credential = NativeCredentialRecord.fromSegment(credStruct);
                 int blobSize = credential.credentialBlobSize();
                 MemorySegment blobPtr = credential.credentialBlob();
-                if (blobPtr == null
-                        || blobPtr.address() == 0
-                        || blobPtr.equals(MemorySegment.NULL)
-                        || blobSize <= 0) {
+                if (isNullPointer(blobPtr) || blobSize <= 0) {
                     return Optional.empty();
                 }
-                MemorySegment boundedBlob =
-                        blobPtr.reinterpret(WINDOWS_CREDENTIAL_MANAGER_MAX_SECRET_BYTE_SIZE);
-                MemorySegment actualBlob = boundedBlob.asSlice(0, blobSize);
-                CharBuffer charBuffer = StandardCharsets.UTF_16LE.decode(actualBlob.asByteBuffer());
-                char[] chars = new char[charBuffer.remaining()];
-                charBuffer.get(chars);
-                return Optional.of(chars);
+                if (blobSize > WINDOWS_CREDENTIAL_MANAGER_MAX_SECRET_BYTE_SIZE) {
+                    throw new NativeVaultException(
+                            "Credential blob exceeds the Windows maximum: " + blobSize, null);
+                }
+                MemorySegment blob = blobPtr.reinterpret(blobSize);
+                return Optional.of(decodeToChars(blob.asByteBuffer(), StandardCharsets.UTF_16LE));
             } finally {
                 freeCredential(rawCredPtr);
                 zeroFill(targetNameSegment);
                 zeroFill(namespacedKey);
             }
-        } catch (Throwable t) {
+        } catch (NativeVaultException e) {
+            throw e;
+        } catch (Throwable t) { // NOSONAR
             if (t instanceof Error error) {
                 throw error;
             }
@@ -317,25 +335,24 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
      * Frees the raw credential pointer and zero-fills its internal blob.
      *
      * @param rawCredPtr the raw credential pointer
-     * @throws Throwable if a method handle invocation fails
+     * @throws NativeVaultException if CredFree fails
      */
-    private void freeCredential(MemorySegment rawCredPtr) throws Throwable {
-        if (rawCredPtr == null
-                || rawCredPtr.address() == 0
-                || rawCredPtr.equals(MemorySegment.NULL)) {
+    private static void freeCredential(MemorySegment rawCredPtr) throws NativeVaultException {
+        if (isNullPointer(rawCredPtr)) {
             return;
         }
         MemorySegment credStruct = rawCredPtr.reinterpret(CREDENTIAL_LAYOUT.byteSize());
         NativeCredentialRecord credential = NativeCredentialRecord.fromSegment(credStruct);
         int blobSize = credential.credentialBlobSize();
         MemorySegment blobPtr = credential.credentialBlob();
-        if (blobPtr != null
-                && blobPtr.address() != 0
-                && !blobPtr.equals(MemorySegment.NULL)
-                && blobSize > 0) {
+        if (!isNullPointer(blobPtr) && blobSize > 0) {
             zeroFill(blobPtr.reinterpret(blobSize));
         }
-        CRED_FREE_HANDLE.invokeExact(rawCredPtr);
+        try {
+            CRED_FREE_HANDLE.invokeExact(rawCredPtr);
+        } catch (Throwable t) { // NOSONAR
+            throw nativeFailure("CredFree failed", t);
+        }
     }
 
     @Override
@@ -346,14 +363,27 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
             char[] namespacedKey = null;
             try {
                 namespacedKey = concatNamespaceAndKey(namespace, key);
-                targetNameSegment = allocateWideString(arena, namespacedKey);
+                targetNameSegment =
+                        allocateTerminated(arena, namespacedKey, StandardCharsets.UTF_16LE);
+                MemorySegment capture = arena.allocate(CAPTURE_LAYOUT);
                 int status =
-                        (int) DELETE_HANDLE.invokeExact(targetNameSegment, CRED_TYPE_GENERIC, 0);
-                return status != 0;
+                        (int)
+                                DELETE_HANDLE.invokeExact(
+                                        capture, targetNameSegment, CRED_TYPE_GENERIC, 0);
+                if (status != 0) {
+                    return true;
+                }
+                int error = lastError(capture);
+                if (error == ERROR_NOT_FOUND) {
+                    return false;
+                }
+                throw win32Error("CredDeleteW", error);
             } finally {
                 zeroFill(targetNameSegment);
                 zeroFill(namespacedKey);
             }
+        } catch (NativeVaultException e) {
+            throw e;
         } catch (Throwable t) {
             if (t instanceof Error error) {
                 throw error;
@@ -368,30 +398,22 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
         validateKey(key);
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment targetNameSegment = null;
-            MemorySegment outCredPtr;
-            MemorySegment rawCredPtr = null;
+            MemorySegment rawCredPtr = MemorySegment.NULL;
             char[] namespacedKey = null;
             try {
                 namespacedKey = concatNamespaceAndKey(namespace, key);
-                targetNameSegment = allocateWideString(arena, namespacedKey);
-                outCredPtr = arena.allocate(ValueLayout.ADDRESS);
-                int status =
-                        (int)
-                                READ_HANDLE.invokeExact(
-                                        targetNameSegment, CRED_TYPE_GENERIC, 0, outCredPtr);
-                if (status == 0) {
-                    return false;
-                }
-                rawCredPtr = outCredPtr.get(ValueLayout.ADDRESS, 0);
-                return rawCredPtr != null
-                        && rawCredPtr.address() != 0
-                        && !rawCredPtr.equals(MemorySegment.NULL);
+                targetNameSegment =
+                        allocateTerminated(arena, namespacedKey, StandardCharsets.UTF_16LE);
+                rawCredPtr = read(arena, targetNameSegment);
+                return !isNullPointer(rawCredPtr);
             } finally {
                 freeCredential(rawCredPtr);
                 zeroFill(targetNameSegment);
                 zeroFill(namespacedKey);
             }
-        } catch (Throwable t) {
+        } catch (NativeVaultException e) {
+            throw e;
+        } catch (Throwable t) { // NOSONAR
             if (t instanceof Error error) {
                 throw error;
             }

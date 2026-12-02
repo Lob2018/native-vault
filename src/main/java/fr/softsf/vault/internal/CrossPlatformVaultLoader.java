@@ -30,13 +30,18 @@ public final class CrossPlatformVaultLoader {
      * @param libraryName the library name or path
      * @param functionName the function name
      * @param descriptor the function descriptor
+     * @param options the linker options (for example {@code Linker.Option.firstVariadicArg(n)} for
+     *     a C variadic function, or {@code Linker.Option.captureCallState("GetLastError")})
      * @return the method handle for the native function
      * @throws IllegalArgumentException if {@code libraryName} or {@code functionName} is blank, or
      *     if {@code descriptor} is null
      * @throws UnsatisfiedLinkError if the native function cannot be found or loaded
      */
     public static MethodHandle loadNativeFunction(
-            String libraryName, String functionName, FunctionDescriptor descriptor) {
+            String libraryName,
+            String functionName,
+            FunctionDescriptor descriptor,
+            Linker.Option... options) {
         if (StringUtils.isBlank(libraryName)) {
             throw new IllegalArgumentException("LibraryName must not be blank");
         }
@@ -46,17 +51,27 @@ public final class CrossPlatformVaultLoader {
         if (Objects.isNull(descriptor)) {
             throw new IllegalArgumentException("Descriptor cannot be null");
         }
-        SymbolLookup lookup = resolveSymbolLookup(libraryName);
-        Optional<MemorySegment> symbol = lookup.find(functionName);
-        if (symbol.isEmpty() && !libraryName.equalsIgnoreCase("Advapi32")) {
-            lookup = SymbolLookup.libraryLookup(libraryName, Arena.global());
-            symbol = lookup.find(functionName);
+        if (Objects.isNull(options)) {
+            throw new IllegalArgumentException("Options cannot be null");
         }
-        return symbol.map(addr -> LINKER.downcallHandle(addr, descriptor))
+        Optional<MemorySegment> symbol;
+        try {
+            symbol = resolveSymbolLookup(libraryName).find(functionName);
+        } catch (IllegalArgumentException e) {
+            // SymbolLookup.libraryLookup throws it when the library cannot be opened
+            UnsatisfiedLinkError error =
+                    new UnsatisfiedLinkError("Native library not available: " + libraryName);
+            error.initCause(e);
+            throw error;
+        }
+        return symbol.map(addr -> LINKER.downcallHandle(addr, descriptor, options))
                 .orElseThrow(
                         () ->
                                 new UnsatisfiedLinkError(
-                                        "Failed to load native function: " + functionName));
+                                        "Failed to load native function "
+                                                + functionName
+                                                + " from "
+                                                + libraryName));
     }
 
     /**

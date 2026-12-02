@@ -7,12 +7,11 @@ package fr.softsf.vault.strategy;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.FunctionDescriptor;
+import java.lang.foreign.Linker;
 import java.lang.foreign.MemoryLayout;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
-import java.nio.ByteBuffer;
-import java.nio.CharBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
@@ -20,8 +19,12 @@ import fr.softsf.vault.exception.NativeVaultException;
 import fr.softsf.vault.internal.CrossPlatformVaultLoader;
 
 /**
- * Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with proper
- * memory cleanup, safe null-terminated string scanning, and heap memory hygiene.
+ * Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with GError
+ * reporting, variadic-aware downcalls, libsecret secure memory release and heap memory hygiene.
+ *
+ * <p>The namespace is the libsecret schema name: it is configuration, not a secret, and must stay
+ * valid in native memory for the lifetime of the strategy. It is held in a GC-managed arena, so no
+ * explicit release is needed.
  *
  * @see <a href="https://gnome.pages.gitlab.gnome.org/libsecret/index.html">Libsecret API
  *     Reference</a>
@@ -30,12 +33,17 @@ import fr.softsf.vault.internal.CrossPlatformVaultLoader;
 public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
     private static final String LIB_NAME = "libsecret-1.so.0";
     private static final String GLIB_LIB_NAME = "libglib-2.0.so.0";
+    private static final String LABEL = "NativeVault Secret";
+    private static final long GERROR_MESSAGE_OFFSET = 8L;
+    private static final long GERROR_MESSAGE_MAX_BYTES = 4096L;
+    private static final String KEY = "key";
+
     private static final MemoryLayout SECRET_SCHEMA_ATTRIBUTE_LAYOUT =
             MemoryLayout.structLayout(
                     ValueLayout.ADDRESS.withName("name"),
                     ValueLayout.JAVA_INT.withName("type"),
                     MemoryLayout.paddingLayout(4));
-    public static final String ATTRIBUTES = "attributes";
+    private static final String ATTRIBUTES = "attributes";
     private static final MemoryLayout SECRET_SCHEMA_LAYOUT =
             MemoryLayout.structLayout(
                     ValueLayout.ADDRESS.withName("name"),
@@ -43,24 +51,28 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
                     MemoryLayout.paddingLayout(4),
                     MemoryLayout.sequenceLayout(32, SECRET_SCHEMA_ATTRIBUTE_LAYOUT)
                             .withName(ATTRIBUTES),
-                    MemoryLayout.sequenceLayout(7, ValueLayout.ADDRESS).withName("reserved"));
-
-    private final MemorySegment schemaSegment;
+                    ValueLayout.JAVA_INT.withName("reserved"),
+                    MemoryLayout.paddingLayout(4),
+                    MemoryLayout.sequenceLayout(7, ValueLayout.ADDRESS).withName("reserved1_7"));
 
     private static final MethodHandle STORE_HANDLE;
     private static final MethodHandle LOOKUP_HANDLE;
     private static final MethodHandle CLEAR_HANDLE;
-    private static final MethodHandle G_FREE_HANDLE;
-    public static final String KEY = "key";
+    private static final MethodHandle SECRET_FREE_HANDLE;
+    private static final MethodHandle G_ERROR_FREE_HANDLE;
 
     static {
         try {
+            // gboolean is a 32-bit int. The three libsecret *_sync functions are variadic:
+            // the attribute list starts at argument 6 (store) or 3 (lookup, clear).
+            // Arity: store = 9 args, lookup = 6 args, clear = 6 args (schema, cancellable, error,
+            // attribute name, attribute value, NULL terminator for the last two).
             STORE_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_NAME,
                             "secret_password_store_sync",
                             FunctionDescriptor.of(
-                                    ValueLayout.JAVA_BOOLEAN,
+                                    ValueLayout.JAVA_INT,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
@@ -69,7 +81,8 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
-                                    ValueLayout.ADDRESS));
+                                    ValueLayout.ADDRESS),
+                            Linker.Option.firstVariadicArg(6));
             LOOKUP_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_NAME,
@@ -81,23 +94,32 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
-                                    ValueLayout.ADDRESS));
+                                    ValueLayout.ADDRESS),
+                            Linker.Option.firstVariadicArg(3));
             CLEAR_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_NAME,
                             "secret_password_clear_sync",
                             FunctionDescriptor.of(
-                                    ValueLayout.JAVA_BOOLEAN,
+                                    ValueLayout.JAVA_INT,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
                                     ValueLayout.ADDRESS,
-                                    ValueLayout.ADDRESS));
-            G_FREE_HANDLE =
+                                    ValueLayout.ADDRESS),
+                            Linker.Option.firstVariadicArg(3));
+            // Passwords returned by libsecret live in secure memory: they MUST be released with
+            // secret_password_free (which wipes them), never with g_free.
+            SECRET_FREE_HANDLE =
+                    CrossPlatformVaultLoader.loadNativeFunction(
+                            LIB_NAME,
+                            "secret_password_free",
+                            FunctionDescriptor.ofVoid(ValueLayout.ADDRESS));
+            G_ERROR_FREE_HANDLE =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             GLIB_LIB_NAME,
-                            "g_free",
+                            "g_error_free",
                             FunctionDescriptor.ofVoid(ValueLayout.ADDRESS));
         } catch (Throwable t) { // NOSONAR
             if (t instanceof Error error) {
@@ -107,82 +129,185 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
         }
     }
 
+    private final MemorySegment schemaSegment;
+
     /**
      * Initializes a new instance of the {@code LinuxKeyringStrategy} with a custom namespace.
      *
      * @param schemaName the isolated schema name character array used for the Linux keyring
-     * @throws IllegalArgumentException if {@code schemaName} is null or empty
+     * @throws IllegalArgumentException if {@code schemaName} is null, empty or contains NUL
      */
     public LinuxKeyringStrategy(char[] schemaName) {
-        if (schemaName == null || schemaName.length == 0) {
-            throw new IllegalArgumentException("Schema name cannot be null or empty");
+        validateName(schemaName, "Schema name");
+        // GC-managed arena: the name, attribute name and schema segments share its scope, which
+        // stays reachable through schemaSegment (and is kept alive during every native call).
+        Arena arena = Arena.ofAuto();
+        // The schema keeps a POINTER to this name: it must stay intact (never zero-filled).
+        MemorySegment nameSegment = allocateTerminated(arena, schemaName, StandardCharsets.UTF_8);
+        MemorySegment attrNameSegment = arena.allocateFrom(KEY, StandardCharsets.UTF_8);
+        MemorySegment segment = arena.allocate(SECRET_SCHEMA_LAYOUT);
+        segment.set(
+                ValueLayout.ADDRESS,
+                SECRET_SCHEMA_LAYOUT.byteOffset(MemoryLayout.PathElement.groupElement("name")),
+                nameSegment);
+        segment.set(
+                ValueLayout.JAVA_INT,
+                SECRET_SCHEMA_LAYOUT.byteOffset(MemoryLayout.PathElement.groupElement("flags")),
+                0);
+        long attr0Offset =
+                SECRET_SCHEMA_LAYOUT.byteOffset(
+                        MemoryLayout.PathElement.groupElement(ATTRIBUTES),
+                        MemoryLayout.PathElement.sequenceElement(0));
+        segment.set(ValueLayout.ADDRESS, attr0Offset, attrNameSegment);
+        segment.set(ValueLayout.JAVA_INT, attr0Offset + ValueLayout.ADDRESS.byteSize(), 0);
+        long attr1Offset =
+                SECRET_SCHEMA_LAYOUT.byteOffset(
+                        MemoryLayout.PathElement.groupElement(ATTRIBUTES),
+                        MemoryLayout.PathElement.sequenceElement(1));
+        segment.set(ValueLayout.ADDRESS, attr1Offset, MemorySegment.NULL);
+        segment.set(ValueLayout.JAVA_INT, attr1Offset + ValueLayout.ADDRESS.byteSize(), 0);
+        this.schemaSegment = segment;
+    }
+
+    /**
+     * Throws a {@link NativeVaultException} carrying the GLib message when libsecret filled the
+     * {@code GError} out parameter, and frees that {@code GError}. Does nothing when no error was
+     * reported.
+     *
+     * <p>The {@code GError} is freed even if its message cannot be read.
+     *
+     * @param errorPtr the {@code GError**} out parameter passed to the libsecret call
+     * @param operation the message prefix used in the exception
+     * @throws NativeVaultException if libsecret reported an error, or if freeing the error fails
+     */
+    private static void throwIfError(MemorySegment errorPtr, String operation)
+            throws NativeVaultException {
+        MemorySegment gError = errorPtr.get(ValueLayout.ADDRESS, 0);
+        if (isNullPointer(gError)) {
+            return;
         }
-        Arena arena = Arena.ofShared();
-        MemorySegment nameSegment = null;
+        String detail = "unknown error";
         try {
-            nameSegment = allocateSegment(arena, schemaName, StandardCharsets.UTF_8);
-            MemorySegment attrNameSegment = arena.allocateFrom(KEY, StandardCharsets.UTF_8);
-            MemorySegment segment = arena.allocate(SECRET_SCHEMA_LAYOUT);
-            segment.set(
-                    ValueLayout.ADDRESS,
-                    SECRET_SCHEMA_LAYOUT.byteOffset(MemoryLayout.PathElement.groupElement("name")),
-                    nameSegment);
-            segment.set(
-                    ValueLayout.JAVA_INT,
-                    SECRET_SCHEMA_LAYOUT.byteOffset(MemoryLayout.PathElement.groupElement("flags")),
-                    0);
-            long attr0Offset =
-                    SECRET_SCHEMA_LAYOUT.byteOffset(
-                            MemoryLayout.PathElement.groupElement(ATTRIBUTES),
-                            MemoryLayout.PathElement.sequenceElement(0));
-            segment.set(ValueLayout.ADDRESS, attr0Offset, attrNameSegment);
-            segment.set(ValueLayout.JAVA_INT, attr0Offset + ValueLayout.ADDRESS.byteSize(), 0);
-            long attr1Offset =
-                    SECRET_SCHEMA_LAYOUT.byteOffset(
-                            MemoryLayout.PathElement.groupElement(ATTRIBUTES),
-                            MemoryLayout.PathElement.sequenceElement(1));
-            segment.set(ValueLayout.ADDRESS, attr1Offset, MemorySegment.NULL);
-            segment.set(ValueLayout.JAVA_INT, attr1Offset + ValueLayout.ADDRESS.byteSize(), 0);
-            this.schemaSegment = segment;
+            MemorySegment message =
+                    gError.reinterpret(GERROR_MESSAGE_OFFSET + ValueLayout.ADDRESS.byteSize())
+                            .get(ValueLayout.ADDRESS, GERROR_MESSAGE_OFFSET);
+            if (!isNullPointer(message)) {
+                detail = message.reinterpret(GERROR_MESSAGE_MAX_BYTES).getString(0);
+            }
         } finally {
-            zeroFill(nameSegment);
+            freeGError(gError);
         }
+        throw new NativeVaultException(operation + ": " + detail, null);
+    }
+
+    /**
+     * Frees a GLib {@code GError} with {@code g_error_free}.
+     *
+     * <p>The error must not be used after this call. It is freed by the caller of the failed
+     * libsecret function, which owns it.
+     *
+     * @param gError the non-null pointer to the {@code GError} to free
+     * @throws NativeVaultException if the native call fails
+     */
+    private static void freeGError(MemorySegment gError) throws NativeVaultException {
+        try {
+            G_ERROR_FREE_HANDLE.invokeExact(gError);
+        } catch (Throwable t) { // NOSONAR
+            throw nativeFailure("g_error_free failed", t);
+        }
+    }
+
+    /**
+     * Looks up a password in the Secret Service with {@code secret_password_lookup_sync}, using the
+     * strategy's schema and the {@code key} attribute.
+     *
+     * <p>The returned pointer (if any) lives in libsecret secure memory: the caller must release it
+     * with {@code secret_password_free}, which also wipes it. Never use {@code g_free} on it.
+     *
+     * @param arena the arena used for the temporary native arguments
+     * @param keySeg the NUL-terminated key, used as the value of the {@code key} attribute
+     * @param operation the message used if the call fails or libsecret reports an error
+     * @return the password pointer, or {@link MemorySegment#NULL} when no item matches
+     * @throws NativeVaultException if the native call fails or libsecret reports an error (locked
+     *     keyring, no D-Bus session, etc.)
+     */
+    private MemorySegment lookup(Arena arena, MemorySegment keySeg, String operation)
+            throws NativeVaultException {
+        MemorySegment attrKeySeg = arena.allocateFrom(KEY, StandardCharsets.UTF_8);
+        MemorySegment errorPtr = arena.allocate(ValueLayout.ADDRESS);
+        MemorySegment result;
+        try {
+            result =
+                    (MemorySegment)
+                            LOOKUP_HANDLE.invokeExact(
+                                    schemaSegment,
+                                    MemorySegment.NULL,
+                                    errorPtr,
+                                    attrKeySeg,
+                                    keySeg,
+                                    MemorySegment.NULL);
+        } catch (Throwable t) { // NOSONAR
+            throw nativeFailure(operation, t);
+        }
+        throwIfError(errorPtr, operation);
+        return isNullPointer(result) ? MemorySegment.NULL : result;
+    }
+
+    /**
+     * Returns the length in bytes of a NUL-terminated native string, without the terminator.
+     *
+     * <p>The scan is bounded by the maximum secret size, so a pointer to an unterminated or
+     * corrupted buffer cannot make it read arbitrary memory.
+     *
+     * @param pointer the pointer to the native string
+     * @return the number of bytes before the NUL terminator
+     * @throws IllegalStateException if no terminator is found within the maximum secret size
+     */
+    private static long cStringLength(MemorySegment pointer) {
+        MemorySegment bounded = pointer.reinterpret(LINUX_SECRET_SERVICE_MAX_SECRET_BYTE_SIZE + 1);
+        long length = 0;
+        while (length < bounded.byteSize() && bounded.get(ValueLayout.JAVA_BYTE, length) != 0) {
+            length++;
+        }
+        if (length == bounded.byteSize()) {
+            throw new IllegalStateException("Native secret is not NUL-terminated within bounds");
+        }
+        return length;
     }
 
     @Override
     public boolean store(char[] key, char[] secret) throws NativeVaultException {
         validateKey(key);
         validateSecret(secret);
-        try (Arena confinedArena = Arena.ofConfined()) {
+        try (Arena arena = Arena.ofConfined()) {
             MemorySegment keySeg = null;
             MemorySegment secretSeg = null;
-            MemorySegment nativePassword = null;
             try {
-                keySeg = allocateSegment(confinedArena, key, StandardCharsets.UTF_8);
-                MemorySegment attrKeySeg = confinedArena.allocateFrom(KEY, StandardCharsets.UTF_8);
-                MemorySegment labelSeg =
-                        confinedArena.allocateFrom("NativeVault Secret", StandardCharsets.UTF_8);
-                secretSeg = allocateSegment(confinedArena, secret, StandardCharsets.UTF_8);
-                long secretBytesSize = secretSeg.byteSize();
-                nativePassword = confinedArena.allocate(secretBytesSize + 1);
-                nativePassword.copyFrom(secretSeg);
-                nativePassword.set(ValueLayout.JAVA_BYTE, secretBytesSize, (byte) 0);
-                return (boolean)
-                        STORE_HANDLE.invokeExact(
-                                schemaSegment,
-                                MemorySegment.NULL,
-                                labelSeg,
-                                nativePassword,
-                                MemorySegment.NULL,
-                                MemorySegment.NULL,
-                                attrKeySeg,
-                                keySeg,
-                                MemorySegment.NULL);
+                keySeg = allocateTerminated(arena, key, StandardCharsets.UTF_8);
+                secretSeg = allocateTerminated(arena, secret, StandardCharsets.UTF_8);
+                MemorySegment attrKeySeg = arena.allocateFrom(KEY, StandardCharsets.UTF_8);
+                MemorySegment labelSeg = arena.allocateFrom(LABEL, StandardCharsets.UTF_8);
+                MemorySegment errorPtr = arena.allocate(ValueLayout.ADDRESS);
+                int stored =
+                        (int)
+                                STORE_HANDLE.invokeExact(
+                                        schemaSegment,
+                                        MemorySegment.NULL,
+                                        labelSeg,
+                                        secretSeg,
+                                        MemorySegment.NULL,
+                                        errorPtr,
+                                        attrKeySeg,
+                                        keySeg,
+                                        MemorySegment.NULL);
+                throwIfError(errorPtr, "Linux Keyring refused to store the secret");
+                return stored != 0;
             } finally {
-                zeroFill(nativePassword);
                 zeroFill(secretSeg);
                 zeroFill(keySeg);
             }
+        } catch (NativeVaultException e) {
+            throw e;
         } catch (Throwable t) {
             if (t instanceof Error error) {
                 throw error;
@@ -194,46 +319,27 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
     @Override
     public Optional<char[]> retrieve(char[] key) throws NativeVaultException {
         validateKey(key);
-        try (Arena confinedArena = Arena.ofConfined()) {
+        try (Arena arena = Arena.ofConfined()) {
             MemorySegment keySeg = null;
-            MemorySegment result = null;
-            long passwordLength = 0;
+            MemorySegment result = MemorySegment.NULL;
             try {
-                keySeg = allocateSegment(confinedArena, key, StandardCharsets.UTF_8);
-                MemorySegment attrKeySeg = confinedArena.allocateFrom(KEY, StandardCharsets.UTF_8);
-                result =
-                        (MemorySegment)
-                                LOOKUP_HANDLE.invokeExact(
-                                        schemaSegment,
-                                        MemorySegment.NULL,
-                                        MemorySegment.NULL,
-                                        attrKeySeg,
-                                        keySeg,
-                                        MemorySegment.NULL);
-                if (result == null || result.address() == 0 || result.equals(MemorySegment.NULL)) {
+                keySeg = allocateTerminated(arena, key, StandardCharsets.UTF_8);
+                result = lookup(arena, keySeg, "Linux Keyring lookup failed");
+                if (isNullPointer(result)) {
                     return Optional.empty();
                 }
-                MemorySegment boundedResult =
-                        result.reinterpret(LINUX_SECRET_SERVICE_MAX_SECRET_BYTE_SIZE);
-                while (passwordLength < boundedResult.byteSize()
-                        && boundedResult.get(ValueLayout.JAVA_BYTE, passwordLength) != 0) {
-                    passwordLength++;
-                }
-                MemorySegment passwordSegment = boundedResult.asSlice(0, passwordLength);
-                ByteBuffer byteBuffer = passwordSegment.asByteBuffer();
-                CharBuffer charBuffer = StandardCharsets.UTF_8.decode(byteBuffer);
-                char[] chars = new char[charBuffer.remaining()];
-                charBuffer.get(chars);
-                return Optional.of(chars);
+                long length = cStringLength(result);
+                return Optional.of(
+                        decodeToChars(
+                                result.reinterpret(length).asByteBuffer(), StandardCharsets.UTF_8));
             } finally {
-                if (result != null && result.address() != 0 && !result.equals(MemorySegment.NULL)) {
-                    if (passwordLength > 0) {
-                        zeroFill(result.reinterpret(passwordLength));
-                    }
-                    G_FREE_HANDLE.invokeExact(result);
+                if (!isNullPointer(result)) {
+                    SECRET_FREE_HANDLE.invokeExact(result);
                 }
                 zeroFill(keySeg);
             }
+        } catch (NativeVaultException e) {
+            throw e;
         } catch (Throwable t) {
             if (t instanceof Error error) {
                 throw error;
@@ -245,22 +351,28 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
     @Override
     public boolean delete(char[] key) throws NativeVaultException {
         validateKey(key);
-        try (Arena confinedArena = Arena.ofConfined()) {
+        try (Arena arena = Arena.ofConfined()) {
             MemorySegment keySeg = null;
             try {
-                keySeg = allocateSegment(confinedArena, key, StandardCharsets.UTF_8);
-                MemorySegment attrKeySeg = confinedArena.allocateFrom(KEY, StandardCharsets.UTF_8);
-                return (boolean)
-                        CLEAR_HANDLE.invokeExact(
-                                schemaSegment,
-                                MemorySegment.NULL,
-                                MemorySegment.NULL,
-                                attrKeySeg,
-                                keySeg,
-                                MemorySegment.NULL);
+                keySeg = allocateTerminated(arena, key, StandardCharsets.UTF_8);
+                MemorySegment attrKeySeg = arena.allocateFrom(KEY, StandardCharsets.UTF_8);
+                MemorySegment errorPtr = arena.allocate(ValueLayout.ADDRESS);
+                int removed =
+                        (int)
+                                CLEAR_HANDLE.invokeExact(
+                                        schemaSegment,
+                                        MemorySegment.NULL,
+                                        errorPtr,
+                                        attrKeySeg,
+                                        keySeg,
+                                        MemorySegment.NULL);
+                throwIfError(errorPtr, "Linux Keyring refused to delete the secret");
+                return removed != 0;
             } finally {
                 zeroFill(keySeg);
             }
+        } catch (NativeVaultException e) {
+            throw e;
         } catch (Throwable t) {
             if (t instanceof Error error) {
                 throw error;
@@ -269,44 +381,30 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * <p>Note: libsecret's lookup decrypts the secret to answer, so it briefly transits through
+     * libsecret secure memory (wiped by {@code secret_password_free}).
+     */
     @Override
     public boolean exists(char[] key) throws NativeVaultException {
         validateKey(key);
-        try (Arena confinedArena = Arena.ofConfined()) {
+        try (Arena arena = Arena.ofConfined()) {
             MemorySegment keySeg = null;
-            MemorySegment result = null;
-            long passwordLength = 0;
+            MemorySegment result = MemorySegment.NULL;
             try {
-                keySeg = allocateSegment(confinedArena, key, StandardCharsets.UTF_8);
-                MemorySegment attrKeySeg = confinedArena.allocateFrom(KEY, StandardCharsets.UTF_8);
-                result =
-                        (MemorySegment)
-                                LOOKUP_HANDLE.invokeExact(
-                                        schemaSegment,
-                                        MemorySegment.NULL,
-                                        MemorySegment.NULL,
-                                        attrKeySeg,
-                                        keySeg,
-                                        MemorySegment.NULL);
-                if (result == null || result.address() == 0 || result.equals(MemorySegment.NULL)) {
-                    return false;
-                }
-                MemorySegment boundedResult =
-                        result.reinterpret(LINUX_SECRET_SERVICE_MAX_SECRET_BYTE_SIZE);
-                while (passwordLength < boundedResult.byteSize()
-                        && boundedResult.get(ValueLayout.JAVA_BYTE, passwordLength) != 0) {
-                    passwordLength++;
-                }
-                return true;
+                keySeg = allocateTerminated(arena, key, StandardCharsets.UTF_8);
+                result = lookup(arena, keySeg, "Linux Keyring lookup failed");
+                return !isNullPointer(result);
             } finally {
-                if (result != null && result.address() != 0 && !result.equals(MemorySegment.NULL)) {
-                    if (passwordLength > 0) {
-                        zeroFill(result.reinterpret(passwordLength));
-                    }
-                    G_FREE_HANDLE.invokeExact(result);
+                if (!isNullPointer(result)) {
+                    SECRET_FREE_HANDLE.invokeExact(result);
                 }
                 zeroFill(keySeg);
             }
+        } catch (NativeVaultException e) {
+            throw e;
         } catch (Throwable t) {
             if (t instanceof Error error) {
                 throw error;
