@@ -35,11 +35,12 @@ Powered by the Foreign Function & Memory (FFM) API (**Project Panama**), this li
 >   * **Windows**: namespace as prefix of `TargetName`; key as suffix of `TargetName` (`namespace.key`).
 > * **Reserved Keys**: Keys starting with **`__nv_`** are reserved for internal mechanisms (such as integrity checks) and throw an `IllegalArgumentException` if used.
 
-| OS | Namespace | Key |
-| :--- | :--- | :--- |
-| Linux | `libsecret` schema name | `key` attribute |
-| macOS | `kSecAttrService` | `kSecAttrAccount` |
-| Windows | `TargetName` prefix | `TargetName` suffix (`namespace.key`) |
+| OS | Namespace | Key | UI app | Visual |
+| --- | --- | --- | --- | --- |
+| Linux | `libsecret` schema name | `key` attribute | *Passwords and Keys* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Linux.jpg" width="240" alt="Linux UI"> |
+| macOS | `kSecAttrService` | `kSecAttrAccount` | *Keychain Access* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/macOS.jpg" width="240" alt="macOS UI"> |
+| Windows | `TargetName` (`namespace.key`) | `TargetName` suffix (`namespace.key`) | *Credential Manager* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Windows.jpg" width="240" alt="Windows UI"> |
+
 ```xml
 <dependency>
     <groupId>fr.softsf</groupId>

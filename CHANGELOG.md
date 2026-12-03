@@ -4,6 +4,17 @@
 ## Unreleased - 
 
 
+🐛 fix README.md, NativeVault.java, AbstractVaultStrategyBoundaryITest.java: Fix platform namespace mapping docs and key length limit
+- README.md :
+  - Update platform isolation notes and add OS namespace and key mapping table
+- NativeVault.java :
+  - Document Linux, macOS, and Windows namespace mapping in Javadocs
+- AbstractVaultStrategyBoundaryITest.java :
+  - Restrict namespace length deduction to Windows only
+- Tests pass.
+
+([af33a7c967729a2](https://github.com/Lob2018/native-vault/commit/af33a7c967729a26874b0423df398967d19d0bd0))
+
 📚 docs Doxygen
 
 ([492732668ed0b8e](https://github.com/Lob2018/native-vault/commit/492732668ed0b8eaecc63bdb4113bd56ae1f1123))
