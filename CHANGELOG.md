@@ -4,6 +4,21 @@
 ## Unreleased - 
 
 
+📚 docs  Linux.jpg, Windows.jpg, macOS.jpg, CHANGELOG.md, README.md: Add OS UI visuals and mapping table
+- Linux.jpg :
+  - Add Linux keyring UI screenshot
+- Windows.jpg :
+  - Add Windows Credential Manager UI screenshot
+- macOS.jpg :
+  - Add macOS Keychain Access UI screenshot
+- CHANGELOG.md :
+  - Record previous fix entry under Unreleased
+- README.md :
+  - Add UI app and Visual columns with OS screenshots to mapping table
+- Tests pass.
+
+([207c2ffe4a18b9b](https://github.com/Lob2018/native-vault/commit/207c2ffe4a18b9b64491cff443194b2caef3c007))
+
 🐛 fix README.md, NativeVault.java, AbstractVaultStrategyBoundaryITest.java: Fix platform namespace mapping docs and key length limit
 - README.md :
   - Update platform isolation notes and add OS namespace and key mapping table
