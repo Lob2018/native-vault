@@ -409,6 +409,12 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>a new array holding exactly the decoded characters (caller must zero-fill it) </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">bytes</code> or <code class="JavaDocCode">charset</code> is null </td></tr>
+  </table>
+  </dd>
+</dl>
 <div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
@@ -491,7 +497,7 @@ Additional Inherited Members</h2></td></tr>
 <p>Memory hygiene: the returned buffer is a heap copy of the data. The caller is responsible for wiping it with <code><a class="el" href="#adfa4ab1ab18b7ea2fc66160e06b6148d">wipe(ByteBuffer)</a></code> once it has been copied to native memory.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">arena</td><td>the memory arena the caller will allocate from (only checked for null here) </td></tr>
+    <tr><td class="paramname">arena</td><td>the memory arena the caller will allocate from </td></tr>
     <tr><td class="paramname">data</td><td>the character array to encode </td></tr>
     <tr><td class="paramname">charset</td><td>the charset to use for encoding </td></tr>
   </table>
@@ -616,6 +622,12 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>the exception to throw </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">message</code> is blank or <code class="JavaDocCode">t</code> is null </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -739,6 +751,12 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">errorMessage</code> is blank, <code class="JavaDocCode">limit</code> is not positive, <code class="JavaDocCode">data</code> is null or empty, or its encoded size exceeds <code class="JavaDocCode">limit</code> </td></tr>
+  </table>
+  </dd>
+</dl>
 <div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
@@ -831,7 +849,7 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>if the name is null, empty or contains a NUL character </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">label</code> is blank, or if <code class="JavaDocCode">name</code> is null, empty, or contains a NUL character </td></tr>
   </table>
   </dd>
 </dl>

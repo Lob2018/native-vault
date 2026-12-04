@@ -5,6 +5,7 @@ package "fr.softsf.vault" {
     class NativeVault {
         {static} - Object INTEGRITY_CHECK_LOCK
         {static} ~ String RESERVED_KEY_PREFIX
+        {static} - char[] RESERVED_KEY_PREFIX_CHARS
         {static} ~ String INTEGRITY_TEST_KEY
         - VaultStrategy strategy
         - boolean verified
@@ -17,7 +18,8 @@ package "fr.softsf.vault" {
         {static} - boolean executeIntegrityCheck(VaultStrategy strategy)
         - void ensureUsable()
         + boolean setSecret(char[] key, char[] secret)
-        - void checkReservedKey(String keyStr)
+        - void checkReservedKey(char[] key)
+        {static} - boolean startsWithReservedPrefix(char[] key)
         + Optional<char[]> getSecret(char[] key)
         + boolean removeSecret(char[] key)
         + boolean hasSecret(char[] key)
@@ -38,38 +40,57 @@ package "fr.softsf.vault.strategy" {
         {static} ~ long MACOS_KEYCHAIN_MAX_SECRET_BYTE_SIZE
         {static} ~ long LINUX_SECRET_SERVICE_MAX_SECRET_BYTE_SIZE
         {static} ~ int WINDOWS_CREDENTIAL_MANAGER_MAX_SECRET_BYTE_SIZE
+        {static} ~ void validateName(char[] name, String label)
         {static} - void validateDataSize(char[] data, long limit, String errorMessage)
         {static} ~ void validateKey(char[] key)
         ~ void validateSecret(char[] secret)
+        {static} ~ boolean isNullPointer(MemorySegment segment)
         {static} ~ void zeroFill(MemorySegment segment)
         {static} ~ void zeroFill(char[] array)
+        {static} ~ void wipe(ByteBuffer buffer)
+        {static} ~ void wipe(CharBuffer buffer)
+        {static} ~ char[] decodeToChars(ByteBuffer bytes, Charset charset)
+        {static} - ByteBuffer encodeChecked(Arena arena, char[] data, Charset charset)
         {static} ~ MemorySegment allocateSegment(Arena arena, char[] data, Charset charset)
+        {static} ~ MemorySegment allocateTerminated(Arena arena, char[] data, Charset charset)
         {static} ~ char[] concatNamespaceAndKey(char[] namespace, char[] key)
+        {static} ~ NativeVaultException nativeFailure(String message, Throwable t)
     }
 
     class LinuxKeyringStrategy {
         {static} - String LIB_NAME
         {static} - String GLIB_LIB_NAME
+        {static} - String LABEL
+        {static} - long GERROR_MESSAGE_OFFSET
+        {static} - long GERROR_MESSAGE_MAX_BYTES
+        {static} - String KEY
         {static} - MemoryLayout SECRET_SCHEMA_ATTRIBUTE_LAYOUT
-        {static} + String ATTRIBUTES
+        {static} - String ATTRIBUTES
         {static} - MemoryLayout SECRET_SCHEMA_LAYOUT
         - MemorySegment schemaSegment
         {static} - MethodHandle STORE_HANDLE
         {static} - MethodHandle LOOKUP_HANDLE
         {static} - MethodHandle CLEAR_HANDLE
-        {static} - MethodHandle G_FREE_HANDLE
-        {static} + String KEY
+        {static} - MethodHandle SECRET_FREE_HANDLE
+        {static} - MethodHandle G_ERROR_FREE_HANDLE
         + LinuxKeyringStrategy(char[] schemaName)
         + boolean store(char[] key, char[] secret)
         + Optional<char[]> retrieve(char[] key)
         + boolean delete(char[] key)
         + boolean exists(char[] key)
+        {static} - void throwIfError(MemorySegment errorPtr, String operation)
+        {static} - void freeGError(MemorySegment gError)
+        - MemorySegment lookup(Arena arena, MemorySegment keySeg, String operation)
+        {static} - long cStringLength(MemorySegment pointer)
     }
 
     class MacKeychainStrategy {
         {static} - String LIB_PATH
         {static} - String CF_LIB_PATH
         {static} - int K_CF_STRING_ENCODING_UTF8
+        {static} - int ERR_SEC_DUPLICATE_ITEM
+        {static} - int ERR_SEC_ITEM_NOT_FOUND
+        {static} - String SEC_ITEM_COPY_MATCHING_NAME
         {static} - MethodHandle SEC_ITEM_ADD
         {static} - MethodHandle SEC_ITEM_UPDATE
         {static} - MethodHandle SEC_ITEM_COPY_MATCHING
@@ -82,6 +103,7 @@ package "fr.softsf.vault.strategy" {
         {static} - MethodHandle CF_RELEASE
         {static} - MemorySegment K_SEC_CLASS
         {static} - MemorySegment K_SEC_CLASS_GENERIC_PASSWORD
+        {static} - MemorySegment K_SEC_ATTR_SERVICE
         {static} - MemorySegment K_SEC_ATTR_ACCOUNT
         {static} - MemorySegment K_SEC_VALUE_DATA
         {static} - MemorySegment K_SEC_RETURN_DATA
@@ -96,21 +118,37 @@ package "fr.softsf.vault.strategy" {
         + Optional<char[]> retrieve(char[] key)
         + boolean delete(char[] key)
         + boolean exists(char[] key)
+        {static} - MemorySegment constant(SymbolLookup lookup, String name)
+        {static} - NativeVaultException osStatusError(String function, int status)
+        - <T> T withKeychain(String failureMessage, KeychainTask<T> task)
+        {static} - void releaseQuietly(List<MemorySegment> refs, Exception primary)
+        {static} - int secItemAdd(MemorySegment dict)
+        {static} - int secItemUpdate(MemorySegment query, MemorySegment changes)
+        {static} - int secItemCopyMatching(MemorySegment query, MemorySegment result)
+        {static} - int secItemDelete(MemorySegment query)
+        {static} - long cfDataLength(MemorySegment data)
+        {static} - MemorySegment cfDataBytePtr(MemorySegment data)
+        {static} - void cfRelease(MemorySegment ref)
+        {static} - MemorySegment identityQuery(Arena arena, MemorySegment service, MemorySegment account)
+        {static} - MemorySegment track(List<MemorySegment> refs, MemorySegment ref)
+        {static} - void requireCreated(MemorySegment ref, String what)
         {static} - MemorySegment createDictionary(Arena arena, MemorySegment[] keys, MemorySegment[] values)
-        {static} - void releaseAll(MemorySegment[] segments)
-        {static} - ByteBuffer encodeUtf8(char[] chars)
+        {static} - void releaseAll(List<MemorySegment> refs)
         {static} - MemorySegment createCFString(Arena arena, char[] chars)
         {static} - MemorySegment createCFData(Arena arena, char[] chars)
-        {static} - void validateArena(Arena arena)
     }
 
     class WindowsCredentialManagerStrategy {
         {static} - String LIB_NAME
         {static} - int CRED_TYPE_GENERIC
         {static} - int CRED_PERSIST_LOCAL_MACHINE
-        {static} + String CREDENTIAL_BLOB_SIZE
-        {static} + String CREDENTIAL_BLOB
+        {static} - int ERROR_NOT_FOUND
+        {static} - String CREDENTIAL_BLOB_SIZE
+        {static} - String CREDENTIAL_BLOB
         {static} - GroupLayout CREDENTIAL_LAYOUT
+        {static} - StructLayout CAPTURE_LAYOUT
+        {static} + String GET_LAST_ERROR
+        {static} - long LAST_ERROR_OFFSET
         {static} - MethodHandle WRITE_HANDLE
         {static} - MethodHandle READ_HANDLE
         {static} - MethodHandle DELETE_HANDLE
@@ -119,6 +157,9 @@ package "fr.softsf.vault.strategy" {
         + WindowsCredentialManagerStrategy(char[] namespace)
         + boolean store(char[] key, char[] secret)
         + Optional<char[]> retrieve(char[] key)
+        {static} - int lastError(MemorySegment capture)
+        {static} - NativeVaultException win32Error(String function, int code)
+        {static} - MemorySegment read(Arena arena, MemorySegment targetNameSegment)
         {static} - void freeCredential(MemorySegment rawCredPtr)
         + boolean delete(char[] key)
         + boolean exists(char[] key)
@@ -150,7 +191,7 @@ package "fr.softsf.vault.internal" {
     class CrossPlatformVaultLoader {
         {static} - Linker LINKER
         - CrossPlatformVaultLoader()
-        {static} + MethodHandle loadNativeFunction(String libraryName, String functionName, FunctionDescriptor descriptor)
+        {static} + MethodHandle loadNativeFunction(String libraryName, String functionName, FunctionDescriptor descriptor, Linker.Option... options)
         {static} - SymbolLookup resolveSymbolLookup(String libraryName)
     }
 }

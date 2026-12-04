@@ -50,7 +50,7 @@ var classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy =
     [ "namespace", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ad02c2feb4a29eabeab9f09b2edb709f6", null ],
     [ "SEC_ITEM_ADD", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#abc7910641bbbfa652feeb9bad7e32f2c", null ],
     [ "SEC_ITEM_COPY_MATCHING", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a70f64c36624cef337bd973575c7ff765", null ],
-    [ "SEC_ITEM_COPY_MATCHING1", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a747b3f923aabc60e7f831109d7abc288", null ],
+    [ "SEC_ITEM_COPY_MATCHING_NAME", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a3f23824eefb243c175131fbc1ee87e61", null ],
     [ "SEC_ITEM_DELETE", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a4c5e0e28a6a4734fcb797612ce3673eb", null ],
     [ "SEC_ITEM_UPDATE", "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ae11922b14bb68b58432ceff8d5498ef7", null ]
 ];

@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.NativeVault.checkReservedKey" name="fr.softsf.vault.NativeVault.checkReservedKey">
+<area shape="rect" id="Node000001" title="Checks whether the given key starts with the reserved library prefix without allocating a String." alt="" coords="5,5,234,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1NativeVault.html#a7928b4db5142285c4c769adb80446467" title="Returns true if key starts with RESERVED_KEY_PREFIX_CHARS." alt="" coords="282,5,509,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="234,25,269,28,264,28,234,30"/>
+</map>

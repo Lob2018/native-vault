@@ -272,6 +272,7 @@ Static Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>the number of bytes before the NUL terminator </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">pointer</code> is null or a null native pointer </td></tr>
     <tr><td class="paramname">IllegalStateException</td><td>if no terminator is found within the maximum secret size </td></tr>
   </table>
   </dd>
@@ -523,6 +524,7 @@ Static Private Attributes</h2></td></tr>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">errorPtr</code> is null or <code class="JavaDocCode">operation</code> is blank </td></tr>
     <tr><td class="paramname"><a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a></td><td>if libsecret reported an error, or if freeing the error fails </td></tr>
   </table>
   </dd>
@@ -857,8 +859,8 @@ Static Private Attributes</h2></td></tr>
 <div class="line">                    ValueLayout.JAVA_INT.withName(<span class="stringliteral">&quot;reserved&quot;</span>),</div>
 <div class="line">                    MemoryLayout.paddingLayout(4),</div>
 <div class="line">                    MemoryLayout.sequenceLayout(7, ValueLayout.ADDRESS).withName(<span class="stringliteral">&quot;reserved1_7&quot;</span>))</div>
-<div class="ttc" id="aclassfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_html_a01f19ddf0bab41b21d34f93f17506865"><div class="ttname"><a href="#a01f19ddf0bab41b21d34f93f17506865">fr.softsf.vault.strategy.LinuxKeyringStrategy.SECRET_SCHEMA_ATTRIBUTE_LAYOUT</a></div><div class="ttdeci">static final MemoryLayout SECRET_SCHEMA_ATTRIBUTE_LAYOUT</div><div class="ttdef"><b>Definition</b> LinuxKeyringStrategy.java:41</div></div>
-<div class="ttc" id="aclassfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_html_a8a2776b8bd867ef2c9ff51dd9c8d527d"><div class="ttname"><a href="#a8a2776b8bd867ef2c9ff51dd9c8d527d">fr.softsf.vault.strategy.LinuxKeyringStrategy.ATTRIBUTES</a></div><div class="ttdeci">static final String ATTRIBUTES</div><div class="ttdef"><b>Definition</b> LinuxKeyringStrategy.java:46</div></div>
+<div class="ttc" id="aclassfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_html_a01f19ddf0bab41b21d34f93f17506865"><div class="ttname"><a href="#a01f19ddf0bab41b21d34f93f17506865">fr.softsf.vault.strategy.LinuxKeyringStrategy.SECRET_SCHEMA_ATTRIBUTE_LAYOUT</a></div><div class="ttdeci">static final MemoryLayout SECRET_SCHEMA_ATTRIBUTE_LAYOUT</div><div class="ttdef"><b>Definition</b> LinuxKeyringStrategy.java:44</div></div>
+<div class="ttc" id="aclassfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_html_a8a2776b8bd867ef2c9ff51dd9c8d527d"><div class="ttname"><a href="#a8a2776b8bd867ef2c9ff51dd9c8d527d">fr.softsf.vault.strategy.LinuxKeyringStrategy.ATTRIBUTES</a></div><div class="ttdeci">static final String ATTRIBUTES</div><div class="ttdef"><b>Definition</b> LinuxKeyringStrategy.java:49</div></div>
 </div><!-- fragment -->
 </div>
 </div>

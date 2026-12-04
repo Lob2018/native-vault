@@ -4,6 +4,30 @@
 ## Unreleased - 
 
 
+♻️ refactor NativeVault, AbstractVaultStrategy, LinuxKeyringStrategy, MacKeychainStrategy, WindowsCredentialManagerStrategy: Harden input validation, zero-fill sensitive buffers, and document guards
+- NativeVault :
+  - Add &#x60;RESERVED_KEY_PREFIX_CHARS&#x60; constant and &#x60;startsWithReservedPrefix&#x60; helper to avoid &#x60;String&#x60; allocation on key validation
+  - Refactor &#x60;checkReservedKey&#x60; to accept &#x60;char[]&#x60; and validate null/empty/reserved prefix
+  - Use &#x60;Objects.isNull&#x60;, &#x60;Objects.nonNull&#x60;, and &#x60;Objects.toString&#x60; for null-safe checks and OS detection
+  - Zero-fill retrieved &#x60;char[]&#x60; buffer in &#x60;executeIntegrityCheck&#x60; &#x60;finally&#x60; block
+  - Update constructor Javadoc to remove &#x60;UnsupportedOperationException&#x60;
+- AbstractVaultStrategy :
+  - Add &#x60;StringUtils.isBlank&#x60; and &#x60;Objects.isNull&#x60; guards in &#x60;validateName&#x60;, &#x60;validateDataSize&#x60;, &#x60;validateKey&#x60;, &#x60;validateSecret&#x60;, &#x60;decodeToChars&#x60;, &#x60;encodeToBuffer&#x60;, and &#x60;nativeFailure&#x60;
+  - Update Javadoc &#x60;@throws&#x60; clauses for new validation checks and remove null-check note on &#x60;arena&#x60; parameter in &#x60;encodeToBuffer&#x60;
+- LinuxKeyringStrategy :
+  - Add &#x60;Objects.isNull&#x60; and &#x60;StringUtils.isBlank&#x60; guards in &#x60;throwIfError&#x60; and &#x60;cStringLength&#x60;
+  - Document &#x60;IllegalArgumentException&#x60; in Javadoc for &#x60;throwIfError&#x60; and &#x60;cStringLength&#x60;
+- MacKeychainStrategy :
+  - Rename &#x60;SEC_ITEM_COPY_MATCHING1&#x60; constant to &#x60;SEC_ITEM_COPY_MATCHING_NAME&#x60; and make it private
+  - Add &#x60;Objects.isNull&#x60; and &#x60;StringUtils.isBlank&#x60; guards in &#x60;constant&#x60;, &#x60;osStatusError&#x60;, &#x60;withKeychain&#x60;, &#x60;releaseQuietly&#x60;, &#x60;secItemAdd&#x60;, &#x60;secItemUpdate&#x60;, &#x60;secItemCopyMatching&#x60;, &#x60;secItemDelete&#x60;, &#x60;cfDataLength&#x60;, &#x60;cfDataBytePtr&#x60;, &#x60;cfRelease&#x60;, &#x60;identityQuery&#x60;, &#x60;track&#x60;, &#x60;requireCreated&#x60;, &#x60;createDictionary&#x60;, &#x60;releaseAll&#x60;, &#x60;createCFString&#x60;, and &#x60;createCFData&#x60;
+  - Update Javadoc parameters and &#x60;@throws&#x60; clauses for guarded methods
+- WindowsCredentialManagerStrategy :
+  - Add &#x60;Objects.isNull&#x60; and &#x60;StringUtils.isBlank&#x60; guards in &#x60;NativeCredentialRecord.fromSegment&#x60;, &#x60;lastError&#x60;, &#x60;win32Error&#x60;, &#x60;read&#x60;, and &#x60;freeCredential&#x60;
+  - Document parameters and &#x60;@throws&#x60; clauses in Javadoc for &#x60;read&#x60;, &#x60;NativeCredentialRecord.fromSegment&#x60;, &#x60;lastError&#x60;, &#x60;win32Error&#x60;, and &#x60;freeCredential&#x60;
+- Tests pass
+
+([750106bebb3f579](https://github.com/Lob2018/native-vault/commit/750106bebb3f57963f1ba6f2febe3f2f21b17579))
+
 📚 docs README.md: Move platform visuals table after sample code
 - README.md :
   - Move OS mapping and visual inspection table below sample usage code

@@ -5,7 +5,6 @@ var classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest
     [ "givenMaxExactValidKeyAndSecret_whenSetSecret_thenSuccess", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#afb40adee16f118cb4dd872dccb014ef3", null ],
     [ "setUp", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a2f14cc5b2618446f4b3a83c7ccb09ded", null ],
     [ "tearDown", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#aa3b629cd2433369ee6a7e60b7778f2f9", null ],
-    [ "IS_LINUX", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#adedee4da37037cf71cd5b868df0a7e6b", null ],
     [ "IS_MAC", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a800d7d4fe8b8032ffa01648e642ab4da", null ],
     [ "IS_WINDOWS", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#afc472deb5f4079f6d46841ababfbb4be", null ],
     [ "maxKey", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#abc44cdea7923bcb94d0d7a2a41ccc47a", null ],

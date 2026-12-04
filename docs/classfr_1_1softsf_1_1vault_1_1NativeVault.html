@@ -145,8 +145,8 @@ Static Package Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:ac55e8b386876fbcea7fd9c56d2cc376b" id="r_ac55e8b386876fbcea7fd9c56d2cc376b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac55e8b386876fbcea7fd9c56d2cc376b">checkReservedKey</a> (String keyStr)</td></tr>
-<tr class="memdesc:ac55e8b386876fbcea7fd9c56d2cc376b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the given key starts with the reserved library prefix.  <br /></td></tr>
+<tr class="memitem:a254e2a3eb2206920dd23d9d9be5c8827" id="r_a254e2a3eb2206920dd23d9d9be5c8827"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a254e2a3eb2206920dd23d9d9be5c8827">checkReservedKey</a> (char[] key)</td></tr>
+<tr class="memdesc:a254e2a3eb2206920dd23d9d9be5c8827"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks whether the given key starts with the reserved library prefix without allocating a <code><a class="el" href="">String</a></code>.  <br /></td></tr>
 <tr class="memitem:a70a09e700fc761b5fb476840b7c85874" id="r_a70a09e700fc761b5fb476840b7c85874"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70a09e700fc761b5fb476840b7c85874">ensureUsable</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:a70a09e700fc761b5fb476840b7c85874"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensures that a strategy is available before performing operations.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -156,6 +156,8 @@ Static Private Member Functions</h2></td></tr>
 <tr class="memdesc:ae902c95d7531746e89eaf4f53427c2d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Detects and returns the appropriate native vault strategy based on the operating system.  <br /></td></tr>
 <tr class="memitem:a1129581ab9d0c26021bf92f3eb1d0d9a" id="r_a1129581ab9d0c26021bf92f3eb1d0d9a"><td class="memItemLeft" align="right" valign="top">static boolean&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1129581ab9d0c26021bf92f3eb1d0d9a">executeIntegrityCheck</a> (VaultStrategy <a class="el" href="#ada89d743d3882ee2a286e8e886884dc6">strategy</a>)  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:a1129581ab9d0c26021bf92f3eb1d0d9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Executes the native vault integrity check sequence within a synchronized block to prevent race conditions on the shared test key.  <br /></td></tr>
+<tr class="memitem:a7928b4db5142285c4c769adb80446467" id="r_a7928b4db5142285c4c769adb80446467"><td class="memItemLeft" align="right" valign="top">static boolean&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7928b4db5142285c4c769adb80446467">startsWithReservedPrefix</a> (char[] key)</td></tr>
+<tr class="memdesc:a7928b4db5142285c4c769adb80446467"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <code class="JavaDocCode">key</code> starts with <code><a class="el" href="#af12ceec725586278343eea848205e654">RESERVED_KEY_PREFIX_CHARS</a></code>.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -169,6 +171,7 @@ Static Private Attributes</h2></td></tr>
 <tr class="memitem:a17bbf96880b381233670cb07129bd322" id="r_a17bbf96880b381233670cb07129bd322"><td class="memItemLeft" align="right" valign="top">static final Object&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17bbf96880b381233670cb07129bd322">INTEGRITY_CHECK_LOCK</a> = new Object()</td></tr>
 <tr class="memitem:ab0b42828c66a5d70eb059cbda3bf2309" id="r_ab0b42828c66a5d70eb059cbda3bf2309"><td class="memItemLeft" align="right" valign="top">static final String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0b42828c66a5d70eb059cbda3bf2309">INTEGRITY_TEST_KEY</a> = <a class="el" href="#aa575b39ff1997d4801416fb99000a44a">RESERVED_KEY_PREFIX</a> + &quot;selftest__&quot;</td></tr>
 <tr class="memdesc:ab0b42828c66a5d70eb059cbda3bf2309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fixed key of the self-test entry.  <br /></td></tr>
+<tr class="memitem:af12ceec725586278343eea848205e654" id="r_af12ceec725586278343eea848205e654"><td class="memItemLeft" align="right" valign="top">static final char[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af12ceec725586278343eea848205e654">RESERVED_KEY_PREFIX_CHARS</a> = RESERVED_KEY_PREFIX.toCharArray()</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Zero-JNI/JNA facade class managing native credential operations via the Project Panama Foreign Function &amp; Memory (FFM) API. </p>
@@ -227,9 +230,19 @@ try {<br/>
 </div><div class="memdoc">
 
 <p>Initializes a new instance of the native vault facade with a custom namespace. </p>
+<p>The namespace is mapped per platform as follows:</p>
+<ul>
+<li>
+Linux: <code class="JavaDocCode">libsecret</code> schema name (key stored in the <code class="JavaDocCode">key</code> attribute) </li>
+<li>
+macOS: Keychain service name (<code class="JavaDocCode">kSecAttrService</code>, with key stored in <code class="JavaDocCode"><br/>
+      kSecAttrAccount</code>) </li>
+<li>
+Windows: <code class="JavaDocCode">TargetName</code> prefix (<code class="JavaDocCode">namespace.key</code>) </li>
+</ul>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">namespace</td><td>the isolated namespace character array used as a schema name on Linux or a TargetName prefix on Windows/macOS </td></tr>
+    <tr><td class="paramname">namespace</td><td>the isolated namespace character array used as a <code class="JavaDocCode">libsecret</code> schema name on Linux, <code class="JavaDocCode">kSecAttrService</code> on macOS, or a <code class="JavaDocCode">TargetName</code> prefix on Windows </td></tr>
   </table>
   </dd>
 </dl>
@@ -237,7 +250,6 @@ try {<br/>
   <table class="exception">
     <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">namespace</code> is null or empty </td></tr>
     <tr><td class="paramname"><a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a></td><td>if the strategy integrity check fails </td></tr>
-    <tr><td class="paramname">UnsupportedOperationException</td><td>if the operating system is not supported </td></tr>
     <tr><td class="paramname">LinkageError</td><td>if native library loading or linking fails </td></tr>
   </table>
   </dd>
@@ -252,8 +264,8 @@ try {<br/>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="ac55e8b386876fbcea7fd9c56d2cc376b" name="ac55e8b386876fbcea7fd9c56d2cc376b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac55e8b386876fbcea7fd9c56d2cc376b">&#9670;&#160;</a></span>checkReservedKey()</h2>
+<a id="a254e2a3eb2206920dd23d9d9be5c8827" name="a254e2a3eb2206920dd23d9d9be5c8827"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a254e2a3eb2206920dd23d9d9be5c8827">&#9670;&#160;</a></span>checkReservedKey()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -264,7 +276,7 @@ try {<br/>
         <tr>
           <td class="memname">void fr.softsf.vault.NativeVault.checkReservedKey </td>
           <td>(</td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>keyStr</em></span></td><td>)</td>
+          <td class="paramtype">char[]</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -275,19 +287,25 @@ try {<br/>
 </table>
 </div><div class="memdoc">
 
-<p>Checks whether the given key starts with the reserved library prefix. </p>
+<p>Checks whether the given key starts with the reserved library prefix without allocating a <code><a class="el" href="">String</a></code>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">keyStr</td><td>the key string to check </td></tr>
+    <tr><td class="paramname">key</td><td>the key character array to check </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>if the key starts with the reserved prefix and reserved keys are not allowed </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">key</code> is null or empty, or starts with the reserved prefix and reserved keys are not allowed </td></tr>
   </table>
   </dd>
 </dl>
+<div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-2-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a254e2a3eb2206920dd23d9d9be5c8827_cgraph.svg" width="515" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -317,7 +335,7 @@ try {<br/>
 <p>Detects and returns the appropriate native vault strategy based on the operating system. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">namespace</td><td>the isolated namespace character array used as a schema name on Linux or a TargetName prefix on Windows/macOS </td></tr>
+    <tr><td class="paramname">namespace</td><td>the isolated namespace character array used as a <code class="JavaDocCode">libsecret</code> schema name on Linux, <code class="JavaDocCode">kSecAttrService</code> on macOS, or a <code class="JavaDocCode">TargetName</code> prefix on Windows </td></tr>
   </table>
   </dd>
 </dl>
@@ -402,10 +420,10 @@ try {<br/>
   </table>
   </dd>
 </dl>
-<div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-2-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-2-content" class="dyncontent" style="display:none;">
+<div id="dynsection-3-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a1129581ab9d0c26021bf92f3eb1d0d9a_cgraph.svg" width="512" height="80"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
@@ -469,11 +487,11 @@ try {<br/>
   </table>
   </dd>
 </dl>
-<div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-3-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-3-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a041d9c30b7e2f6050440240cc952cd55_cgraph.svg" width="504" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-4-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a041d9c30b7e2f6050440240cc952cd55_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -508,11 +526,11 @@ try {<br/>
   </table>
   </dd>
 </dl>
-<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-4-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-4-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a547e2184985338f831369165fe31ebfc_cgraph.svg" width="507" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-5-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a547e2184985338f831369165fe31ebfc_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -547,11 +565,11 @@ try {<br/>
   </table>
   </dd>
 </dl>
-<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-5-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a46bdeb1670ffe2770f1bb44650767b8d_cgraph.svg" width="534" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-6-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_a46bdeb1670ffe2770f1bb44650767b8d_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -625,12 +643,46 @@ try {<br/>
   </table>
   </dd>
 </dl>
-<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-6-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_ae8e94d0dcf1d55a0072197025e127972_cgraph.svg" width="504" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-7-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVault_ae8e94d0dcf1d55a0072197025e127972_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
+
+</div>
+</div>
+<a id="a7928b4db5142285c4c769adb80446467" name="a7928b4db5142285c4c769adb80446467"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7928b4db5142285c4c769adb80446467">&#9670;&#160;</a></span>startsWithReservedPrefix()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean fr.softsf.vault.NativeVault.startsWithReservedPrefix </td>
+          <td>(</td>
+          <td class="paramtype">char[]</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns true if <code class="JavaDocCode">key</code> starts with <code><a class="el" href="#af12ceec725586278343eea848205e654">RESERVED_KEY_PREFIX_CHARS</a></code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">key</td><td>the key character array to inspect </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true when <code class="JavaDocCode">key</code> begins with the reserved prefix </dd></dl>
 
 </div>
 </div>
@@ -747,6 +799,28 @@ try {<br/>
 </div><div class="memdoc">
 
 <p>Prefix reserved for the library: user keys starting with it are rejected. </p>
+
+</div>
+</div>
+<a id="af12ceec725586278343eea848205e654" name="af12ceec725586278343eea848205e654"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af12ceec725586278343eea848205e654">&#9670;&#160;</a></span>RESERVED_KEY_PREFIX_CHARS</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final char [] fr.softsf.vault.NativeVault.RESERVED_KEY_PREFIX_CHARS = RESERVED_KEY_PREFIX.toCharArray()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

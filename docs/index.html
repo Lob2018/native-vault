@@ -127,20 +127,21 @@ Available Secure Storage Providers:</h3>
 <h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 How to use this library</h1>
 <dl class="section attention"><dt>Attention</dt><dd>OS key stores lack native isolation for cross-application keys:<ul>
-<li>NativeVault prevents key collisions:<ul>
-<li><b>Windows &amp; macOS</b>: concatenating the key with the namespace defined at instantiation.</li>
-<li><b>Linux</b>: isolating keys using the namespace as a distinct schema name/attribute group.</li>
+<li>NativeVault prevents key collisions across platforms:<ul>
+<li><b>Linux</b>: namespace as the <span class="tt">libsecret</span> schema name; key in the <span class="tt">key</span> attribute.</li>
+<li><b>macOS</b>: namespace as <span class="tt">kSecAttrService</span>; key in <span class="tt">kSecAttrAccount</span>.</li>
+<li><b>Windows</b>: namespace as prefix of <span class="tt">TargetName</span>; key as suffix of <span class="tt">TargetName</span> (<span class="tt">namespace.key</span>).</li>
 </ul>
 </li>
-<li><b>Reserved Keys</b>: Keys starting with <b><span class="tt">__nv_</span></b> are reserved for internal mechanisms (such as integrity checks) and throw an <span class="tt">IllegalArgumentException</span> if used. <div class="fragment"><div class="line">&lt;<span class="keywordtype">dependency</span>&gt;</div>
+<li><b>Reserved Keys</b>: Keys starting with <b><span class="tt">__nv_</span></b> are reserved for internal mechanisms (such as integrity checks) and throw an <span class="tt">IllegalArgumentException</span> if used.</li>
+</ul>
+</dd></dl>
+<div class="fragment"><div class="line">&lt;<span class="keywordtype">dependency</span>&gt;</div>
 <div class="line">    &lt;<span class="keywordtype">groupId</span>&gt;<span class="keyword">fr.softsf</span>&lt;/<span class="keywordtype">groupId</span>&gt;</div>
 <div class="line">    &lt;<span class="keywordtype">artifactId</span>&gt;<span class="keyword">native-vault</span>&lt;/<span class="keywordtype">artifactId</span>&gt;</div>
 <div class="line">    &lt;<span class="keywordtype">version</span>&gt;1.0.0&lt;/<span class="keywordtype">version</span>&gt;</div>
 <div class="line">&lt;/<span class="keywordtype">dependency</span>&gt;</div>
-</div><!-- fragment --></li>
-</ul>
-</dd></dl>
-<p>Here is sample code showing how to use the vault:</p>
+</div><!-- fragment --><p>Here is sample code showing how to use the vault:</p>
 <div class="fragment"><div class="line"><span class="comment">// Unique namespace to avoid OS keychain collisions</span></div>
 <div class="line"><span class="keywordtype">char</span>[] <span class="keyword">namespace </span>= {<span class="charliteral">&#39;f&#39;</span>, <span class="charliteral">&#39;r&#39;</span>, <span class="charliteral">&#39;.&#39;</span>, <span class="charliteral">&#39;s&#39;</span>, <span class="charliteral">&#39;o&#39;</span>, <span class="charliteral">&#39;f&#39;</span>, <span class="charliteral">&#39;t&#39;</span>, <span class="charliteral">&#39;s&#39;</span>, <span class="charliteral">&#39;f&#39;</span>, <span class="charliteral">&#39;.&#39;</span>,</div>
 <div class="line">    <span class="charliteral">&#39;m&#39;</span>, <span class="charliteral">&#39;y&#39;</span>, <span class="charliteral">&#39;a&#39;</span>, <span class="charliteral">&#39;p&#39;</span>, <span class="charliteral">&#39;p&#39;</span>};</div>
@@ -175,7 +176,17 @@ How to use this library</h1>
 <div class="line">    Arrays.fill(secret, <span class="charliteral">&#39;\0&#39;</span>); <span class="comment">// Mandatory cleanup for secret buffer</span></div>
 <div class="line">}</div>
 <div class="ttc" id="amodule-info_8java_html_ae3ed66f35d55de965e4dd7bc5d7fddfd"><div class="ttname"><a href="module-info_8java.html#ae3ed66f35d55de965e4dd7bc5d7fddfd">vault</a></div><div class="ttdeci">module fr.softsf. vault</div><div class="ttdef"><b>Definition</b> module-info.java:1</div></div>
-</div><!-- fragment --> <h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+</div><!-- fragment --><p> Visual inspection of the corresponding stored entry (<span class="tt">namespace</span> <span class="tt">fr.softsf.myapp</span>, <span class="tt">key</span> <span class="tt">uniquekey</span>, value <span class="tt">my-critical-secret</span>) across supported platforms: </p><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">OS  </th><th class="markdownTableHeadNone">Namespace  </th><th class="markdownTableHeadNone">Key  </th><th class="markdownTableHeadNone">UI app  </th><th class="markdownTableHeadNone">Visual  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Linux  </td><td class="markdownTableBodyNone"><span class="tt">libsecret</span> schema name  </td><td class="markdownTableBodyNone"><span class="tt">key</span> attribute  </td><td class="markdownTableBodyNone"><em>Passwords and Keys</em>  </td><td class="markdownTableBodyNone"><img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Linux.jpg" alt="Linux UI" width="240" class="inline"/>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">macOS  </td><td class="markdownTableBodyNone"><span class="tt">kSecAttrService</span>  </td><td class="markdownTableBodyNone"><span class="tt">kSecAttrAccount</span>  </td><td class="markdownTableBodyNone"><em>Keychain Access</em>  </td><td class="markdownTableBodyNone"><img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/macOS.jpg" alt="macOS UI" width="240" class="inline"/>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Windows  </td><td class="markdownTableBodyNone"><span class="tt">TargetName</span> (<span class="tt">namespace.key</span>)  </td><td class="markdownTableBodyNone"><span class="tt">TargetName</span> suffix (<span class="tt">namespace.key</span>)  </td><td class="markdownTableBodyNone"><em>Credential Manager</em>  </td><td class="markdownTableBodyNone"><img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Windows.jpg" alt="Windows UI" width="240" class="inline"/>  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
 How to build</h1>
 <ol type="1">
 <li>JDK 25+ (required for the FFM API)</li>

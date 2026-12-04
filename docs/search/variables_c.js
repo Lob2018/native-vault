@@ -3,7 +3,7 @@ var searchData=
   ['schemasegment_0',['schemaSegment',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a15e7543622242758c996cb1e5aca3759',1,'fr::softsf::vault::strategy::LinuxKeyringStrategy']]],
   ['sec_5fitem_5fadd_1',['SEC_ITEM_ADD',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#abc7910641bbbfa652feeb9bad7e32f2c',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
   ['sec_5fitem_5fcopy_5fmatching_2',['SEC_ITEM_COPY_MATCHING',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a70f64c36624cef337bd973575c7ff765',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
-  ['sec_5fitem_5fcopy_5fmatching1_3',['SEC_ITEM_COPY_MATCHING1',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a747b3f923aabc60e7f831109d7abc288',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
+  ['sec_5fitem_5fcopy_5fmatching_5fname_3',['SEC_ITEM_COPY_MATCHING_NAME',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a3f23824eefb243c175131fbc1ee87e61',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
   ['sec_5fitem_5fdelete_4',['SEC_ITEM_DELETE',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a4c5e0e28a6a4734fcb797612ce3673eb',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
   ['sec_5fitem_5fupdate_5',['SEC_ITEM_UPDATE',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ae11922b14bb68b58432ceff8d5498ef7',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
   ['secret_5ffree_5fhandle_6',['SECRET_FREE_HANDLE',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#ad102fbd2a1068288373618cc67f55d36',1,'fr::softsf::vault::strategy::LinuxKeyringStrategy']]],

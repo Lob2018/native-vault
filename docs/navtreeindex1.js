@@ -1,5 +1,9 @@
 var NAVTREEINDEX1 =
 {
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a5b1a286df9e008f590cf3a25cd5dea13":[2,0,0,0,0,2,3,4],
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a603d4674d0b7e190bbc9e1d4fc6f77a5":[1,0,0,0,0,2,3,28],
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a603d4674d0b7e190bbc9e1d4fc6f77a5":[2,0,0,0,0,2,3,28],
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6314f290a60ad5ca44593f7f5535db8d":[1,0,0,0,0,2,3,19],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6314f290a60ad5ca44593f7f5535db8d":[2,0,0,0,0,2,3,19],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6502777deae3dff65353897bbd63417f":[1,0,0,0,0,2,3,34],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6502777deae3dff65353897bbd63417f":[2,0,0,0,0,2,3,34],
@@ -13,8 +17,6 @@ var NAVTREEINDEX1 =
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6f97d10bd61038e5e620cea1f5eaadd4":[2,0,0,0,0,2,3,45],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a70f64c36624cef337bd973575c7ff765":[1,0,0,0,0,2,3,49],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a70f64c36624cef337bd973575c7ff765":[2,0,0,0,0,2,3,49],
-"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a747b3f923aabc60e7f831109d7abc288":[1,0,0,0,0,2,3,50],
-"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a747b3f923aabc60e7f831109d7abc288":[2,0,0,0,0,2,3,50],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a7618d1ebe3f750802260f25d9a598cd6":[1,0,0,0,0,2,3,11],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a7618d1ebe3f750802260f25d9a598cd6":[2,0,0,0,0,2,3,11],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a78b36d0c1d67d38e1a48770e20ed3e44":[1,0,0,0,0,2,3,18],
