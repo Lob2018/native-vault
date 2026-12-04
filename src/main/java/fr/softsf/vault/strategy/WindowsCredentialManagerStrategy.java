@@ -16,7 +16,10 @@ import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.VarHandle;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.Optional;
+
+import org.apache.commons.lang3.StringUtils;
 
 import fr.softsf.vault.exception.NativeVaultException;
 import fr.softsf.vault.internal.CrossPlatformVaultLoader;
@@ -99,8 +102,12 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
          *
          * @param segment the memory segment representing the native struct
          * @return the mapped record
+         * @throws IllegalArgumentException if {@code segment} is null
          */
         public static NativeCredentialRecord fromSegment(MemorySegment segment) {
+            if (Objects.isNull(segment)) {
+                throw new IllegalArgumentException("Segment cannot be null");
+            }
             return new NativeCredentialRecord(
                     (int) FLAGS_HANDLE.get(segment, 0L),
                     (int) TYPE_HANDLE.get(segment, 0L),
@@ -184,8 +191,12 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
      *
      * @param capture the call-state segment filled by the call ({@code CAPTURE_LAYOUT})
      * @return the {@code GetLastError} value at the time of the call
+     * @throws IllegalArgumentException if {@code capture} is null
      */
     private static int lastError(MemorySegment capture) {
+        if (Objects.isNull(capture)) {
+            throw new IllegalArgumentException("Capture cannot be null");
+        }
         return capture.get(ValueLayout.JAVA_INT, LAST_ERROR_OFFSET);
     }
 
@@ -195,8 +206,12 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
      * @param function the name of the native function that failed
      * @param code the Win32 error code reported by {@code GetLastError}
      * @return the exception to throw, carrying the function name and the error code
+     * @throws IllegalArgumentException if {@code function} is blank
      */
     private static NativeVaultException win32Error(String function, int code) {
+        if (StringUtils.isBlank(function)) {
+            throw new IllegalArgumentException("Function must not be blank");
+        }
         return new NativeVaultException(function + " failed with Win32 error " + code, null);
     }
 
@@ -261,10 +276,20 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
      * release with {@link #freeCredential(MemorySegment)}; returns {@link MemorySegment#NULL} when
      * the credential does not exist.
      *
+     * @param arena the arena used to allocate native output and capture segments
+     * @param targetNameSegment the NUL-terminated wide string segment for TargetName
+     * @return the native CREDENTIAL pointer or {@link MemorySegment#NULL} if not found
+     * @throws IllegalArgumentException if {@code arena} or {@code targetNameSegment} is null
      * @throws NativeVaultException if the call fails for any reason other than "not found"
      */
     private static MemorySegment read(Arena arena, MemorySegment targetNameSegment)
             throws NativeVaultException {
+        if (Objects.isNull(arena)) {
+            throw new IllegalArgumentException("Arena cannot be null");
+        }
+        if (Objects.isNull(targetNameSegment)) {
+            throw new IllegalArgumentException("TargetNameSegment cannot be null");
+        }
         MemorySegment outCredPtr = arena.allocate(ValueLayout.ADDRESS);
         MemorySegment capture = arena.allocate(CAPTURE_LAYOUT);
         int status;
@@ -335,9 +360,13 @@ public final class WindowsCredentialManagerStrategy extends AbstractVaultStrateg
      * Frees the raw credential pointer and zero-fills its internal blob.
      *
      * @param rawCredPtr the raw credential pointer
+     * @throws IllegalArgumentException if {@code rawCredPtr} is null
      * @throws NativeVaultException if CredFree fails
      */
     private static void freeCredential(MemorySegment rawCredPtr) throws NativeVaultException {
+        if (Objects.isNull(rawCredPtr)) {
+            throw new IllegalArgumentException("RawCredPtr cannot be null");
+        }
         if (isNullPointer(rawCredPtr)) {
             return;
         }

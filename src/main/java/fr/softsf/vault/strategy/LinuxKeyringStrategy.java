@@ -13,7 +13,10 @@ import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 import java.nio.charset.StandardCharsets;
+import java.util.Objects;
 import java.util.Optional;
+
+import org.apache.commons.lang3.StringUtils;
 
 import fr.softsf.vault.exception.NativeVaultException;
 import fr.softsf.vault.internal.CrossPlatformVaultLoader;
@@ -178,10 +181,17 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
      *
      * @param errorPtr the {@code GError**} out parameter passed to the libsecret call
      * @param operation the message prefix used in the exception
+     * @throws IllegalArgumentException if {@code errorPtr} is null or {@code operation} is blank
      * @throws NativeVaultException if libsecret reported an error, or if freeing the error fails
      */
     private static void throwIfError(MemorySegment errorPtr, String operation)
             throws NativeVaultException {
+        if (Objects.isNull(errorPtr)) {
+            throw new IllegalArgumentException("ErrorPtr cannot be null");
+        }
+        if (StringUtils.isBlank(operation)) {
+            throw new IllegalArgumentException("Operation must not be blank");
+        }
         MemorySegment gError = errorPtr.get(ValueLayout.ADDRESS, 0);
         if (isNullPointer(gError)) {
             return;
@@ -261,9 +271,13 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
      *
      * @param pointer the pointer to the native string
      * @return the number of bytes before the NUL terminator
+     * @throws IllegalArgumentException if {@code pointer} is null or a null native pointer
      * @throws IllegalStateException if no terminator is found within the maximum secret size
      */
     private static long cStringLength(MemorySegment pointer) {
+        if (isNullPointer(pointer)) {
+            throw new IllegalArgumentException("Pointer cannot be null");
+        }
         MemorySegment bounded = pointer.reinterpret(LINUX_SECRET_SERVICE_MAX_SECRET_BYTE_SIZE + 1);
         long length = 0;
         while (length < bounded.byteSize() && bounded.get(ValueLayout.JAVA_BYTE, length) != 0) {

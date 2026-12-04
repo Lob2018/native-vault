@@ -6,6 +6,8 @@
 package fr.softsf.vault;
 
 import java.util.Arrays;
+import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
 
 import fr.softsf.vault.exception.NativeVaultException;
@@ -70,6 +72,8 @@ public final class NativeVault {
     /** Prefix reserved for the library: user keys starting with it are rejected. */
     static final String RESERVED_KEY_PREFIX = "__nv_";
 
+    private static final char[] RESERVED_KEY_PREFIX_CHARS = RESERVED_KEY_PREFIX.toCharArray();
+
     /**
      * Fixed key of the self-test entry. Being fixed, a leftover (process killed mid-test) is simply
      * overwritten then removed by the next run.
@@ -107,11 +111,10 @@ public final class NativeVault {
      *     Windows
      * @throws IllegalArgumentException if {@code namespace} is null or empty
      * @throws NativeVaultException if the strategy integrity check fails
-     * @throws UnsupportedOperationException if the operating system is not supported
      * @throws LinkageError if native library loading or linking fails
      */
     public NativeVault(char[] namespace) throws NativeVaultException {
-        if (namespace == null || namespace.length == 0) {
+        if (Objects.isNull(namespace) || namespace.length == 0) {
             throw new IllegalArgumentException("Namespace cannot be null or empty");
         }
         VaultStrategy detectedStrategy = null;
@@ -155,10 +158,10 @@ public final class NativeVault {
      * @throws UnsupportedOperationException if the operating system is not supported
      */
     private static VaultStrategy detect(char[] namespace) {
-        if (namespace == null || namespace.length == 0) {
+        if (Objects.isNull(namespace) || namespace.length == 0) {
             throw new IllegalArgumentException("Namespace cannot be null or empty");
         }
-        String os = System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT);
+        String os = Objects.toString(System.getProperty("os.name"), "").toLowerCase(Locale.ROOT);
         return switch (os) {
             case String s when s.contains("win") -> new WindowsCredentialManagerStrategy(namespace);
             case String s when s.contains("mac") -> new MacKeychainStrategy(namespace);
@@ -180,16 +183,17 @@ public final class NativeVault {
     @SuppressWarnings("java:S1181")
     private static boolean executeIntegrityCheck(VaultStrategy strategy)
             throws NativeVaultException {
-        if (strategy == null) {
+        if (Objects.isNull(strategy)) {
             return false;
         }
         char[] testKey = getIntegrityTestKey();
         char[] testValue = {'t', 'e', 's', 't'};
+        Optional<char[]> retrieved = Optional.empty();
         synchronized (INTEGRITY_CHECK_LOCK) {
             try {
                 boolean stored = strategy.store(testKey, testValue);
                 boolean exists = strategy.exists(testKey);
-                Optional<char[]> retrieved = strategy.retrieve(testKey);
+                retrieved = strategy.retrieve(testKey);
                 boolean deleted = strategy.delete(testKey);
                 return stored && exists && retrieved.isPresent() && deleted;
             } catch (Throwable t) {
@@ -202,6 +206,7 @@ public final class NativeVault {
                 throw new NativeVaultException(
                         "Native vault integrity check failed during initialization", t);
             } finally {
+                retrieved.ifPresent(chars -> Arrays.fill(chars, '\0'));
                 Arrays.fill(testKey, '\0');
                 Arrays.fill(testValue, '\0');
             }
@@ -214,9 +219,9 @@ public final class NativeVault {
      * @throws NativeVaultException if the integrity verification failed
      */
     private void ensureUsable() throws NativeVaultException {
-        if (!verified || strategy == null) {
+        if (!verified || Objects.isNull(strategy)) {
             String message =
-                    initializationException != null
+                    Objects.nonNull(initializationException)
                             ? initializationException.getMessage()
                             : "Integrity verification returned false.";
             throw new NativeVaultException(
@@ -238,11 +243,11 @@ public final class NativeVault {
      */
     @SuppressWarnings("java:S1181")
     public boolean setSecret(char[] key, char[] secret) throws NativeVaultException {
-        if (key == null || key.length == 0) {
+        if (Objects.isNull(key) || key.length == 0) {
             throw new IllegalArgumentException("Key cannot be null or empty");
         }
-        checkReservedKey(new String(key));
-        if (secret == null || secret.length == 0) {
+        checkReservedKey(key);
+        if (Objects.isNull(secret) || secret.length == 0) {
             throw new IllegalArgumentException("Secret cannot be null or empty");
         }
         ensureUsable();
@@ -260,17 +265,42 @@ public final class NativeVault {
     }
 
     /**
-     * Checks whether the given key starts with the reserved library prefix.
+     * Checks whether the given key starts with the reserved library prefix without allocating a
+     * {@link String}.
      *
-     * @param keyStr the key string to check
-     * @throws IllegalArgumentException if the key starts with the reserved prefix and reserved keys
-     *     are not allowed
+     * @param key the key character array to check
+     * @throws IllegalArgumentException if {@code key} is null or empty, or starts with the reserved
+     *     prefix and reserved keys are not allowed
      */
-    private void checkReservedKey(String keyStr) {
-        if (!allowReservedKeys && keyStr.startsWith(RESERVED_KEY_PREFIX)) {
+    private void checkReservedKey(char[] key) {
+        if (Objects.isNull(key)) {
+            throw new IllegalArgumentException("Key cannot be null");
+        }
+        if (key.length == 0) {
+            throw new IllegalArgumentException("Key cannot be empty");
+        }
+        if (!allowReservedKeys && startsWithReservedPrefix(key)) {
             throw new IllegalArgumentException(
                     "Key cannot start with reserved prefix: " + RESERVED_KEY_PREFIX);
         }
+    }
+
+    /**
+     * Returns true if {@code key} starts with {@link #RESERVED_KEY_PREFIX_CHARS}.
+     *
+     * @param key the key character array to inspect
+     * @return true when {@code key} begins with the reserved prefix
+     */
+    private static boolean startsWithReservedPrefix(char[] key) {
+        if (Objects.isNull(key) || key.length < RESERVED_KEY_PREFIX_CHARS.length) {
+            return false;
+        }
+        for (int i = 0; i < RESERVED_KEY_PREFIX_CHARS.length; i++) {
+            if (key[i] != RESERVED_KEY_PREFIX_CHARS[i]) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -284,10 +314,10 @@ public final class NativeVault {
      */
     @SuppressWarnings("java:S1181")
     public Optional<char[]> getSecret(char[] key) throws NativeVaultException {
-        if (key == null || key.length == 0) {
+        if (Objects.isNull(key) || key.length == 0) {
             throw new IllegalArgumentException("Key cannot be null or empty");
         }
-        checkReservedKey(new String(key));
+        checkReservedKey(key);
         ensureUsable();
         try {
             return strategy.retrieve(key);
@@ -313,10 +343,10 @@ public final class NativeVault {
      */
     @SuppressWarnings("java:S1181")
     public boolean removeSecret(char[] key) throws NativeVaultException {
-        if (key == null || key.length == 0) {
+        if (Objects.isNull(key) || key.length == 0) {
             throw new IllegalArgumentException("Key cannot be null or empty");
         }
-        checkReservedKey(new String(key));
+        checkReservedKey(key);
         ensureUsable();
         try {
             return strategy.delete(key);
@@ -342,10 +372,10 @@ public final class NativeVault {
      */
     @SuppressWarnings("java:S1181")
     public boolean hasSecret(char[] key) throws NativeVaultException {
-        if (key == null || key.length == 0) {
+        if (Objects.isNull(key) || key.length == 0) {
             throw new IllegalArgumentException("Key cannot be null or empty");
         }
-        checkReservedKey(new String(key));
+        checkReservedKey(key);
         ensureUsable();
         try {
             return strategy.exists(key);

@@ -14,7 +14,10 @@ import java.lang.invoke.MethodHandle;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
+
+import org.apache.commons.lang3.StringUtils;
 
 import fr.softsf.vault.exception.NativeVaultException;
 import fr.softsf.vault.internal.CrossPlatformVaultLoader;
@@ -70,7 +73,7 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
 
     private final char[] namespace;
 
-    public static final String SEC_ITEM_COPY_MATCHING1 = "SecItemCopyMatching";
+    private static final String SEC_ITEM_COPY_MATCHING_NAME = "SecItemCopyMatching";
 
     static {
         try {
@@ -93,7 +96,7 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
             SEC_ITEM_COPY_MATCHING =
                     CrossPlatformVaultLoader.loadNativeFunction(
                             LIB_PATH,
-                            SEC_ITEM_COPY_MATCHING1,
+                            SEC_ITEM_COPY_MATCHING_NAME,
                             FunctionDescriptor.of(
                                     ValueLayout.JAVA_INT,
                                     ValueLayout.ADDRESS,
@@ -186,9 +189,16 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param lookup the lookup of the library exporting the symbol
      * @param name the exported symbol name
      * @return the CoreFoundation reference stored in the variable
+     * @throws IllegalArgumentException if {@code lookup} is null or {@code name} is blank
      * @throws java.util.NoSuchElementException if the symbol is not exported by the library
      */
     private static MemorySegment constant(SymbolLookup lookup, String name) {
+        if (Objects.isNull(lookup)) {
+            throw new IllegalArgumentException("Lookup cannot be null");
+        }
+        if (StringUtils.isBlank(name)) {
+            throw new IllegalArgumentException("Name must not be blank");
+        }
         return lookup.find(name).orElseThrow().reinterpret(8).get(ValueLayout.ADDRESS, 0);
     }
 
@@ -210,8 +220,12 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param function the name of the native function that failed
      * @param status the {@code OSStatus} code it returned
      * @return the exception to throw, carrying the function name and the status code
+     * @throws IllegalArgumentException if {@code function} is blank
      */
     private static NativeVaultException osStatusError(String function, int status) {
+        if (StringUtils.isBlank(function)) {
+            throw new IllegalArgumentException("Function must not be blank");
+        }
         return new NativeVaultException(function + " failed with OSStatus " + status, null);
     }
 
@@ -225,9 +239,22 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * Runs a task, then releases every tracked CoreFoundation object. If the task fails, its
      * exception is the one reported: a failure while releasing is attached to it as suppressed
      * instead of replacing it.
+     *
+     * @param failureMessage the message used when wrapping unexpected runtime failures
+     * @param task the Keychain operation to execute
+     * @param <T> the return type of the operation
+     * @return the result of the task
+     * @throws IllegalArgumentException if {@code failureMessage} is blank or {@code task} is null
+     * @throws NativeVaultException if the task or resource release fails
      */
     private <T> T withKeychain(String failureMessage, KeychainTask<T> task)
             throws NativeVaultException {
+        if (StringUtils.isBlank(failureMessage)) {
+            throw new IllegalArgumentException("FailureMessage must not be blank");
+        }
+        if (Objects.isNull(task)) {
+            throw new IllegalArgumentException("Task cannot be null");
+        }
         try (Arena arena = Arena.ofConfined()) {
             List<MemorySegment> refs = new ArrayList<>();
             T result;
@@ -252,8 +279,15 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      *
      * @param refs the CoreFoundation objects to release
      * @param primary the exception of the failed operation, which will be thrown by the caller
+     * @throws IllegalArgumentException if {@code refs} or {@code primary} is null
      */
     private static void releaseQuietly(List<MemorySegment> refs, Exception primary) {
+        if (Objects.isNull(refs)) {
+            throw new IllegalArgumentException("Refs cannot be null");
+        }
+        if (Objects.isNull(primary)) {
+            throw new IllegalArgumentException("Primary exception cannot be null");
+        }
         try {
             releaseAll(refs);
         } catch (NativeVaultException releaseFailure) {
@@ -341,7 +375,7 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
                         return Optional.empty();
                     }
                     if (status != 0) {
-                        throw osStatusError(SEC_ITEM_COPY_MATCHING1, status);
+                        throw osStatusError(SEC_ITEM_COPY_MATCHING_NAME, status);
                     }
                     MemorySegment dataRef = track(refs, result.get(ValueLayout.ADDRESS, 0));
                     if (isNullPointer(dataRef)) {
@@ -413,7 +447,7 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
                     if (status == ERR_SEC_ITEM_NOT_FOUND) {
                         return false;
                     }
-                    throw osStatusError(SEC_ITEM_COPY_MATCHING1, status);
+                    throw osStatusError(SEC_ITEM_COPY_MATCHING_NAME, status);
                 });
     }
 
@@ -422,9 +456,13 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      *
      * @param dict the dictionary describing the item (class, service, account, value data)
      * @return the {@code OSStatus} result ({@code 0} on success)
+     * @throws IllegalArgumentException if {@code dict} is null
      * @throws NativeVaultException if the native call itself fails
      */
     private static int secItemAdd(MemorySegment dict) throws NativeVaultException {
+        if (Objects.isNull(dict)) {
+            throw new IllegalArgumentException("Dict cannot be null");
+        }
         try {
             return (int) SEC_ITEM_ADD.invokeExact(dict, MemorySegment.NULL);
         } catch (Throwable t) { // NOSONAR
@@ -438,10 +476,17 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param query the dictionary identifying the item (class, service, account)
      * @param changes the dictionary holding the attributes to update
      * @return the {@code OSStatus} result ({@code 0} on success)
+     * @throws IllegalArgumentException if {@code query} or {@code changes} is null
      * @throws NativeVaultException if the native call itself fails
      */
     private static int secItemUpdate(MemorySegment query, MemorySegment changes)
             throws NativeVaultException {
+        if (Objects.isNull(query)) {
+            throw new IllegalArgumentException("Query cannot be null");
+        }
+        if (Objects.isNull(changes)) {
+            throw new IllegalArgumentException("Changes cannot be null");
+        }
         try {
             return (int) SEC_ITEM_UPDATE.invokeExact(query, changes);
         } catch (Throwable t) { // NOSONAR
@@ -456,10 +501,17 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param result the out parameter receiving the matching object, if one was requested
      * @return the {@code OSStatus} result ({@code 0} on success, {@code errSecItemNotFound} when no
      *     item matches)
+     * @throws IllegalArgumentException if {@code query} or {@code result} is null
      * @throws NativeVaultException if the native call itself fails
      */
     private static int secItemCopyMatching(MemorySegment query, MemorySegment result)
             throws NativeVaultException {
+        if (Objects.isNull(query)) {
+            throw new IllegalArgumentException("Query cannot be null");
+        }
+        if (Objects.isNull(result)) {
+            throw new IllegalArgumentException("Result cannot be null");
+        }
         try {
             return (int) SEC_ITEM_COPY_MATCHING.invokeExact(query, result);
         } catch (Throwable t) { // NOSONAR
@@ -473,9 +525,13 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param query the dictionary identifying the item (class, service, account)
      * @return the {@code OSStatus} result ({@code 0} on success, {@code errSecItemNotFound} when no
      *     item matches)
+     * @throws IllegalArgumentException if {@code query} is null
      * @throws NativeVaultException if the native call itself fails
      */
     private static int secItemDelete(MemorySegment query) throws NativeVaultException {
+        if (Objects.isNull(query)) {
+            throw new IllegalArgumentException("Query cannot be null");
+        }
         try {
             return (int) SEC_ITEM_DELETE.invokeExact(query);
         } catch (Throwable t) { // NOSONAR
@@ -488,9 +544,13 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      *
      * @param data the {@code CFDataRef}
      * @return the number of bytes it holds
+     * @throws IllegalArgumentException if {@code data} is null
      * @throws NativeVaultException if the native call fails
      */
     private static long cfDataLength(MemorySegment data) throws NativeVaultException {
+        if (Objects.isNull(data)) {
+            throw new IllegalArgumentException("Data cannot be null");
+        }
         try {
             return (long) CF_DATA_GET_LENGTH.invokeExact(data);
         } catch (Throwable t) { // NOSONAR
@@ -504,9 +564,13 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      *
      * @param data the {@code CFDataRef}
      * @return a pointer to its bytes, without size information (use {@link #cfDataLength})
+     * @throws IllegalArgumentException if {@code data} is null
      * @throws NativeVaultException if the native call fails
      */
     private static MemorySegment cfDataBytePtr(MemorySegment data) throws NativeVaultException {
+        if (Objects.isNull(data)) {
+            throw new IllegalArgumentException("Data cannot be null");
+        }
         try {
             return (MemorySegment) CF_DATA_GET_BYTE_PTR.invokeExact(data);
         } catch (Throwable t) { // NOSONAR
@@ -518,9 +582,13 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * Calls {@code CFRelease} to release a CoreFoundation object.
      *
      * @param ref the non-null CoreFoundation reference to release
+     * @throws IllegalArgumentException if {@code ref} is null
      * @throws NativeVaultException if the native call fails
      */
     private static void cfRelease(MemorySegment ref) throws NativeVaultException {
+        if (Objects.isNull(ref)) {
+            throw new IllegalArgumentException("Ref cannot be null");
+        }
         try {
             CF_RELEASE.invokeExact(ref);
         } catch (Throwable t) { // NOSONAR
@@ -536,10 +604,21 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param service the {@code CFStringRef} of the service (namespace)
      * @param account the {@code CFStringRef} of the account (key)
      * @return the created dictionary, to be released by the caller
+     * @throws IllegalArgumentException if {@code arena}, {@code service}, or {@code account} is
+     *     null
      * @throws NativeVaultException if the dictionary cannot be created
      */
     private static MemorySegment identityQuery(
             Arena arena, MemorySegment service, MemorySegment account) throws NativeVaultException {
+        if (Objects.isNull(arena)) {
+            throw new IllegalArgumentException("Arena cannot be null");
+        }
+        if (Objects.isNull(service)) {
+            throw new IllegalArgumentException("Service cannot be null");
+        }
+        if (Objects.isNull(account)) {
+            throw new IllegalArgumentException("Account cannot be null");
+        }
         return createDictionary(
                 arena,
                 new MemorySegment[] {K_SEC_CLASS, K_SEC_ATTR_SERVICE, K_SEC_ATTR_ACCOUNT},
@@ -554,8 +633,12 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param refs the list of objects to release at the end of the operation
      * @param ref the CoreFoundation reference to register, possibly null
      * @return {@code ref}, unchanged
+     * @throws IllegalArgumentException if {@code refs} is null
      */
     private static MemorySegment track(List<MemorySegment> refs, MemorySegment ref) {
+        if (Objects.isNull(refs)) {
+            throw new IllegalArgumentException("Refs cannot be null");
+        }
         if (!isNullPointer(ref)) {
             refs.add(ref);
         }
@@ -568,9 +651,13 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      *
      * @param ref the reference returned by the creation function
      * @param what a short description of the created object, used in the exception message
+     * @throws IllegalArgumentException if {@code what} is blank
      * @throws NativeVaultException if {@code ref} is a null pointer
      */
     private static void requireCreated(MemorySegment ref, String what) throws NativeVaultException {
+        if (StringUtils.isBlank(what)) {
+            throw new IllegalArgumentException("What must not be blank");
+        }
         if (isNullPointer(ref)) {
             throw new NativeVaultException("CoreFoundation failed to create " + what, null);
         }
@@ -583,20 +670,38 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param keys the array of memory segments representing dictionary keys
      * @param values the array of memory segments representing dictionary values
      * @return the created CoreFoundation dictionary, to be released by the caller
+     * @throws IllegalArgumentException if {@code arena} is null, {@code keys} is null or empty,
+     *     {@code values} is null or does not match {@code keys} length, or any key/value element is
+     *     null
      * @throws NativeVaultException if the native call fails
      */
     private static MemorySegment createDictionary(
             Arena arena, MemorySegment[] keys, MemorySegment[] values) throws NativeVaultException {
-        if (keys == null || keys.length == 0) {
-            throw new IllegalArgumentException("Keys cannot be null or empty");
+        if (Objects.isNull(arena)) {
+            throw new IllegalArgumentException("Arena cannot be null");
         }
-        if (values == null || values.length != keys.length) {
+        if (Objects.isNull(keys)) {
+            throw new IllegalArgumentException("Keys cannot be null");
+        }
+        if (keys.length == 0) {
+            throw new IllegalArgumentException("Keys cannot be empty");
+        }
+        if (Objects.isNull(values)) {
+            throw new IllegalArgumentException("Values cannot be null");
+        }
+        if (values.length != keys.length) {
             throw new IllegalArgumentException("Values must match keys");
         }
         int size = keys.length;
         MemorySegment keysArray = arena.allocate(ValueLayout.ADDRESS, size);
         MemorySegment valuesArray = arena.allocate(ValueLayout.ADDRESS, size);
         for (int i = 0; i < size; i++) {
+            if (Objects.isNull(keys[i])) {
+                throw new IllegalArgumentException("Key at index " + i + " cannot be null");
+            }
+            if (Objects.isNull(values[i])) {
+                throw new IllegalArgumentException("Value at index " + i + " cannot be null");
+            }
             keysArray.setAtIndex(ValueLayout.ADDRESS, i, keys[i]);
             valuesArray.setAtIndex(ValueLayout.ADDRESS, i, values[i]);
         }
@@ -621,8 +726,15 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
     /**
      * Releases the tracked CoreFoundation objects (CFRelease), whatever happened before. Every
      * object is released even if one release fails; the first failure is then reported.
+     *
+     * @param refs the list of CoreFoundation objects to release
+     * @throws IllegalArgumentException if {@code refs} is null
+     * @throws NativeVaultException if releasing any object fails
      */
     private static void releaseAll(List<MemorySegment> refs) throws NativeVaultException {
+        if (Objects.isNull(refs)) {
+            throw new IllegalArgumentException("Refs cannot be null");
+        }
         NativeVaultException failure = null;
         for (MemorySegment ref : refs) {
             try {
@@ -644,10 +756,21 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param arena the memory arena used for allocations
      * @param chars the character array data
      * @return the created CFString, to be released by the caller
+     * @throws IllegalArgumentException if {@code arena} or {@code chars} is null, or if {@code
+     *     chars} is empty
      * @throws NativeVaultException if the native call fails
      */
     private static MemorySegment createCFString(Arena arena, char[] chars)
             throws NativeVaultException {
+        if (Objects.isNull(arena)) {
+            throw new IllegalArgumentException("Arena cannot be null");
+        }
+        if (Objects.isNull(chars)) {
+            throw new IllegalArgumentException("Chars cannot be null");
+        }
+        if (chars.length == 0) {
+            throw new IllegalArgumentException("Chars cannot be empty");
+        }
         MemorySegment cStr = allocateTerminated(arena, chars, StandardCharsets.UTF_8);
         try {
             MemorySegment str =
@@ -670,10 +793,21 @@ public final class MacKeychainStrategy extends AbstractVaultStrategy {
      * @param arena the memory arena used for allocations
      * @param chars the character array data
      * @return the created CFData, to be released by the caller
+     * @throws IllegalArgumentException if {@code arena} or {@code chars} is null, or if {@code
+     *     chars} is empty
      * @throws NativeVaultException if the native call fails
      */
     private static MemorySegment createCFData(Arena arena, char[] chars)
             throws NativeVaultException {
+        if (Objects.isNull(arena)) {
+            throw new IllegalArgumentException("Arena cannot be null");
+        }
+        if (Objects.isNull(chars)) {
+            throw new IllegalArgumentException("Chars cannot be null");
+        }
+        if (chars.length == 0) {
+            throw new IllegalArgumentException("Chars cannot be empty");
+        }
         MemorySegment dataSeg = allocateSegment(arena, chars, StandardCharsets.UTF_8);
         try {
             MemorySegment data =

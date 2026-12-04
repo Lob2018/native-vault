@@ -4,6 +4,14 @@
 ## Unreleased - 
 
 
+📚 docs README.md: Move platform visuals table after sample code
+- README.md :
+  - Move OS mapping and visual inspection table below sample usage code
+  - Add introductory sentence referencing sample namespace, key, and secret
+- Tests pass.
+
+([c88903bda85959a](https://github.com/Lob2018/native-vault/commit/c88903bda85959a8d1e5e9487a1afad4d02f185d))
+
 📚 docs  Linux.jpg, Windows.jpg, macOS.jpg, CHANGELOG.md, README.md: Add OS UI visuals and mapping table
 - Linux.jpg :
   - Add Linux keyring UI screenshot

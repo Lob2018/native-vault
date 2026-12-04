@@ -15,6 +15,8 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 
+import org.apache.commons.lang3.StringUtils;
+
 import fr.softsf.vault.exception.NativeVaultException;
 
 public abstract sealed class AbstractVaultStrategy implements VaultStrategy
@@ -42,15 +44,25 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      *
      * @param name the name to validate
      * @param label the label used in exception messages
-     * @throws IllegalArgumentException if the name is null, empty or contains a NUL character
+     * @throws IllegalArgumentException if {@code label} is blank, or if {@code name} is null,
+     *     empty, or contains a NUL character
      */
     static void validateName(char[] name, String label) {
-        if (name == null || name.length == 0) {
-            throw new IllegalArgumentException(label + " cannot be null or empty");
+        if (Objects.isNull(label)) {
+            throw new IllegalArgumentException("Label cannot be null");
+        }
+        if (StringUtils.isBlank(label)) {
+            throw new IllegalArgumentException("Label must not be blank");
+        }
+        if (Objects.isNull(name)) {
+            throw new IllegalArgumentException(label + " name cannot be null");
+        }
+        if (name.length == 0) {
+            throw new IllegalArgumentException(label + " name cannot be empty");
         }
         for (char c : name) {
             if (c == '\0') {
-                throw new IllegalArgumentException(label + " cannot contain NUL characters");
+                throw new IllegalArgumentException(label + " name cannot contain NUL characters");
             }
         }
     }
@@ -61,10 +73,21 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      * @param data the character array to validate
      * @param limit the maximum allowed byte size
      * @param errorMessage the exception message prefix if the limit is exceeded
+     * @throws IllegalArgumentException if {@code errorMessage} is blank, {@code limit} is not
+     *     positive, {@code data} is null or empty, or its encoded size exceeds {@code limit}
      */
     private static void validateDataSize(char[] data, long limit, String errorMessage) {
-        if (data == null || data.length == 0) {
-            throw new IllegalArgumentException(errorMessage + " cannot be null or empty");
+        if (StringUtils.isBlank(errorMessage)) {
+            throw new IllegalArgumentException("ErrorMessage must not be blank");
+        }
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be positive");
+        }
+        if (Objects.isNull(data)) {
+            throw new IllegalArgumentException(errorMessage + " data cannot be null");
+        }
+        if (data.length == 0) {
+            throw new IllegalArgumentException(errorMessage + " data cannot be empty");
         }
         Charset charset = IS_WINDOWS ? StandardCharsets.UTF_16LE : StandardCharsets.UTF_8;
         ByteBuffer byteBuffer = charset.encode(CharBuffer.wrap(data));
@@ -85,6 +108,12 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      * @throws IllegalArgumentException if the key is null, empty, contains NUL or exceeds limits
      */
     static void validateKey(char[] key) {
+        if (Objects.isNull(key)) {
+            throw new IllegalArgumentException("Key cannot be null");
+        }
+        if (key.length == 0) {
+            throw new IllegalArgumentException("Key cannot be empty");
+        }
         validateName(key, "Key");
         validateDataSize(key, MAX_KEY_BYTE_SIZE, "Key");
     }
@@ -96,6 +125,12 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      * @throws IllegalArgumentException if the secret is null, empty, or exceeds platform limits
      */
     final void validateSecret(char[] secret) {
+        if (Objects.isNull(secret)) {
+            throw new IllegalArgumentException("Secret cannot be null");
+        }
+        if (secret.length == 0) {
+            throw new IllegalArgumentException("Secret cannot be empty");
+        }
         long limit =
                 switch (this) {
                     case WindowsCredentialManagerStrategy _ ->
@@ -166,8 +201,15 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      * @param bytes the encoded bytes
      * @param charset the charset to decode with
      * @return a new array holding exactly the decoded characters (caller must zero-fill it)
+     * @throws IllegalArgumentException if {@code bytes} or {@code charset} is null
      */
     static char[] decodeToChars(ByteBuffer bytes, Charset charset) {
+        if (Objects.isNull(bytes)) {
+            throw new IllegalArgumentException("Bytes buffer cannot be null");
+        }
+        if (Objects.isNull(charset)) {
+            throw new IllegalArgumentException("Charset cannot be null");
+        }
         CharBuffer decoded = charset.decode(bytes);
         try {
             char[] chars = new char[decoded.remaining()];
@@ -184,7 +226,7 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      * <p>Memory hygiene: the returned buffer is a heap copy of the data. The caller is responsible
      * for wiping it with {@link #wipe(ByteBuffer)} once it has been copied to native memory.
      *
-     * @param arena the memory arena the caller will allocate from (only checked for null here)
+     * @param arena the memory arena the caller will allocate from
      * @param data the character array to encode
      * @param charset the charset to use for encoding
      * @return a new heap buffer holding the encoded bytes, ready to be read
@@ -195,8 +237,11 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
         if (Objects.isNull(arena)) {
             throw new IllegalArgumentException("Arena cannot be null");
         }
-        if (data == null || data.length == 0) {
-            throw new IllegalArgumentException("Data cannot be null or empty");
+        if (Objects.isNull(data)) {
+            throw new IllegalArgumentException("Data cannot be null");
+        }
+        if (data.length == 0) {
+            throw new IllegalArgumentException("Data cannot be empty");
         }
         if (Objects.isNull(charset)) {
             throw new IllegalArgumentException("Charset cannot be null");
@@ -288,8 +333,15 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      * @param message the message used when wrapping
      * @param t the caught throwable
      * @return the exception to throw
+     * @throws IllegalArgumentException if {@code message} is blank or {@code t} is null
      */
     static NativeVaultException nativeFailure(String message, Throwable t) {
+        if (StringUtils.isBlank(message)) {
+            throw new IllegalArgumentException("Message must not be blank");
+        }
+        if (Objects.isNull(t)) {
+            throw new IllegalArgumentException("Throwable cannot be null");
+        }
         if (t instanceof Error error) {
             throw error;
         }
