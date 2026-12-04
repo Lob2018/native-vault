@@ -81,11 +81,11 @@ try {
 }
 ```
 Visual inspection of the corresponding stored entry (`namespace` `fr.softsf.myapp`, `key` `uniquekey`, value `my-critical-secret`) across supported platforms:
-| OS | Namespace | Key | UI app | Visual |
-| --- | --- | --- | --- | --- |
-| Linux | `libsecret` schema name | `key` attribute | *Passwords and Keys* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Linux.jpg" width="240" alt="Linux UI"> |
-| macOS | `kSecAttrService` | `kSecAttrAccount` | *Keychain Access* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/macOS.jpg" width="240" alt="macOS UI"> |
-| Windows | `TargetName` (`namespace.key`) | `TargetName` suffix (`namespace.key`) | *Credential Manager* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Windows.jpg" width="240" alt="Windows UI"> |
+| OS | Namespace | Key | Secret | UI app | Visual |
+| --- | --- | --- | --- | --- | --- |
+| Linux | `libsecret` schema name | `key` attribute | `libsecret` item password | *Passwords and Keys* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Linux.jpg" width="240" alt="Linux UI"> |
+| macOS | `kSecAttrService` | `kSecAttrAccount` | `kSecValueData` | *Keychain Access* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/macOS.jpg" width="240" alt="macOS UI"> |
+| Windows | `TargetName` (`<namespace>.<key>`) | `TargetName` (`<namespace>.<key>`) | `CredentialBlob` | *Credential Manager* | <img src="https://raw.githubusercontent.com/Lob2018/native-vault/master/.myresources/images/Windows.jpg" width="240" alt="Windows UI"> |
 
 # How to build
 
