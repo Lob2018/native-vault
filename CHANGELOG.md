@@ -4,6 +4,43 @@
 ## Unreleased - 
 
 
+🛠️ build dependabot.yml,codeql.yml,openssf_score_card.yml,osv-scanner-scheduled.yml,qodana_code_quality.yml,release.yml,_template__of_JUnit.xml,sonarlint.xml,.snyk,.sonarcloud.properties,CHANGELOG.md,jreleaser.yml,mvnw,pom.xml,module-info.java: Configure CI/CD, JReleaser, quality gates, and project metadata for release readiness
+- dependabot.yml :
+  - Add weekly dependency updates for maven and github-actions ecosystems
+- codeql.yml :
+  - Add CodeQL Java analysis workflow on push, pull_request, and weekly schedule
+- openssf_score_card.yml :
+  - Add OpenSSF Scorecard workflow on main push, branch_protection_rule, and weekly schedule
+- osv-scanner-scheduled.yml :
+  - Add OSV-Scanner scheduled and main/develop push workflow
+- qodana_code_quality.yml :
+  - Add Qodana code quality workflow on main/develop push, pull_request, and workflow_dispatch
+- release.yml :
+  - Add main push workflow with sequential SonarCloud gate, parallel Linux/Windows/macOS/macOS-x86_64 tests, and JReleaser release job
+- _template__of_JUnit.xml :
+  - Update JUnit run configuration template
+- sonarlint.xml :
+  - Add SonarLint project binding for Lob2018_native-vault
+- .snyk :
+  - Exclude docs directory from Snyk scanning
+- .sonarcloud.properties :
+  - Configure SonarCloud project settings, source/test paths, exclusions, and JaCoCo XML report path
+- CHANGELOG.md :
+  - Update changelog entries under Unreleased
+- jreleaser.yml :
+  - Configure native-vault project metadata, AGPL-3.0 license, author Lob2018, and GitHub release settings with conventional-commits changelog
+- mvnw :
+  - Make Maven wrapper executable
+- pom.xml :
+  - Add description, URL, and AGPL-3.0 license metadata
+  - Add jreleaser.version property set to 1.27.0
+  - Configure maven-deploy-plugin staging repository, maven-javadoc-plugin, maven-source-plugin, and jreleaser-maven-plugin
+- module-info.java :
+  - Add Javadoc comment to fr.softsf.vault module declaration
+- Tests pass.
+
+([12771eccba901cb](https://github.com/Lob2018/native-vault/commit/12771eccba901cb1b08296a076a8d16c112532ac))
+
 📚 docs Doxygen and sync class diagram with derived Linux label
 
 ([548da8b04aa7b93](https://github.com/Lob2018/native-vault/commit/548da8b04aa7b934382d1f162730b2b2a32cc76b))
