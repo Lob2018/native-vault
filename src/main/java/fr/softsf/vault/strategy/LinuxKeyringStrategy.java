@@ -36,7 +36,7 @@ import fr.softsf.vault.internal.CrossPlatformVaultLoader;
 public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
     private static final String LIB_NAME = "libsecret-1.so.0";
     private static final String GLIB_LIB_NAME = "libglib-2.0.so.0";
-    private static final String LABEL = "NativeVault Secret";
+    private static final int MAX_LABEL_CHARS = 255;
     private static final long GERROR_MESSAGE_OFFSET = 8L;
     private static final long GERROR_MESSAGE_MAX_BYTES = 4096L;
     private static final String KEY = "key";
@@ -133,6 +133,7 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
     }
 
     private final MemorySegment schemaSegment;
+    private final String label;
 
     /**
      * Initializes a new instance of the {@code LinuxKeyringStrategy} with a custom namespace.
@@ -144,6 +145,7 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
         validateName(schemaName, "Schema name");
         // GC-managed arena: the name, attribute name and schema segments share its scope, which
         // stays reachable through schemaSegment (and is kept alive during every native call).
+        this.label = buildLabel(schemaName);
         Arena arena = Arena.ofAuto();
         // The schema keeps a POINTER to this name: it must stay intact (never zero-filled).
         MemorySegment nameSegment = allocateTerminated(arena, schemaName, StandardCharsets.UTF_8);
@@ -170,6 +172,32 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
         segment.set(ValueLayout.ADDRESS, attr1Offset, MemorySegment.NULL);
         segment.set(ValueLayout.JAVA_INT, attr1Offset + ValueLayout.ADDRESS.byteSize(), 0);
         this.schemaSegment = segment;
+    }
+
+    /**
+     * Builds a length-bounded display label from {@code schemaName} for libsecret items without
+     * exposing secret keys.
+     *
+     * @param schemaName the schema name character array
+     * @return the sanitized display label, or {@code "NativeVault"} if no printable characters
+     *     remain
+     * @throws IllegalArgumentException if {@code schemaName} is null, empty, or contains a NUL
+     *     character
+     */
+    private static String buildLabel(char[] schemaName) {
+        validateName(schemaName, "Schema name");
+        int limit = Math.min(schemaName.length, MAX_LABEL_CHARS);
+        StringBuilder builder = new StringBuilder(limit);
+        for (int i = 0; i < limit; i++) {
+            char c = schemaName[i];
+            if (!Character.isISOControl(c)) {
+                builder.append(c);
+            }
+        }
+        if (builder.isEmpty()) {
+            builder.append("NativeVault");
+        }
+        return builder.toString();
     }
 
     /**
@@ -300,7 +328,7 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
                 keySeg = allocateTerminated(arena, key, StandardCharsets.UTF_8);
                 secretSeg = allocateTerminated(arena, secret, StandardCharsets.UTF_8);
                 MemorySegment attrKeySeg = arena.allocateFrom(KEY, StandardCharsets.UTF_8);
-                MemorySegment labelSeg = arena.allocateFrom(LABEL, StandardCharsets.UTF_8);
+                MemorySegment labelSeg = arena.allocateFrom(label, StandardCharsets.UTF_8);
                 MemorySegment errorPtr = arena.allocate(ValueLayout.ADDRESS);
                 int stored =
                         (int)

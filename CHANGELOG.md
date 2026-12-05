@@ -4,6 +4,19 @@
 ## Unreleased - 
 
 
+📚 docs README.md: Document stored secret fields across platforms
+- README.md :
+  - Add Secret column to platform visual inspection table
+  - Update Windows TargetName mapping to &lt;namespace&gt;.&lt;key&gt; across Namespace and Key columns
+  - Set platform secret fields to libsecret item password, kSecValueData, and CredentialBlob
+- Tests pass.
+
+([27f4f1f57e5b855](https://github.com/Lob2018/native-vault/commit/27f4f1f57e5b855b73bd65308623e3ff7269cc03))
+
+📚 docs Doxygen
+
+([fd7be8fc8ebcaae](https://github.com/Lob2018/native-vault/commit/fd7be8fc8ebcaae55ffedb7b0001c8427f8fb6c2))
+
 ♻️ refactor NativeVault, AbstractVaultStrategy, LinuxKeyringStrategy, MacKeychainStrategy, WindowsCredentialManagerStrategy: Harden input validation, zero-fill sensitive buffers, and document guards
 - NativeVault :
   - Add &#x60;RESERVED_KEY_PREFIX_CHARS&#x60; constant and &#x60;startsWithReservedPrefix&#x60; helper to avoid &#x60;String&#x60; allocation on key validation
