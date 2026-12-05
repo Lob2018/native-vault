@@ -1,0 +1,18 @@
+project:
+  name: native-vault
+  description: Unified Java library interface for secure credential storage backed by active user session operating system managers using the FFM API
+  links:
+    homepage: https://github.com/Lob2018/native-vault
+    documentation: https://lob2018.github.io/native-vault/
+  license: AGPL-3.0
+  authors:
+    - Lob2018
+
+release:
+  github:
+    owner: Lob2018
+    name: native-vault
+    overwrite: false
+    changelog:
+      formatted: ALWAYS
+      preset: conventional-commits

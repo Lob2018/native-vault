@@ -4,6 +4,10 @@
 ## Unreleased - 
 
 
+📚 docs Doxygen and sync class diagram with derived Linux label
+
+([548da8b04aa7b93](https://github.com/Lob2018/native-vault/commit/548da8b04aa7b934382d1f162730b2b2a32cc76b))
+
 📚 docs Doxygen
 
 ([2267ebe4264e663](https://github.com/Lob2018/native-vault/commit/2267ebe4264e6639d3744f07c31db1f15110d74d))

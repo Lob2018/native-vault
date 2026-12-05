@@ -6,9 +6,18 @@
   <artifactId>native-vault</artifactId>
   <version>0.1.0</version>
   <name>NativeVault</name>
+  <description>Unified Java library interface for secure credential storage backed by active user session operating system managers using the FFM API.</description>
+  <url>https://github.com/Lob2018/native-vault</url>
   <organization>
     <name>Soft64.fr</name>
   </organization>
+  <licenses>
+    <license>
+      <name>GNU Affero General Public License v3.0</name>
+      <url>https://www.gnu.org/licenses/agpl-3.0.html</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
   <!-- Developer information -->
   <developers>
     <developer>
@@ -28,6 +37,7 @@
   </scm>
   <!-- Project properties -->
   <properties>
+    <jreleaser.version>1.27.0</jreleaser.version>
     <junit.version>5.11.4</junit.version>
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -230,6 +240,43 @@
           </execution>
         </executions>
       </plugin>
+      <!-- Maven deploy plugin staging configuration for JReleaser -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-deploy-plugin</artifactId>
+        <version>3.1.4</version>
+        <configuration>
+          <altDeploymentRepository>local-staging::default::file://${project.build.directory}/staging-deploy</altDeploymentRepository>
+        </configuration>
+      </plugin>
+      <!-- Maven Javadoc plugin -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <version>3.11.2</version>
+        <executions>
+          <execution>
+            <id>attach-javadocs</id>
+            <goals>
+              <goal>jar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+      <!-- Maven Source plugin -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.3.1</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <goals>
+              <goal>jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
       <!-- Surefire plugin for running tests -->
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -262,6 +309,15 @@
             <phase>test</phase>
           </execution>
         </executions>
+      </plugin>
+      <!-- JReleaser plugin -->
+      <plugin>
+        <groupId>org.jreleaser</groupId>
+        <artifactId>jreleaser-maven-plugin</artifactId>
+        <version>${jreleaser.version}</version>
+        <configuration>
+          <configFile>jreleaser.yml</configFile>
+        </configuration>
       </plugin>
       <!-- CHANGELOG plugin-->
       <plugin>
