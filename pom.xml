@@ -42,6 +42,8 @@
     <maven.compiler.release>25</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spotless-maven-plugin.skip>false</spotless-maven-plugin.skip>
+    <sonar.host.url>https://sonarcloud.io</sonar.host.url>
+    <sonar.organization>lob2018</sonar.organization>
   </properties>
   <!-- Project dependencies -->
   <dependencies>
