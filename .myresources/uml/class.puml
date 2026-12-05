@@ -60,7 +60,7 @@ package "fr.softsf.vault.strategy" {
     class LinuxKeyringStrategy {
         {static} - String LIB_NAME
         {static} - String GLIB_LIB_NAME
-        {static} - String LABEL
+        {static} - int MAX_LABEL_CHARS
         {static} - long GERROR_MESSAGE_OFFSET
         {static} - long GERROR_MESSAGE_MAX_BYTES
         {static} - String KEY
@@ -68,6 +68,7 @@ package "fr.softsf.vault.strategy" {
         {static} - String ATTRIBUTES
         {static} - MemoryLayout SECRET_SCHEMA_LAYOUT
         - MemorySegment schemaSegment
+        - String label
         {static} - MethodHandle STORE_HANDLE
         {static} - MethodHandle LOOKUP_HANDLE
         {static} - MethodHandle CLEAR_HANDLE
@@ -78,6 +79,7 @@ package "fr.softsf.vault.strategy" {
         + Optional<char[]> retrieve(char[] key)
         + boolean delete(char[] key)
         + boolean exists(char[] key)
+        {static} - String buildLabel(char[] schemaName)
         {static} - void throwIfError(MemorySegment errorPtr, String operation)
         {static} - void freeGError(MemorySegment gError)
         - MemorySegment lookup(Arena arena, MemorySegment keySeg, String operation)

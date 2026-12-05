@@ -4,6 +4,10 @@
 ## Unreleased - 
 
 
+📚 docs Doxygen
+
+([2267ebe4264e663](https://github.com/Lob2018/native-vault/commit/2267ebe4264e6639d3744f07c31db1f15110d74d))
+
 ♻️ refactor LinuxKeyringStrategy, Linux.jpg: Derive bounded libsecret item label from schema name, and update Linux visual with it
 - LinuxKeyringStrategy :
   - Add MAX_LABEL_CHARS constant and buildLabel method to produce a sanitized label from schemaName without secret keys or suffix
