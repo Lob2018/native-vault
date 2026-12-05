@@ -1,5 +1,9 @@
 var NAVTREEINDEX1 =
 {
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a568caeb8b4d6db0f3a59f7f341b1bb57":[2,0,0,0,0,2,3,26],
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a58a9f6410cb39c3bfe6324c2f59e7d6e":[1,0,0,0,0,2,3,14],
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a58a9f6410cb39c3bfe6324c2f59e7d6e":[2,0,0,0,0,2,3,14],
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a5b1a286df9e008f590cf3a25cd5dea13":[1,0,0,0,0,2,3,4],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a5b1a286df9e008f590cf3a25cd5dea13":[2,0,0,0,0,2,3,4],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a603d4674d0b7e190bbc9e1d4fc6f77a5":[1,0,0,0,0,2,3,28],
 "classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a603d4674d0b7e190bbc9e1d4fc6f77a5":[2,0,0,0,0,2,3,28],

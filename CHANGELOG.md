@@ -4,6 +4,16 @@
 ## Unreleased - 
 
 
+♻️ refactor LinuxKeyringStrategy, Linux.jpg: Derive bounded libsecret item label from schema name, and update Linux visual with it
+- LinuxKeyringStrategy :
+  - Add MAX_LABEL_CHARS constant and buildLabel method to produce a sanitized label from schemaName without secret keys or suffix
+  - Remove LABEL_SUFFIX constant and update constructor and Javadocs
+- Linux.jpg :
+  - Update Linux keyring UI visual to reflect the derived item label
+- Tests pass
+
+([6cce9c276648101](https://github.com/Lob2018/native-vault/commit/6cce9c27664810130276a6230a15ed6b589e63f2))
+
 📚 docs README.md: Document stored secret fields across platforms
 - README.md :
   - Add Secret column to platform visual inspection table

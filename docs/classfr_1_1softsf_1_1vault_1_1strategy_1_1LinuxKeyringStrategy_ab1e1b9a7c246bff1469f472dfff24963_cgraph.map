@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.LinuxKeyringStrategy.LinuxKeyringStrategy" name="fr.softsf.vault.strategy.LinuxKeyringStrategy.LinuxKeyringStrategy">
+<area shape="rect" id="Node000001" title="Initializes a new instance of the LinuxKeyringStrategy with a custom namespace." alt="" coords="5,5,252,67"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a5993895963772ee6d994fdd46b294ad9" title="Builds a length&#45;bounded display label from schemaName for libsecret items without exposing secret key..." alt="" coords="300,14,529,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,34,287,36,282,36,252,39"/>
+</map>

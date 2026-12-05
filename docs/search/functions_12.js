@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['zerofill_0',['zeroFill',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a616807be3fb16da61f893b8344accd6d',1,'fr.softsf.vault.strategy.AbstractVaultStrategy.zeroFill(MemorySegment segment)'],['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a4b05fdc0ed34baa8da979bb5330f0fba',1,'fr.softsf.vault.strategy.AbstractVaultStrategy.zeroFill(char[] array)']]]
+  ['win32error_0',['win32Error',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html#ad439c2deb746f26513484b332215587e',1,'fr::softsf::vault::strategy::WindowsCredentialManagerStrategy']]],
+  ['windowscredentialmanagerstrategy_1',['WindowsCredentialManagerStrategy',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html#ad8c789c09a44fcd6f11803ed89c288be',1,'fr::softsf::vault::strategy::WindowsCredentialManagerStrategy']]],
+  ['wipe_2',['wipe',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d',1,'fr.softsf.vault.strategy.AbstractVaultStrategy.wipe(ByteBuffer buffer)'],['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a68fded9e076b37f4a486df2375c46b73',1,'fr.softsf.vault.strategy.AbstractVaultStrategy.wipe(CharBuffer buffer)']]],
+  ['withkeychain_3',['withKeychain',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#abc2012b219cf69c58080a847b002364f',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]]
 ];

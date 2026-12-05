@@ -133,88 +133,93 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html" target="_top" xlink:title="Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with GError reporti...">
-<polygon fill="white" stroke="none" points="440.38,-1716.25 229.62,-1716.25 229.62,-945.25 440.38,-945.25 440.38,-1716.25"/>
-<text xml:space="preserve" text-anchor="start" x="280.62" y="-1702.75" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="start" x="282.88" y="-1690" font-family="Helvetica,sans-Serif" font-size="10.00">LinuxKeyringStrategy</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1673.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1673.25" font-family="Helvetica,sans-Serif" font-size="10.00">final MemorySegment</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1660.5" font-family="Helvetica,sans-Serif" font-size="10.00"> schemaSegment</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1643.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1643.75" font-family="Helvetica,sans-Serif" font-size="10.00">static final String</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1631" font-family="Helvetica,sans-Serif" font-size="10.00"> ATTRIBUTES</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1614.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1614.25" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1601.5" font-family="Helvetica,sans-Serif" font-size="10.00"> CLEAR_HANDLE</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1584.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1584.75" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1572" font-family="Helvetica,sans-Serif" font-size="10.00"> G_ERROR_FREE_HANDLE</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1555.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1555.25" font-family="Helvetica,sans-Serif" font-size="10.00">static final long GERROR</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1542.5" font-family="Helvetica,sans-Serif" font-size="10.00">_MESSAGE_MAX_BYTES</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1525.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1525.75" font-family="Helvetica,sans-Serif" font-size="10.00">static final long GERROR</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1513" font-family="Helvetica,sans-Serif" font-size="10.00">_MESSAGE_OFFSET</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1496.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1496.25" font-family="Helvetica,sans-Serif" font-size="10.00">static final String</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1483.5" font-family="Helvetica,sans-Serif" font-size="10.00"> GLIB_LIB_NAME</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1466.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1466.75" font-family="Helvetica,sans-Serif" font-size="10.00">static final String KEY</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1450" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1450" font-family="Helvetica,sans-Serif" font-size="10.00">static final String</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1437.25" font-family="Helvetica,sans-Serif" font-size="10.00"> LABEL</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1420.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1420.5" font-family="Helvetica,sans-Serif" font-size="10.00">static final String</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1407.75" font-family="Helvetica,sans-Serif" font-size="10.00"> LIB_NAME</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1391" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1391" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1378.25" font-family="Helvetica,sans-Serif" font-size="10.00"> LOOKUP_HANDLE</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1361.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1361.5" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1348.75" font-family="Helvetica,sans-Serif" font-size="10.00"> SECRET_FREE_HANDLE</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1332" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1332" font-family="Helvetica,sans-Serif" font-size="10.00">static final MemoryLayout</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1319.25" font-family="Helvetica,sans-Serif" font-size="10.00"> SECRET_SCHEMA_ATTRIBUTE_LAYOUT</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1302.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1302.5" font-family="Helvetica,sans-Serif" font-size="10.00">static final MemoryLayout</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1289.75" font-family="Helvetica,sans-Serif" font-size="10.00"> SECRET_SCHEMA_LAYOUT</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1273" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1273" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1260.25" font-family="Helvetica,sans-Serif" font-size="10.00"> STORE_HANDLE</text>
-<text xml:space="preserve" text-anchor="start" x="233.62" y="-1243.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1243.5" font-family="Helvetica,sans-Serif" font-size="10.00">LinuxKeyringStrategy</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1230.75" font-family="Helvetica,sans-Serif" font-size="10.00">(char[] schemaName)</text>
-<text xml:space="preserve" text-anchor="start" x="233.62" y="-1214" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1214" font-family="Helvetica,sans-Serif" font-size="10.00">boolean delete(char</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1201.25" font-family="Helvetica,sans-Serif" font-size="10.00">[] key)</text>
-<text xml:space="preserve" text-anchor="start" x="233.62" y="-1184.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1184.5" font-family="Helvetica,sans-Serif" font-size="10.00">boolean exists(char</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1171.75" font-family="Helvetica,sans-Serif" font-size="10.00">[] key)</text>
-<text xml:space="preserve" text-anchor="start" x="233.62" y="-1155" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1155" font-family="Helvetica,sans-Serif" font-size="10.00">Optional&lt; char[]&gt; retrieve</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1142.25" font-family="Helvetica,sans-Serif" font-size="10.00">(char[] key)</text>
-<text xml:space="preserve" text-anchor="start" x="233.62" y="-1125.5" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1125.5" font-family="Helvetica,sans-Serif" font-size="10.00">boolean store(char</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1112.75" font-family="Helvetica,sans-Serif" font-size="10.00">[] key, char[] secret)</text>
-<text xml:space="preserve" text-anchor="start" x="233.62" y="-1096" font-family="Helvetica,sans-Serif" font-size="10.00">~</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1096" font-family="Helvetica,sans-Serif" font-size="10.00">[static initializer]</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1079.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1079.25" font-family="Helvetica,sans-Serif" font-size="10.00">MemorySegment lookup</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1066.5" font-family="Helvetica,sans-Serif" font-size="10.00">(Arena arena, MemorySegment</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1053.75" font-family="Helvetica,sans-Serif" font-size="10.00"> keySeg, String operation)</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1037" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1037" font-family="Helvetica,sans-Serif" font-size="10.00">static long cStringLength</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1024.25" font-family="Helvetica,sans-Serif" font-size="10.00">(MemorySegment pointer)</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-1007.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-1007.5" font-family="Helvetica,sans-Serif" font-size="10.00">static void freeGError</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-994.75" font-family="Helvetica,sans-Serif" font-size="10.00">(MemorySegment gError)</text>
-<text xml:space="preserve" text-anchor="start" x="235.88" y="-978" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-978" font-family="Helvetica,sans-Serif" font-size="10.00">static void throwIfError</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-965.25" font-family="Helvetica,sans-Serif" font-size="10.00">(MemorySegment errorPtr,</text>
-<text xml:space="preserve" text-anchor="start" x="245.88" y="-952.5" font-family="Helvetica,sans-Serif" font-size="10.00"> String operation)</text>
-<polygon fill="#666666" stroke="#666666" points="229.62,-1684.75 229.62,-1684.75 440.38,-1684.75 440.38,-1684.75 229.62,-1684.75"/>
-<polygon fill="#666666" stroke="#666666" points="229.62,-1255 229.62,-1255 243.88,-1255 243.88,-1255 229.62,-1255"/>
-<polygon fill="#666666" stroke="#666666" points="243.88,-1255 243.88,-1255 440.38,-1255 440.38,-1255 243.88,-1255"/>
-<polygon fill="none" stroke="#666666" points="229.62,-945.25 229.62,-1716.25 440.38,-1716.25 440.38,-945.25 229.62,-945.25"/>
+<polygon fill="white" stroke="none" points="440.38,-1739.38 229.62,-1739.38 229.62,-922.12 440.38,-922.12 440.38,-1739.38"/>
+<text xml:space="preserve" text-anchor="start" x="280.62" y="-1725.88" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="start" x="282.88" y="-1713.12" font-family="Helvetica,sans-Serif" font-size="10.00">LinuxKeyringStrategy</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1696.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1696.38" font-family="Helvetica,sans-Serif" font-size="10.00">final String label</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1679.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1679.62" font-family="Helvetica,sans-Serif" font-size="10.00">final MemorySegment</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1666.88" font-family="Helvetica,sans-Serif" font-size="10.00"> schemaSegment</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1650.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1650.12" font-family="Helvetica,sans-Serif" font-size="10.00">static final String</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1637.38" font-family="Helvetica,sans-Serif" font-size="10.00"> ATTRIBUTES</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1620.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1620.62" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1607.88" font-family="Helvetica,sans-Serif" font-size="10.00"> CLEAR_HANDLE</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1591.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1591.12" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1578.38" font-family="Helvetica,sans-Serif" font-size="10.00"> G_ERROR_FREE_HANDLE</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1561.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1561.62" font-family="Helvetica,sans-Serif" font-size="10.00">static final long GERROR</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1548.88" font-family="Helvetica,sans-Serif" font-size="10.00">_MESSAGE_MAX_BYTES</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1532.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1532.12" font-family="Helvetica,sans-Serif" font-size="10.00">static final long GERROR</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1519.38" font-family="Helvetica,sans-Serif" font-size="10.00">_MESSAGE_OFFSET</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1502.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1502.62" font-family="Helvetica,sans-Serif" font-size="10.00">static final String</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1489.88" font-family="Helvetica,sans-Serif" font-size="10.00"> GLIB_LIB_NAME</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1473.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1473.12" font-family="Helvetica,sans-Serif" font-size="10.00">static final String KEY</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1456.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1456.38" font-family="Helvetica,sans-Serif" font-size="10.00">static final String</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1443.62" font-family="Helvetica,sans-Serif" font-size="10.00"> LIB_NAME</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1426.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1426.88" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1414.12" font-family="Helvetica,sans-Serif" font-size="10.00"> LOOKUP_HANDLE</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1397.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1397.38" font-family="Helvetica,sans-Serif" font-size="10.00">static final int MAX</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1384.62" font-family="Helvetica,sans-Serif" font-size="10.00">_LABEL_CHARS</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1367.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1367.88" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1355.12" font-family="Helvetica,sans-Serif" font-size="10.00"> SECRET_FREE_HANDLE</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1338.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1338.38" font-family="Helvetica,sans-Serif" font-size="10.00">static final MemoryLayout</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1325.62" font-family="Helvetica,sans-Serif" font-size="10.00"> SECRET_SCHEMA_ATTRIBUTE_LAYOUT</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1308.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1308.88" font-family="Helvetica,sans-Serif" font-size="10.00">static final MemoryLayout</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1296.12" font-family="Helvetica,sans-Serif" font-size="10.00"> SECRET_SCHEMA_LAYOUT</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1279.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1279.38" font-family="Helvetica,sans-Serif" font-size="10.00">static final MethodHandle</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1266.62" font-family="Helvetica,sans-Serif" font-size="10.00"> STORE_HANDLE</text>
+<text xml:space="preserve" text-anchor="start" x="233.62" y="-1249.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1249.88" font-family="Helvetica,sans-Serif" font-size="10.00">LinuxKeyringStrategy</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1237.12" font-family="Helvetica,sans-Serif" font-size="10.00">(char[] schemaName)</text>
+<text xml:space="preserve" text-anchor="start" x="233.62" y="-1220.38" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1220.38" font-family="Helvetica,sans-Serif" font-size="10.00">boolean delete(char</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1207.62" font-family="Helvetica,sans-Serif" font-size="10.00">[] key)</text>
+<text xml:space="preserve" text-anchor="start" x="233.62" y="-1190.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1190.88" font-family="Helvetica,sans-Serif" font-size="10.00">boolean exists(char</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1178.12" font-family="Helvetica,sans-Serif" font-size="10.00">[] key)</text>
+<text xml:space="preserve" text-anchor="start" x="233.62" y="-1161.38" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1161.38" font-family="Helvetica,sans-Serif" font-size="10.00">Optional&lt; char[]&gt; retrieve</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1148.62" font-family="Helvetica,sans-Serif" font-size="10.00">(char[] key)</text>
+<text xml:space="preserve" text-anchor="start" x="233.62" y="-1131.88" font-family="Helvetica,sans-Serif" font-size="10.00">+</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1131.88" font-family="Helvetica,sans-Serif" font-size="10.00">boolean store(char</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1119.12" font-family="Helvetica,sans-Serif" font-size="10.00">[] key, char[] secret)</text>
+<text xml:space="preserve" text-anchor="start" x="233.62" y="-1102.38" font-family="Helvetica,sans-Serif" font-size="10.00">~</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1102.38" font-family="Helvetica,sans-Serif" font-size="10.00">[static initializer]</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1085.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1085.62" font-family="Helvetica,sans-Serif" font-size="10.00">MemorySegment lookup</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1072.88" font-family="Helvetica,sans-Serif" font-size="10.00">(Arena arena, MemorySegment</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1060.12" font-family="Helvetica,sans-Serif" font-size="10.00"> keySeg, String operation)</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1043.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1043.38" font-family="Helvetica,sans-Serif" font-size="10.00">static String buildLabel</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1030.62" font-family="Helvetica,sans-Serif" font-size="10.00">(char[] schemaName)</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-1013.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1013.88" font-family="Helvetica,sans-Serif" font-size="10.00">static long cStringLength</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-1001.12" font-family="Helvetica,sans-Serif" font-size="10.00">(MemorySegment pointer)</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-984.38" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-984.38" font-family="Helvetica,sans-Serif" font-size="10.00">static void freeGError</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-971.62" font-family="Helvetica,sans-Serif" font-size="10.00">(MemorySegment gError)</text>
+<text xml:space="preserve" text-anchor="start" x="235.88" y="-954.88" font-family="Helvetica,sans-Serif" font-size="10.00">&#45;</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-954.88" font-family="Helvetica,sans-Serif" font-size="10.00">static void throwIfError</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-942.12" font-family="Helvetica,sans-Serif" font-size="10.00">(MemorySegment errorPtr,</text>
+<text xml:space="preserve" text-anchor="start" x="245.88" y="-929.38" font-family="Helvetica,sans-Serif" font-size="10.00"> String operation)</text>
+<polygon fill="#666666" stroke="#666666" points="229.62,-1707.88 229.62,-1707.88 440.38,-1707.88 440.38,-1707.88 229.62,-1707.88"/>
+<polygon fill="#666666" stroke="#666666" points="229.62,-1261.38 229.62,-1261.38 243.88,-1261.38 243.88,-1261.38 229.62,-1261.38"/>
+<polygon fill="#666666" stroke="#666666" points="243.88,-1261.38 243.88,-1261.38 440.38,-1261.38 440.38,-1261.38 243.88,-1261.38"/>
+<polygon fill="none" stroke="#666666" points="229.62,-922.12 229.62,-1739.38 440.38,-1739.38 440.38,-922.12 229.62,-922.12"/>
 </a>
 </g>
 </g>
@@ -222,8 +227,8 @@
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node3&#45;&gt;Node1</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M335,-934.03C335,-916.58 335,-899.04 335,-881.5"/>
-<polygon fill="none" stroke="#63b8ff" points="331.5,-933.97 335,-943.97 338.5,-933.97 331.5,-933.97"/>
+<path fill="none" stroke="#63b8ff" d="M335,-910.74C335,-900.98 335,-891.2 335,-881.42"/>
+<polygon fill="none" stroke="#63b8ff" points="331.5,-910.68 335,-920.68 338.5,-910.68 331.5,-910.68"/>
 </a>
 </g>
 </g>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['label_0',['LABEL',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af974e7101293c2afae1c6502fe771b3c',1,'fr::softsf::vault::strategy::LinuxKeyringStrategy']]],
+  ['label_0',['label',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#aa81b51ac89835025f4d3862db878acf0',1,'fr::softsf::vault::strategy::LinuxKeyringStrategy']]],
   ['last_5ferror_5foffset_1',['LAST_ERROR_OFFSET',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html#a25c5f03381956929c9335b36e3489c6f',1,'fr::softsf::vault::strategy::WindowsCredentialManagerStrategy']]],
   ['lasterror_2',['lastError',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html#a308c89e9e933af768e29f9009414997a',1,'fr::softsf::vault::strategy::WindowsCredentialManagerStrategy']]],
   ['lib_5fname_3',['LIB_NAME',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#aad4f09499355e37e19bdfdfb780d9e7a',1,'fr.softsf.vault.strategy.LinuxKeyringStrategy.LIB_NAME'],['../classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html#a33c57fb53c19ef132b703626589c349c',1,'fr.softsf.vault.strategy.WindowsCredentialManagerStrategy.LIB_NAME']]],
