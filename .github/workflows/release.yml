@@ -146,7 +146,7 @@ jobs:
 
   release:
     name: Release with JReleaser
-    needs: [ sonarcloud_test_linux, test_windows, test_macos, test_macos_x86_4 ]
+    needs: [ sonarcloud_test_linux, test_windows, test_macos, test_macos_x86_64 ]
     runs-on: ubuntu-latest
     environment: production
     permissions:
