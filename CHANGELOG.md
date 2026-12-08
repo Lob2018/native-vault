@@ -1,8 +1,52 @@
 # Changelog
 
 
-## Unreleased - 
+## Unreleased - 2026-12-05
 
+
+🐛 fix .snyk, .sonarcloud.properties: Remove trailing spaces from workflow filenames
+- Tests pass.
+
+([e276b8774f93d70](https://github.com/Lob2018/native-vault/commit/e276b8774f93d706305ee263ee884fbd26739d63))
+
+🐛 fix osv-scanner-scheduled.yml, qodana_code_quality.yml: Remove trailing spaces from workflow filenames
+- osv-scanner-scheduled.yml :
+  - Rename from osv-scanner-scheduled.yml  to osv-scanner-scheduled.yml
+- qodana_code_quality.yml :
+  - Rename from qodana_code_quality.yml  to qodana_code_quality.yml
+- Tests pass.
+
+([ffa2b220b7b4f54](https://github.com/Lob2018/native-vault/commit/ffa2b220b7b4f546830f597c0e68b10e2198e923))
+
+🐛 fix connectedMode.json, pom.xml: Fix missing sonar.organization in SonarCloud analysis
+- connectedMode.json, pom.xml :
+    - Add connectedMode.json with sonarCloudOrganization lob2018 and projectKey Lob2018_native-vault
+    - Add sonar.host.url property set to https://sonarcloud.io in pom.xml
+    - Add sonar.organization property set to lob2018 in pom.xml
+- Tests pass
+
+([07fec080c516e56](https://github.com/Lob2018/native-vault/commit/07fec080c516e56263df7295b606298c5d6ec20a))
+
+🐛 fix release.yml: Fix test_macos_x86_64 job reference
+- release.yml :
+    - Fix test_macos_x86_64 dependency name in release job needs list
+- Tests pass
+
+([a6304d5910ac41e](https://github.com/Lob2018/native-vault/commit/a6304d5910ac41e1be00c48f470b27c3892d08b6))
+
+ci release.yml: Update Linux tests, D-Bus session, and SonarCloud job
+- release.yml :
+    - Fix YAML indentation under steps across all jobs
+    - Install libsecret-1-0, dbus-x11, and gnome-keyring on Linux runner
+    - Run Maven verification and SonarCloud analysis inside dbus-run-session with unlocked gnome-keyring-daemon
+    - Merge Linux test execution into sonarcloud_test_linux job and update downstream job dependencies
+- Tests pass
+
+([0844dc94faafdd4](https://github.com/Lob2018/native-vault/commit/0844dc94faafdd4cdb63e551a19a116d7230dce5))
+
+📚 docs Doxygen
+
+([68f26233315ebb4](https://github.com/Lob2018/native-vault/commit/68f26233315ebb4ac9e2bc59a9bf1bf714ff95c0))
 
 🛠️ build dependabot.yml,codeql.yml,openssf_score_card.yml,osv-scanner-scheduled.yml,qodana_code_quality.yml,release.yml,_template__of_JUnit.xml,sonarlint.xml,.snyk,.sonarcloud.properties,CHANGELOG.md,jreleaser.yml,mvnw,pom.xml,module-info.java: Configure CI/CD, JReleaser, quality gates, and project metadata for release readiness
 - dependabot.yml :
