@@ -65,13 +65,12 @@ public final class CrossPlatformVaultLoader {
             throw error;
         }
         return symbol.map(addr -> LINKER.downcallHandle(addr, descriptor, options))
-                .orElseThrow(
-                        () ->
-                                new UnsatisfiedLinkError(
-                                        "Failed to load native function "
-                                                + functionName
-                                                + " from "
-                                                + libraryName));
+                .orElseThrow(() ->
+                        new UnsatisfiedLinkError(
+                                "Failed to load native function "
+                                        + functionName
+                                        + " from "
+                                        + libraryName));
     }
 
     /**
