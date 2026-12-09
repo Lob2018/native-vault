@@ -1,0 +1,11 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException">
+<area shape="rect" id="Node000001" title="Tests key validation for null, empty, and NUL&#45;containing keys." alt="" coords="5,36,330,114"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="378,52,620,97"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="330,72,365,75,359,75,330,77"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="688,5,906,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="620,56,670,53,675,52,621,62"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="668,91,925,136"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="621,88,655,95,650,95,621,93"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="973,14,1170,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="906,34,960,36,955,36,906,39"/>
+</map>

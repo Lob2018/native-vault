@@ -106,7 +106,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Unit tests for strategy boundary conditions using package-private constants.  
+<p>Unit tests for strategy boundary conditions and package-private helpers.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Collaboration diagram for fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
@@ -117,12 +117,32 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pac-methods" class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
+<tr class="memitem:a01a1e119c33d4c27ef57984f7aad89fd" id="r_a01a1e119c33d4c27ef57984f7aad89fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01a1e119c33d4c27ef57984f7aad89fd">givenArenaAndData_whenAllocateSegmentOrTerminated_thenPopulateExpectedBytes</a> ()</td></tr>
+<tr class="memdesc:a01a1e119c33d4c27ef57984f7aad89fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests segment allocation and NUL-terminated segment allocation for UTF-8 and UTF-16LE.  <br /></td></tr>
+<tr class="memitem:a6b84dd157a88db69acbc751749da6958" id="r_a6b84dd157a88db69acbc751749da6958"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b84dd157a88db69acbc751749da6958">givenBuffersAndArrays_whenZeroFillOrWipe_thenClearContents</a> ()</td></tr>
+<tr class="memdesc:a6b84dd157a88db69acbc751749da6958"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests zero-filling of memory segments, character arrays, and heap buffers.  <br /></td></tr>
 <tr class="memitem:a77e61f75df15e90607a5133006da77bb" id="r_a77e61f75df15e90607a5133006da77bb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77e61f75df15e90607a5133006da77bb">givenExceedingMaxKeySize_whenSetSecret_thenThrowException</a> ()</td></tr>
 <tr class="memdesc:a77e61f75df15e90607a5133006da77bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that exceeding the maximum valid key boundary throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a>.  <br /></td></tr>
 <tr class="memitem:ab7213df773532ccaf9d0855da614d274" id="r_ab7213df773532ccaf9d0855da614d274"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7213df773532ccaf9d0855da614d274">givenExceedingMaxSecretSize_whenSetSecret_thenThrowException</a> ()</td></tr>
 <tr class="memdesc:ab7213df773532ccaf9d0855da614d274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that exceeding the platform maximum secret boundary throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a>.  <br /></td></tr>
+<tr class="memitem:a1a9098111cb4847a401c4dbf8bd5b372" id="r_a1a9098111cb4847a401c4dbf8bd5b372"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a9098111cb4847a401c4dbf8bd5b372">givenInvalidArgs_whenAllocateSegment_thenThrowIllegalArgumentException</a> ()</td></tr>
+<tr class="memdesc:a1a9098111cb4847a401c4dbf8bd5b372"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests allocation helpers when null or empty arguments are passed to encodeChecked.  <br /></td></tr>
+<tr class="memitem:aa8f7adfb6717926f890b06d3c16d0f22" id="r_aa8f7adfb6717926f890b06d3c16d0f22"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8f7adfb6717926f890b06d3c16d0f22">givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException</a> ()</td></tr>
+<tr class="memdesc:aa8f7adfb6717926f890b06d3c16d0f22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests key validation for null, empty, and NUL-containing keys.  <br /></td></tr>
+<tr class="memitem:ae78312eaf7419555a7b80dbc6a623f04" id="r_ae78312eaf7419555a7b80dbc6a623f04"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae78312eaf7419555a7b80dbc6a623f04">givenInvalidNameOrLabel_whenValidateName_thenThrowIllegalArgumentException</a> ()</td></tr>
+<tr class="memdesc:ae78312eaf7419555a7b80dbc6a623f04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests name validation for null, blank labels, and null, empty, or NUL-containing names.  <br /></td></tr>
 <tr class="memitem:afb40adee16f118cb4dd872dccb014ef3" id="r_afb40adee16f118cb4dd872dccb014ef3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb40adee16f118cb4dd872dccb014ef3">givenMaxExactValidKeyAndSecret_whenSetSecret_thenSuccess</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:afb40adee16f118cb4dd872dccb014ef3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests boundary conditions for maximum exact valid key and secret sizes across platforms.  <br /></td></tr>
+<tr class="memitem:abb570a328a5dee57282980da7e9aba16" id="r_abb570a328a5dee57282980da7e9aba16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb570a328a5dee57282980da7e9aba16">givenMemorySegments_whenIsNullPointer_thenReturnExpectedResult</a> ()</td></tr>
+<tr class="memdesc:abb570a328a5dee57282980da7e9aba16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests null pointer detection for null, NULL, zero-address, and non-null segments.  <br /></td></tr>
+<tr class="memitem:ab7d9cb4f0efd38878f6a678f8744a012" id="r_ab7d9cb4f0efd38878f6a678f8744a012"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7d9cb4f0efd38878f6a678f8744a012">givenNamespaceAndKey_whenConcatNamespaceAndKey_thenCombineOrThrow</a> ()</td></tr>
+<tr class="memdesc:ab7d9cb4f0efd38878f6a678f8744a012"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests concatenation of namespace and key as well as failure on invalid combined length.  <br /></td></tr>
+<tr class="memitem:a78e452db8bd7c5238350595bd8b619bf" id="r_a78e452db8bd7c5238350595bd8b619bf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78e452db8bd7c5238350595bd8b619bf">givenOversizedSecret_whenSetSecret_thenThrowNativeVaultException</a> ()</td></tr>
+<tr class="memdesc:a78e452db8bd7c5238350595bd8b619bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests strategy secret validation for oversized secrets via vault operations.  <br /></td></tr>
+<tr class="memitem:a8072363426d8bbf6034b9456af4aad63" id="r_a8072363426d8bbf6034b9456af4aad63"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8072363426d8bbf6034b9456af4aad63">givenThrowable_whenNativeFailure_thenWrapOrRethrowError</a> ()</td></tr>
+<tr class="memdesc:a8072363426d8bbf6034b9456af4aad63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests conversion of throwables into <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> while rethrowing Errors.  <br /></td></tr>
+<tr class="memitem:aa58277d34a376d3e0bc01875d7408a03" id="r_aa58277d34a376d3e0bc01875d7408a03"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa58277d34a376d3e0bc01875d7408a03">givenValidOrNullInput_whenDecodeToChars_thenDecodeOrThrow</a> ()</td></tr>
+<tr class="memdesc:aa58277d34a376d3e0bc01875d7408a03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests decoding bytes to a char array and rejecting null arguments.  <br /></td></tr>
 <tr class="memitem:a2f14cc5b2618446f4b3a83c7ccb09ded" id="r_a2f14cc5b2618446f4b3a83c7ccb09ded"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f14cc5b2618446f4b3a83c7ccb09ded">setUp</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:a2f14cc5b2618446f4b3a83c7ccb09ded"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up the test environment before each test execution.  <br /></td></tr>
 <tr class="memitem:aa3b629cd2433369ee6a7e60b7778f2f9" id="r_aa3b629cd2433369ee6a7e60b7778f2f9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3b629cd2433369ee6a7e60b7778f2f9">tearDown</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
@@ -141,8 +161,74 @@ Static Private Attributes</h2></td></tr>
 <tr class="memitem:af03f6902b73a995740066596c07293f1" id="r_af03f6902b73a995740066596c07293f1"><td class="memItemLeft" align="right" valign="top">static final String&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af03f6902b73a995740066596c07293f1">OS_NAME</a> = System.getProperty(&quot;os.name&quot;).toLowerCase(Locale.ROOT)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Unit tests for strategy boundary conditions using package-private constants. </p>
+<div class="textblock"><p>Unit tests for strategy boundary conditions and package-private helpers. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a01a1e119c33d4c27ef57984f7aad89fd" name="a01a1e119c33d4c27ef57984f7aad89fd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01a1e119c33d4c27ef57984f7aad89fd">&#9670;&#160;</a></span>givenArenaAndData_whenAllocateSegmentOrTerminated_thenPopulateExpectedBytes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenArenaAndData_whenAllocateSegmentOrTerminated_thenPopulateExpectedBytes </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests segment allocation and NUL-terminated segment allocation for UTF-8 and UTF-16LE. </p>
+<div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-1-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-1-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_a01a1e119c33d4c27ef57984f7aad89fd_cgraph.svg" width="100%" height="418"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a6b84dd157a88db69acbc751749da6958" name="a6b84dd157a88db69acbc751749da6958"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b84dd157a88db69acbc751749da6958">&#9670;&#160;</a></span>givenBuffersAndArrays_whenZeroFillOrWipe_thenClearContents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenBuffersAndArrays_whenZeroFillOrWipe_thenClearContents </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests zero-filling of memory segments, character arrays, and heap buffers. </p>
+<div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-2-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-2-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_a6b84dd157a88db69acbc751749da6958_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="a77e61f75df15e90607a5133006da77bb" name="a77e61f75df15e90607a5133006da77bb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77e61f75df15e90607a5133006da77bb">&#9670;&#160;</a></span>givenExceedingMaxKeySize_whenSetSecret_thenThrowException()</h2>
 
@@ -197,6 +283,105 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a1a9098111cb4847a401c4dbf8bd5b372" name="a1a9098111cb4847a401c4dbf8bd5b372"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a9098111cb4847a401c4dbf8bd5b372">&#9670;&#160;</a></span>givenInvalidArgs_whenAllocateSegment_thenThrowIllegalArgumentException()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidArgs_whenAllocateSegment_thenThrowIllegalArgumentException </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests allocation helpers when null or empty arguments are passed to encodeChecked. </p>
+<div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-3-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-3-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_a1a9098111cb4847a401c4dbf8bd5b372_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="aa8f7adfb6717926f890b06d3c16d0f22" name="aa8f7adfb6717926f890b06d3c16d0f22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8f7adfb6717926f890b06d3c16d0f22">&#9670;&#160;</a></span>givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests key validation for null, empty, and NUL-containing keys. </p>
+<div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-4-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-4-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_aa8f7adfb6717926f890b06d3c16d0f22_cgraph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ae78312eaf7419555a7b80dbc6a623f04" name="ae78312eaf7419555a7b80dbc6a623f04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae78312eaf7419555a7b80dbc6a623f04">&#9670;&#160;</a></span>givenInvalidNameOrLabel_whenValidateName_thenThrowIllegalArgumentException()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidNameOrLabel_whenValidateName_thenThrowIllegalArgumentException </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests name validation for null, blank labels, and null, empty, or NUL-containing names. </p>
+<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-5-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_ae78312eaf7419555a7b80dbc6a623f04_cgraph.svg" width="612" height="90"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="afb40adee16f118cb4dd872dccb014ef3" name="afb40adee16f118cb4dd872dccb014ef3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afb40adee16f118cb4dd872dccb014ef3">&#9670;&#160;</a></span>givenMaxExactValidKeyAndSecret_whenSetSecret_thenSuccess()</h2>
 
@@ -221,6 +406,165 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Tests boundary conditions for maximum exact valid key and secret sizes across platforms. </p>
+
+</div>
+</div>
+<a id="abb570a328a5dee57282980da7e9aba16" name="abb570a328a5dee57282980da7e9aba16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb570a328a5dee57282980da7e9aba16">&#9670;&#160;</a></span>givenMemorySegments_whenIsNullPointer_thenReturnExpectedResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenMemorySegments_whenIsNullPointer_thenReturnExpectedResult </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests null pointer detection for null, NULL, zero-address, and non-null segments. </p>
+<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-6-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_abb570a328a5dee57282980da7e9aba16_cgraph.svg" width="603" height="90"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab7d9cb4f0efd38878f6a678f8744a012" name="ab7d9cb4f0efd38878f6a678f8744a012"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7d9cb4f0efd38878f6a678f8744a012">&#9670;&#160;</a></span>givenNamespaceAndKey_whenConcatNamespaceAndKey_thenCombineOrThrow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenNamespaceAndKey_whenConcatNamespaceAndKey_thenCombineOrThrow </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests concatenation of namespace and key as well as failure on invalid combined length. </p>
+<div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-7-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_ab7d9cb4f0efd38878f6a678f8744a012_cgraph.svg" width="100%" height="458"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a78e452db8bd7c5238350595bd8b619bf" name="a78e452db8bd7c5238350595bd8b619bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78e452db8bd7c5238350595bd8b619bf">&#9670;&#160;</a></span>givenOversizedSecret_whenSetSecret_thenThrowNativeVaultException()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenOversizedSecret_whenSetSecret_thenThrowNativeVaultException </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests strategy secret validation for oversized secrets via vault operations. </p>
+
+</div>
+</div>
+<a id="a8072363426d8bbf6034b9456af4aad63" name="a8072363426d8bbf6034b9456af4aad63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8072363426d8bbf6034b9456af4aad63">&#9670;&#160;</a></span>givenThrowable_whenNativeFailure_thenWrapOrRethrowError()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenThrowable_whenNativeFailure_thenWrapOrRethrowError </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests conversion of throwables into <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> while rethrowing Errors. </p>
+<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-8-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_a8072363426d8bbf6034b9456af4aad63_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="aa58277d34a376d3e0bc01875d7408a03" name="aa58277d34a376d3e0bc01875d7408a03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa58277d34a376d3e0bc01875d7408a03">&#9670;&#160;</a></span>givenValidOrNullInput_whenDecodeToChars_thenDecodeOrThrow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenValidOrNullInput_whenDecodeToChars_thenDecodeOrThrow </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests decoding bytes to a char array and rejecting null arguments. </p>
+<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-9-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest_aa58277d34a376d3e0bc01875d7408a03_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>

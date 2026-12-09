@@ -105,7 +105,12 @@ $(function() {
   <div class="headertitle"><div class="title">AbstractVaultStrategyBoundaryITest.java File Reference</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><code>import java.util.Arrays;</code><br />
+<div class="textblock"><code>import java.lang.foreign.Arena;</code><br />
+<code>import java.lang.foreign.MemorySegment;</code><br />
+<code>import java.nio.ByteBuffer;</code><br />
+<code>import java.nio.CharBuffer;</code><br />
+<code>import java.nio.charset.StandardCharsets;</code><br />
+<code>import java.util.Arrays;</code><br />
 <code>import java.util.Locale;</code><br />
 <code>import java.util.Optional;</code><br />
 <code>import org.junit.jupiter.api.AfterEach;</code><br />
@@ -114,7 +119,10 @@ $(function() {
 <code>import fr.softsf.vault.NativeVault;</code><br />
 <code>import fr.softsf.vault.exception.NativeVaultException;</code><br />
 <code>import org.junit.jupiter.api.Assertions.assertArrayEquals;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertEquals;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertFalse;</code><br />
 <code>import org.junit.jupiter.api.Assertions.assertInstanceOf;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertNotEquals;</code><br />
 <code>import org.junit.jupiter.api.Assertions.assertNotNull;</code><br />
 <code>import org.junit.jupiter.api.Assertions.assertThrows;</code><br />
 <code>import org.junit.jupiter.api.Assertions.assertTrue;</code><br />
@@ -128,7 +136,7 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:fr_2Esoftsf_2Evault_2Estrategy_2EAbstractVaultStrategyBoundaryITest" id="r_fr_2Esoftsf_2Evault_2Estrategy_2EAbstractVaultStrategyBoundaryITest"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html">fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unit tests for strategy boundary conditions using package-private constants.  <a href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unit tests for strategy boundary conditions and package-private helpers.  <a href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
 Packages</h2></td></tr>

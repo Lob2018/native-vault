@@ -1,0 +1,9 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenBuffersAndArrays_whenZeroFillOrWipe_thenClearContents" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenBuffersAndArrays_whenZeroFillOrWipe_thenClearContents">
+<area shape="rect" id="Node000001" title="Tests zero&#45;filling of memory segments, character arrays, and heap buffers." alt="" coords="5,23,301,102"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="357,5,553,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="301,43,344,40,338,41,302,48"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a616807be3fb16da61f893b8344accd6d" title="Overwrites the specified memory segment with zeros to ensure security." alt="" coords="349,75,561,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="301,77,336,83,330,83,301,82"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="609,75,857,119"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="562,94,596,97,591,97,562,100"/>
+</map>

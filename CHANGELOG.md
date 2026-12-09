@@ -1,8 +1,18 @@
 # Changelog
 
 
-## Unreleased - 2026-12-08
+## Unreleased - 2026-12-09
 
+
+✅ test NativeVaultITest, AbstractVaultStrategyBoundaryITest: Expand multi-secret CRUD integration tests and strategy boundary tests
+- NativeVaultITest :
+	- Add SECOND_KEY via appendTwo and test CRUD operations across two secrets
+	- Clean up keys before and after each test and wipe retrieved char buffers
+- AbstractVaultStrategyBoundaryITest :
+	- Add boundary and helper tests for validation, memory zeroing, decoding, allocation, concatenation, and nativeFailure
+- Tests pass.
+
+([34077265299ab97](https://github.com/Lob2018/native-vault/commit/34077265299ab9749a2e3b84a917498e3db96fd3))
 
 🔧 chore maven-wrapper.properties, .sdkmanrc: Bump Maven version to 3.10.2
 - maven-wrapper.properties :
