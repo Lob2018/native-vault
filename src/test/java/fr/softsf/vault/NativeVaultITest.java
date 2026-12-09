@@ -16,13 +16,17 @@ import fr.softsf.vault.exception.NativeVaultException;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Integration tests for NativeVault lifecycle and CRUD operations using char[] buffers exclusively.
+ * - Integration tests for NativeVault lifecycle and CRUD operations using char[] buffers
+ * exclusively.
  */
 class NativeVaultITest {
+
+    private static final char[] SECOND_KEY = appendTwo(NativeVault.getIntegrityTestKey());
 
     private NativeVault vault;
 
@@ -36,90 +40,153 @@ class NativeVaultITest {
                             'p'
                         });
         vault.setAllowReservedKeysForTest(true);
+        removeIfPresent(NativeVault.getIntegrityTestKey());
+        removeIfPresent(SECOND_KEY);
     }
 
     /** Cleans up the test environment after each test execution. */
     @AfterEach
     void tearDown() throws NativeVaultException {
         if (vault != null) {
-            char[] key = NativeVault.getIntegrityTestKey();
             try {
-                vault.removeSecret(key);
+                removeIfPresent(NativeVault.getIntegrityTestKey());
+                removeIfPresent(SECOND_KEY);
             } finally {
-                Arrays.fill(key, '\0');
                 vault.setAllowReservedKeysForTest(false);
             }
         }
     }
 
-    /** Tests storing and retrieving secrets using character array parameters. */
+    /** Appends '2' to a copy of the source char array and wipes the source buffer. */
+    private static char[] appendTwo(char[] source) {
+        try {
+            char[] result = Arrays.copyOf(source, source.length + 1);
+            result[source.length] = '2';
+            return result;
+        } finally {
+            Arrays.fill(source, '\0');
+        }
+    }
+
+    /** Tests storing and retrieving multiple secrets using character array parameters. */
     @Test
     void givenCharArrayKeyAndSecret_whenSetAndGetSecret_thenSecretIsRetrieved()
             throws NativeVaultException {
-        char[] key = NativeVault.getIntegrityTestKey();
-        char[] secret = {'s', 'e', 'c', 'r', 'e', 't'};
+        char[] primaryKey = NativeVault.getIntegrityTestKey();
+        char[] primarySecret = {'s', 'e', 'c', 'r', 'e', 't'};
+        char[] secondarySecret = {'s', 'e', 'c', 'o', 'n', 'd'};
+        char[] firstRetrieved = null;
+        char[] secondRetrieved = null;
         try {
-            assertTrue(vault.setSecret(key, secret));
-            assertTrue(vault.hasSecret(key));
-            Optional<char[]> retrieved = vault.getSecret(key);
-            assertTrue(retrieved.isPresent());
-            assertArrayEquals(secret, retrieved.get());
-            Arrays.fill(retrieved.get(), '\0');
+            assertTrue(vault.setSecret(primaryKey, primarySecret));
+            assertTrue(vault.setSecret(SECOND_KEY, secondarySecret));
+
+            assertTrue(vault.hasSecret(primaryKey));
+            assertTrue(vault.hasSecret(SECOND_KEY));
+
+            Optional<char[]> firstOpt = vault.getSecret(primaryKey);
+            Optional<char[]> secondOpt = vault.getSecret(SECOND_KEY);
+            assertTrue(firstOpt.isPresent());
+            assertTrue(secondOpt.isPresent());
+            firstRetrieved = firstOpt.get();
+            secondRetrieved = secondOpt.get();
+            assertArrayEquals(primarySecret, firstRetrieved);
+            assertArrayEquals(secondarySecret, secondRetrieved);
         } finally {
-            Arrays.fill(key, '\0');
-            Arrays.fill(secret, '\0');
+            Arrays.fill(primaryKey, '\0');
+            Arrays.fill(primarySecret, '\0');
+            Arrays.fill(secondarySecret, '\0');
+            if (firstRetrieved != null) {
+                Arrays.fill(firstRetrieved, '\0');
+            }
+            if (secondRetrieved != null) {
+                Arrays.fill(secondRetrieved, '\0');
+            }
         }
     }
 
-    /** Tests behavior when querying a non-existent secret. */
+    /** Tests behavior when querying non-existent secrets. */
     @Test
-    void givenNonExistentKey_whenGetOrHasSecret_thenEmptyOrFalseIsReturned() {
-        char[] key = NativeVault.getIntegrityTestKey();
+    void givenNonExistentKey_whenGetOrHasSecret_thenEmptyOrFalseIsReturned()
+            throws NativeVaultException {
+        char[] primaryKey = NativeVault.getIntegrityTestKey();
         try {
-            assertFalse(vault.hasSecret(key));
-            Optional<char[]> retrieved = vault.getSecret(key);
-            assertTrue(retrieved.isEmpty());
-            assertFalse(vault.removeSecret(key));
-        } catch (NativeVaultException e) {
-            throw new RuntimeException(e);
+            assertFalse(vault.hasSecret(primaryKey));
+            assertFalse(vault.hasSecret(SECOND_KEY));
+
+            assertTrue(vault.getSecret(primaryKey).isEmpty());
+            assertTrue(vault.getSecret(SECOND_KEY).isEmpty());
+
+            assertFalse(vault.removeSecret(primaryKey));
+            assertFalse(vault.removeSecret(SECOND_KEY));
         } finally {
-            Arrays.fill(key, '\0');
+            Arrays.fill(primaryKey, '\0');
         }
     }
 
-    /** Tests removing a stored secret successfully using character array parameters. */
+    /** Tests removing multiple stored secrets successfully using character array parameters. */
     @Test
     void givenStoredSecret_whenRemoveSecret_thenSecretIsDeleted() throws NativeVaultException {
-        char[] key = NativeVault.getIntegrityTestKey();
-        char[] secret = {'s', 'e', 'c', 'r', 'e', 't'};
+        char[] primaryKey = NativeVault.getIntegrityTestKey();
+        char[] primarySecret = {'s', 'e', 'c', 'r', 'e', 't'};
+        char[] secondarySecret = {'s', 'e', 'c', 'o', 'n', 'd'};
         try {
-            assertTrue(vault.setSecret(key, secret));
-            assertTrue(vault.hasSecret(key));
-            assertTrue(vault.removeSecret(key));
-            assertFalse(vault.hasSecret(key));
+            assertTrue(vault.setSecret(primaryKey, primarySecret));
+            assertTrue(vault.setSecret(SECOND_KEY, secondarySecret));
+            assertTrue(vault.hasSecret(primaryKey));
+            assertTrue(vault.hasSecret(SECOND_KEY));
+
+            assertTrue(vault.removeSecret(primaryKey));
+            assertTrue(vault.removeSecret(SECOND_KEY));
+
+            assertFalse(vault.hasSecret(primaryKey));
+            assertFalse(vault.hasSecret(SECOND_KEY));
         } finally {
-            Arrays.fill(key, '\0');
-            Arrays.fill(secret, '\0');
+            Arrays.fill(primaryKey, '\0');
+            Arrays.fill(primarySecret, '\0');
+            Arrays.fill(secondarySecret, '\0');
         }
     }
 
-    /** Tests updating an existing secret successfully using character array parameters. */
+    /** Tests updating multiple existing secrets successfully using character array parameters. */
     @Test
     void givenExistingSecret_whenUpdateSecret_thenSecretIsUpdated() throws NativeVaultException {
-        char[] key = NativeVault.getIntegrityTestKey();
-        char[] initialSecret = {'i', 'n', 'i', 't'};
-        char[] updatedSecret = {'u', 'p', 'd', 'a', 't', 'e', 'd'};
+        char[] primaryKey = NativeVault.getIntegrityTestKey();
+        char[] primaryInitial = {'i', 'n', 'i', 't'};
+        char[] primaryUpdated = {'u', 'p', 'd', 'a', 't', 'e', 'd'};
+
+        char[] secondaryInitial = {'s', 'e', 'c', '_', '1'};
+        char[] secondaryUpdated = {'s', 'e', 'c', '_', '2'};
+
+        char[] firstRetrieved = null;
+        char[] secondRetrieved = null;
         try {
-            assertTrue(vault.setSecret(key, initialSecret));
-            assertTrue(vault.setSecret(key, updatedSecret));
-            Optional<char[]> retrieved = vault.getSecret(key);
-            assertTrue(retrieved.isPresent());
-            assertArrayEquals(updatedSecret, retrieved.get());
-            Arrays.fill(retrieved.get(), '\0');
+            assertTrue(vault.setSecret(primaryKey, primaryInitial));
+            assertTrue(vault.setSecret(SECOND_KEY, secondaryInitial));
+
+            assertTrue(vault.setSecret(primaryKey, primaryUpdated));
+            assertTrue(vault.setSecret(SECOND_KEY, secondaryUpdated));
+
+            Optional<char[]> firstOpt = vault.getSecret(primaryKey);
+            Optional<char[]> secondOpt = vault.getSecret(SECOND_KEY);
+            assertTrue(firstOpt.isPresent());
+            assertTrue(secondOpt.isPresent());
+            firstRetrieved = firstOpt.get();
+            secondRetrieved = secondOpt.get();
+            assertArrayEquals(primaryUpdated, firstRetrieved);
+            assertArrayEquals(secondaryUpdated, secondRetrieved);
         } finally {
-            Arrays.fill(key, '\0');
-            Arrays.fill(initialSecret, '\0');
-            Arrays.fill(updatedSecret, '\0');
+            Arrays.fill(primaryKey, '\0');
+            Arrays.fill(primaryInitial, '\0');
+            Arrays.fill(primaryUpdated, '\0');
+            Arrays.fill(secondaryInitial, '\0');
+            Arrays.fill(secondaryUpdated, '\0');
+            if (firstRetrieved != null) {
+                Arrays.fill(firstRetrieved, '\0');
+            }
+            if (secondRetrieved != null) {
+                Arrays.fill(secondRetrieved, '\0');
+            }
         }
     }
 
@@ -137,8 +204,8 @@ class NativeVaultITest {
     }
 
     /**
-     * Tests that a key exceeding maximum allowed length throws NativeVaultException encapsulating
-     * IllegalArgumentException.
+     * - Tests that a key exceeding maximum allowed length throws NativeVaultException encapsulating
+     * - IllegalArgumentException.
      */
     @Test
     void givenTooLongKey_whenSetSecret_thenIllegalArgumentExceptionIsThrown() {
@@ -149,15 +216,14 @@ class NativeVaultITest {
                     assertThrows(
                             NativeVaultException.class,
                             () -> vault.setSecret(longKey, new char[] {'s'}));
-            org.junit.jupiter.api.Assertions.assertInstanceOf(
-                    IllegalArgumentException.class, ex.getCause());
+            assertInstanceOf(IllegalArgumentException.class, ex.getCause());
         } finally {
             Arrays.fill(longKey, '\0');
         }
     }
 
     /**
-     * Tests that a secret exceeding platform maximum allowed size throws NativeVaultException
+     * - Tests that a secret exceeding platform maximum allowed size throws NativeVaultException -
      * encapsulating IllegalArgumentException.
      */
     @Test
@@ -171,11 +237,22 @@ class NativeVaultITest {
                     assertThrows(
                             NativeVaultException.class,
                             () -> vault.setSecret(normalKey, hugeSecret));
-            org.junit.jupiter.api.Assertions.assertInstanceOf(
-                    IllegalArgumentException.class, ex.getCause());
+            assertInstanceOf(IllegalArgumentException.class, ex.getCause());
         } finally {
             Arrays.fill(normalKey, '\0');
             Arrays.fill(hugeSecret, '\0');
+        }
+    }
+
+    /** Removes a key if present while wiping the temporary buffer. */
+    private void removeIfPresent(char[] sourceKey) throws NativeVaultException {
+        char[] key = Arrays.copyOf(sourceKey, sourceKey.length);
+        try {
+            if (vault.hasSecret(key)) {
+                vault.removeSecret(key);
+            }
+        } finally {
+            Arrays.fill(key, '\0');
         }
     }
 }

@@ -1,8 +1,21 @@
 # Changelog
 
 
-## Unreleased - 2026-12-05
+## Unreleased - 2026-12-08
 
+
+🔧 chore maven-wrapper.properties, .sdkmanrc: Bump Maven version to 3.10.2
+- maven-wrapper.properties :
+  - Update distributionUrl from apache-maven-3.9.16-bin.zip to apache-maven-3.10.2-bin.zip
+- .sdkmanrc :
+  - Update maven from 3.9.16 to 3.10.2
+- Tests pass.
+
+([be2d6af4d661854](https://github.com/Lob2018/native-vault/commit/be2d6af4d661854bd0d9ccf01a2cddea36a7acfa))
+
+🔧 chore junit, spotbugs-annotations, commons-lang3, spotless-maven-plugin, spotbugs-maven-plugin, spotbugs, maven-compiler-plugin, plantuml, maven-deploy-plugin, maven-javadoc-plugin, maven-source-plugin, maven-surefire-plugin, jacoco-maven-plugin, git-changelog-maven-plugin, exec-maven-plugin: Bump the maven-dependencies
+
+([619375aa8b2db2e](https://github.com/Lob2018/native-vault/commit/619375aa8b2db2ea0cdc9dd117a48ad2affc5e9c))
 
 🐛 fix .snyk, .sonarcloud.properties: Remove trailing spaces from workflow filenames
 - Tests pass.
