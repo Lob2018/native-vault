@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Tests behavior when querying a non&#45;existent secret.">
+<g id="a_Node000001"><a xlink:title="Tests behavior when querying non&#45;existent secrets.">
 <polygon fill="#999999" stroke="#666666" points="220,-59 0,-59 0,0 220,0 220,-59"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-45.5" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.NativeVault</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-32.75" font-family="Helvetica,sans-Serif" font-size="10.00">ITest.givenNonExistentKey</text>

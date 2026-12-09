@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenThrowable_whenNativeFailure_thenWrapOrRethrowError" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenThrowable_whenNativeFailure_thenWrapOrRethrowError">
+<area shape="rect" id="Node000001" title="Tests conversion of throwables into NativeVaultException while rethrowing Errors." alt="" coords="5,5,393,67"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="441,14,690,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="393,34,427,36,422,36,393,39"/>
+</map>

@@ -52,7 +52,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "AbstractVaultStrategyBoundaryITest_8java.html",
-"classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a568caeb8b4d6db0f3a59f7f341b1bb57"
+"classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af76fa6000ac7e14463766d3a9c2a293c"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

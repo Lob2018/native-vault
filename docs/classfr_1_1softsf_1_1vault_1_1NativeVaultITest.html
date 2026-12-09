@@ -105,9 +105,6 @@ $(function() {
   <div class="headertitle"><div class="title">fr.softsf.vault.NativeVaultITest Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
-
-<p>Integration tests for <a class="el" href="classfr_1_1softsf_1_1vault_1_1NativeVault.html" title="Zero-JNI/JNA facade class managing native credential operations via the Project Panama Foreign Functi...">NativeVault</a> lifecycle and CRUD operations using char[] buffers exclusively.  
- <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Collaboration diagram for fr.softsf.vault.NativeVaultITest:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
@@ -118,31 +115,72 @@ $(function() {
 <tr class="heading"><td colspan="2"><h2 id="header-pac-methods" class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
 <tr class="memitem:a15a3840dd52bb3ef95c46bf86e3f22c3" id="r_a15a3840dd52bb3ef95c46bf86e3f22c3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15a3840dd52bb3ef95c46bf86e3f22c3">givenCharArrayKeyAndSecret_whenSetAndGetSecret_thenSecretIsRetrieved</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
-<tr class="memdesc:a15a3840dd52bb3ef95c46bf86e3f22c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests storing and retrieving secrets using character array parameters.  <br /></td></tr>
+<tr class="memdesc:a15a3840dd52bb3ef95c46bf86e3f22c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests storing and retrieving multiple secrets using character array parameters.  <br /></td></tr>
 <tr class="memitem:af9525c4f174f582cb25292ce7b1aae19" id="r_af9525c4f174f582cb25292ce7b1aae19"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9525c4f174f582cb25292ce7b1aae19">givenExistingSecret_whenUpdateSecret_thenSecretIsUpdated</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
-<tr class="memdesc:af9525c4f174f582cb25292ce7b1aae19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests updating an existing secret successfully using character array parameters.  <br /></td></tr>
-<tr class="memitem:a162f790c3194c27c27adbf838d4b4fbc" id="r_a162f790c3194c27c27adbf838d4b4fbc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a162f790c3194c27c27adbf838d4b4fbc">givenNonExistentKey_whenGetOrHasSecret_thenEmptyOrFalseIsReturned</a> ()</td></tr>
-<tr class="memdesc:a162f790c3194c27c27adbf838d4b4fbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests behavior when querying a non-existent secret.  <br /></td></tr>
+<tr class="memdesc:af9525c4f174f582cb25292ce7b1aae19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests updating multiple existing secrets successfully using character array parameters.  <br /></td></tr>
+<tr class="memitem:a162f790c3194c27c27adbf838d4b4fbc" id="r_a162f790c3194c27c27adbf838d4b4fbc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a162f790c3194c27c27adbf838d4b4fbc">givenNonExistentKey_whenGetOrHasSecret_thenEmptyOrFalseIsReturned</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
+<tr class="memdesc:a162f790c3194c27c27adbf838d4b4fbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests behavior when querying non-existent secrets.  <br /></td></tr>
 <tr class="memitem:a31f98d54b8eca430a0cbf418d1ef2623" id="r_a31f98d54b8eca430a0cbf418d1ef2623"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31f98d54b8eca430a0cbf418d1ef2623">givenNullOrEmptyCharArrayInputs_whenMethodsCalled_thenIllegalArgumentExceptionIsThrown</a> ()</td></tr>
 <tr class="memdesc:a31f98d54b8eca430a0cbf418d1ef2623"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests invalid character array inputs throwing IllegalArgumentException.  <br /></td></tr>
 <tr class="memitem:aef547c701c0bd18f876095f7b57d0871" id="r_aef547c701c0bd18f876095f7b57d0871"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef547c701c0bd18f876095f7b57d0871">givenStoredSecret_whenRemoveSecret_thenSecretIsDeleted</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
-<tr class="memdesc:aef547c701c0bd18f876095f7b57d0871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests removing a stored secret successfully using character array parameters.  <br /></td></tr>
+<tr class="memdesc:aef547c701c0bd18f876095f7b57d0871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests removing multiple stored secrets successfully using character array parameters.  <br /></td></tr>
 <tr class="memitem:a438ddffbf664fa084e9aac29ae140da8" id="r_a438ddffbf664fa084e9aac29ae140da8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a438ddffbf664fa084e9aac29ae140da8">givenTooLargeSecret_whenSetSecret_thenIllegalArgumentExceptionIsThrown</a> ()</td></tr>
-<tr class="memdesc:a438ddffbf664fa084e9aac29ae140da8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that a secret exceeding platform maximum allowed size throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> encapsulating IllegalArgumentException.  <br /></td></tr>
 <tr class="memitem:a35f737ef269353e6eaee452c61d122e5" id="r_a35f737ef269353e6eaee452c61d122e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35f737ef269353e6eaee452c61d122e5">givenTooLongKey_whenSetSecret_thenIllegalArgumentExceptionIsThrown</a> ()</td></tr>
-<tr class="memdesc:a35f737ef269353e6eaee452c61d122e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that a key exceeding maximum allowed length throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> encapsulating IllegalArgumentException.  <br /></td></tr>
 <tr class="memitem:a83d5dd4f2de63ca28b79473d69498b1c" id="r_a83d5dd4f2de63ca28b79473d69498b1c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a83d5dd4f2de63ca28b79473d69498b1c">setUp</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:a83d5dd4f2de63ca28b79473d69498b1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets up the test environment before each test execution.  <br /></td></tr>
 <tr class="memitem:a945b11882da58db9bd516dd4bbbb3bb1" id="r_a945b11882da58db9bd516dd4bbbb3bb1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a945b11882da58db9bd516dd4bbbb3bb1">tearDown</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:a945b11882da58db9bd516dd4bbbb3bb1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cleans up the test environment after each test execution.  <br /></td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:ab8a59556069511b91cf960b3fd3a4dcf" id="r_ab8a59556069511b91cf960b3fd3a4dcf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8a59556069511b91cf960b3fd3a4dcf">removeIfPresent</a> (char[] sourceKey)  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
+<tr class="memdesc:ab8a59556069511b91cf960b3fd3a4dcf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Removes a key if present while wiping the temporary buffer.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a1a58e80d1aeac0eb8d821aad307ae090" id="r_a1a58e80d1aeac0eb8d821aad307ae090"><td class="memItemLeft" align="right" valign="top">static char[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a58e80d1aeac0eb8d821aad307ae090">appendTwo</a> (char[] source)</td></tr>
+<tr class="memdesc:a1a58e80d1aeac0eb8d821aad307ae090"><td class="mdescLeft">&#160;</td><td class="mdescRight">Appends '2' to a copy of the source char array and wipes the source buffer.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a0f5c1473c2a873021119bcd6c2fe3ba0" id="r_a0f5c1473c2a873021119bcd6c2fe3ba0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classfr_1_1softsf_1_1vault_1_1NativeVault.html">NativeVault</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f5c1473c2a873021119bcd6c2fe3ba0">vault</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:ada9b012f7067baa2ee3a1f79aae9ebf4" id="r_ada9b012f7067baa2ee3a1f79aae9ebf4"><td class="memItemLeft" align="right" valign="top">static final char[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada9b012f7067baa2ee3a1f79aae9ebf4">SECOND_KEY</a> = <a class="el" href="#a1a58e80d1aeac0eb8d821aad307ae090">appendTwo</a>(<a class="el" href="classfr_1_1softsf_1_1vault_1_1NativeVault.html#ab3cecf7a5e3a06a1e9a6ddcde54ede61">NativeVault.getIntegrityTestKey</a>())</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Integration tests for <a class="el" href="classfr_1_1softsf_1_1vault_1_1NativeVault.html" title="Zero-JNI/JNA facade class managing native credential operations via the Project Panama Foreign Functi...">NativeVault</a> lifecycle and CRUD operations using char[] buffers exclusively. </p>
+<div class="textblock"><ul>
+<li>Integration tests for <a class="el" href="classfr_1_1softsf_1_1vault_1_1NativeVault.html" title="Zero-JNI/JNA facade class managing native credential operations via the Project Panama Foreign Functi...">NativeVault</a> lifecycle and CRUD operations using char[] buffers exclusively. </li>
+</ul>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a1a58e80d1aeac0eb8d821aad307ae090" name="a1a58e80d1aeac0eb8d821aad307ae090"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a58e80d1aeac0eb8d821aad307ae090">&#9670;&#160;</a></span>appendTwo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">char[] fr.softsf.vault.NativeVaultITest.appendTwo </td>
+          <td>(</td>
+          <td class="paramtype">char[]</td>          <td class="paramname"><span class="paramname"><em>source</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Appends '2' to a copy of the source char array and wipes the source buffer. </p>
+
+</div>
+</div>
 <a id="a15a3840dd52bb3ef95c46bf86e3f22c3" name="a15a3840dd52bb3ef95c46bf86e3f22c3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a15a3840dd52bb3ef95c46bf86e3f22c3">&#9670;&#160;</a></span>givenCharArrayKeyAndSecret_whenSetAndGetSecret_thenSecretIsRetrieved()</h2>
 
@@ -166,7 +204,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Tests storing and retrieving secrets using character array parameters. </p>
+<p>Tests storing and retrieving multiple secrets using character array parameters. </p>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
@@ -199,7 +237,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Tests updating an existing secret successfully using character array parameters. </p>
+<p>Tests updating multiple existing secrets successfully using character array parameters. </p>
 <div id="dynsection-2" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-2-summary" class="dynsummary" style="display:block;">
 </div>
@@ -222,7 +260,7 @@ Private Attributes</h2></td></tr>
           <td class="memname">void fr.softsf.vault.NativeVaultITest.givenNonExistentKey_whenGetOrHasSecret_thenEmptyOrFalseIsReturned </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a></td>
         </tr>
       </table>
   </td>
@@ -232,7 +270,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Tests behavior when querying a non-existent secret. </p>
+<p>Tests behavior when querying non-existent secrets. </p>
 <div id="dynsection-3" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-3-summary" class="dynsummary" style="display:block;">
 </div>
@@ -292,7 +330,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Tests removing a stored secret successfully using character array parameters. </p>
+<p>Tests removing multiple stored secrets successfully using character array parameters. </p>
 <div id="dynsection-4" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
 <div id="dynsection-4-summary" class="dynsummary" style="display:block;">
 </div>
@@ -324,8 +362,9 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Tests that a secret exceeding platform maximum allowed size throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> encapsulating IllegalArgumentException. </p>
+<ul>
+<li>Tests that a secret exceeding platform maximum allowed size throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> - encapsulating IllegalArgumentException. </li>
+</ul>
 
 </div>
 </div>
@@ -351,8 +390,37 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+<ul>
+<li>Tests that a key exceeding maximum allowed length throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> encapsulating</li>
+<li>IllegalArgumentException. </li>
+</ul>
 
-<p>Tests that a key exceeding maximum allowed length throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a> encapsulating IllegalArgumentException. </p>
+</div>
+</div>
+<a id="ab8a59556069511b91cf960b3fd3a4dcf" name="ab8a59556069511b91cf960b3fd3a4dcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8a59556069511b91cf960b3fd3a4dcf">&#9670;&#160;</a></span>removeIfPresent()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.NativeVaultITest.removeIfPresent </td>
+          <td>(</td>
+          <td class="paramtype">char[]</td>          <td class="paramname"><span class="paramname"><em>sourceKey</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Removes a key if present while wiping the temporary buffer. </p>
 
 </div>
 </div>
@@ -380,6 +448,12 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Sets up the test environment before each test execution. </p>
+<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-5-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVaultITest_a83d5dd4f2de63ca28b79473d69498b1c_cgraph.svg" width="456" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -407,16 +481,38 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cleans up the test environment after each test execution. </p>
-<div id="dynsection-5" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-5-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-5-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVaultITest_a945b11882da58db9bd516dd4bbbb3bb1_cgraph.svg" width="456" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div id="dynsection-6-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVaultITest_a945b11882da58db9bd516dd4bbbb3bb1_cgraph.svg" width="456" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="ada9b012f7067baa2ee3a1f79aae9ebf4" name="ada9b012f7067baa2ee3a1f79aae9ebf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada9b012f7067baa2ee3a1f79aae9ebf4">&#9670;&#160;</a></span>SECOND_KEY</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final char [] fr.softsf.vault.NativeVaultITest.SECOND_KEY = <a class="el" href="#a1a58e80d1aeac0eb8d821aad307ae090">appendTwo</a>(<a class="el" href="classfr_1_1softsf_1_1vault_1_1NativeVault.html#ab3cecf7a5e3a06a1e9a6ddcde54ede61">NativeVault.getIntegrityTestKey</a>())</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a0f5c1473c2a873021119bcd6c2fe3ba0" name="a0f5c1473c2a873021119bcd6c2fe3ba0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0f5c1473c2a873021119bcd6c2fe3ba0">&#9670;&#160;</a></span>vault</h2>
 

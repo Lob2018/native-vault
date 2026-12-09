@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidNameOrLabel_whenValidateName_thenThrowIllegalArgumentException" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidNameOrLabel_whenValidateName_thenThrowIllegalArgumentException">
+<area shape="rect" id="Node000001" title="Tests name validation for null, blank labels, and null, empty, or NUL&#45;containing names." alt="" coords="5,5,301,84"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="349,22,606,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="301,42,336,44,331,45,301,47"/>
+</map>
