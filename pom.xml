@@ -4,7 +4,7 @@
   <!-- Project information -->
   <groupId>fr.softsf</groupId>
   <artifactId>native-vault</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1</version>
   <name>NativeVault</name>
   <description>Unified Java library interface for secure credential storage backed by active user session operating system managers using the FFM API.</description>
   <url>https://github.com/Lob2018/native-vault</url>

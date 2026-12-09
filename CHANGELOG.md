@@ -4,42 +4,16 @@
 ## Unreleased - 2026-12-09
 
 
-✅ test NativeVaultITest, AbstractVaultStrategyBoundaryITest: Expand multi-secret CRUD integration tests and strategy boundary tests
-- NativeVaultITest :
-	- Add SECOND_KEY via appendTwo and test CRUD operations across two secrets
-	- Clean up keys before and after each test and wipe retrieved char buffers
-- AbstractVaultStrategyBoundaryITest :
-	- Add boundary and helper tests for validation, memory zeroing, decoding, allocation, concatenation, and nativeFailure
-- Tests pass.
+🐛 fix release.yml: Fix test_macos_x86_64 job reference
+- release.yml :
+    - Fix test_macos_x86_64 dependency name in release job needs list
+- Tests pass
 
-([34077265299ab97](https://github.com/Lob2018/native-vault/commit/34077265299ab9749a2e3b84a917498e3db96fd3))
-
-🔧 chore maven-wrapper.properties, .sdkmanrc: Bump Maven version to 3.10.2
-- maven-wrapper.properties :
-  - Update distributionUrl from apache-maven-3.9.16-bin.zip to apache-maven-3.10.2-bin.zip
-- .sdkmanrc :
-  - Update maven from 3.9.16 to 3.10.2
-- Tests pass.
-
-([be2d6af4d661854](https://github.com/Lob2018/native-vault/commit/be2d6af4d661854bd0d9ccf01a2cddea36a7acfa))
+([faed01423a6da68](https://github.com/Lob2018/native-vault/commit/faed01423a6da6831a299d7f3a72c521b37524a0))
 
 🔧 chore junit, spotbugs-annotations, commons-lang3, spotless-maven-plugin, spotbugs-maven-plugin, spotbugs, maven-compiler-plugin, plantuml, maven-deploy-plugin, maven-javadoc-plugin, maven-source-plugin, maven-surefire-plugin, jacoco-maven-plugin, git-changelog-maven-plugin, exec-maven-plugin: Bump the maven-dependencies
 
-([619375aa8b2db2e](https://github.com/Lob2018/native-vault/commit/619375aa8b2db2ea0cdc9dd117a48ad2affc5e9c))
-
-🐛 fix .snyk, .sonarcloud.properties: Remove trailing spaces from workflow filenames
-- Tests pass.
-
-([e276b8774f93d70](https://github.com/Lob2018/native-vault/commit/e276b8774f93d706305ee263ee884fbd26739d63))
-
-🐛 fix osv-scanner-scheduled.yml, qodana_code_quality.yml: Remove trailing spaces from workflow filenames
-- osv-scanner-scheduled.yml :
-  - Rename from osv-scanner-scheduled.yml  to osv-scanner-scheduled.yml
-- qodana_code_quality.yml :
-  - Rename from qodana_code_quality.yml  to qodana_code_quality.yml
-- Tests pass.
-
-([ffa2b220b7b4f54](https://github.com/Lob2018/native-vault/commit/ffa2b220b7b4f546830f597c0e68b10e2198e923))
+([da692c0af7549c6](https://github.com/Lob2018/native-vault/commit/da692c0af7549c604fa7f12199c78de325bb7f65))
 
 🐛 fix connectedMode.json, pom.xml: Fix missing sonar.organization in SonarCloud analysis
 - connectedMode.json, pom.xml :
@@ -48,16 +22,46 @@
     - Add sonar.organization property set to lob2018 in pom.xml
 - Tests pass
 
-([07fec080c516e56](https://github.com/Lob2018/native-vault/commit/07fec080c516e56263df7295b606298c5d6ec20a))
+([d9935cc0b7c0835](https://github.com/Lob2018/native-vault/commit/d9935cc0b7c08355204e90ca4708b868e5dba526))
 
-🐛 fix release.yml: Fix test_macos_x86_64 job reference
-- release.yml :
-    - Fix test_macos_x86_64 dependency name in release job needs list
-- Tests pass
+✅ test NativeVaultITest, AbstractVaultStrategyBoundaryITest: Expand multi-secret CRUD integration tests and strategy boundary tests
+- NativeVaultITest :
+	- Add SECOND_KEY via appendTwo and test CRUD operations across two secrets
+	- Clean up keys before and after each test and wipe retrieved char buffers
+- AbstractVaultStrategyBoundaryITest :
+	- Add boundary and helper tests for validation, memory zeroing, decoding, allocation, concatenation, and nativeFailure
+- Tests pass.
 
-([a6304d5910ac41e](https://github.com/Lob2018/native-vault/commit/a6304d5910ac41e1be00c48f470b27c3892d08b6))
+([aa066809fc12ad4](https://github.com/Lob2018/native-vault/commit/aa066809fc12ad441022d69dd850c6677b347e9d))
 
-ci release.yml: Update Linux tests, D-Bus session, and SonarCloud job
+🔧 chore maven-wrapper.properties, .sdkmanrc: Bump Maven version to 3.10.2
+- maven-wrapper.properties :
+  - Update distributionUrl from apache-maven-3.9.16-bin.zip to apache-maven-3.10.2-bin.zip
+- .sdkmanrc :
+  - Update maven from 3.9.16 to 3.10.2
+- Tests pass.
+
+([724e14b465ab170](https://github.com/Lob2018/native-vault/commit/724e14b465ab1707aeb3bf73c6ed5e0d9e0f1995))
+
+🐛 fix .snyk, .sonarcloud.properties: Remove trailing spaces from workflow filenames
+- Tests pass.
+
+([5517f65c7213b60](https://github.com/Lob2018/native-vault/commit/5517f65c7213b60a29e0924dc3b0f334a55b9eaf))
+
+🐛 fix osv-scanner-scheduled.yml, qodana_code_quality.yml: Remove trailing spaces from workflow filenames
+- osv-scanner-scheduled.yml :
+  - Rename from osv-scanner-scheduled.yml  to osv-scanner-scheduled.yml
+- qodana_code_quality.yml :
+  - Rename from qodana_code_quality.yml  to qodana_code_quality.yml
+- Tests pass.
+
+([376663aa5986965](https://github.com/Lob2018/native-vault/commit/376663aa5986965f7ff7f92ae28e7ffe0ecd4ce0))
+
+📚 docs Doxygen
+
+([34936042c5943f0](https://github.com/Lob2018/native-vault/commit/34936042c5943f0aad08c8fbd0916cb95d12f302))
+
+👷 ci release.yml: Update Linux tests, D-Bus session, and SonarCloud job
 - release.yml :
     - Fix YAML indentation under steps across all jobs
     - Install libsecret-1-0, dbus-x11, and gnome-keyring on Linux runner
@@ -65,7 +69,7 @@ ci release.yml: Update Linux tests, D-Bus session, and SonarCloud job
     - Merge Linux test execution into sonarcloud_test_linux job and update downstream job dependencies
 - Tests pass
 
-([0844dc94faafdd4](https://github.com/Lob2018/native-vault/commit/0844dc94faafdd4cdb63e551a19a116d7230dce5))
+([082dd413c1a4f93](https://github.com/Lob2018/native-vault/commit/082dd413c1a4f932080c301cbad0582be95ba080))
 
 📚 docs Doxygen
 
