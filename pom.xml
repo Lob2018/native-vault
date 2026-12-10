@@ -325,7 +325,7 @@
       <plugin>
         <groupId>se.bjurr.gitchangelog</groupId>
         <artifactId>git-changelog-maven-plugin</artifactId>
-        <version>2.5.6</version>
+        <version>2.5.7</version>
         <configuration>
           <file>CHANGELOG.md</file>
           <templateContent><![CDATA[
