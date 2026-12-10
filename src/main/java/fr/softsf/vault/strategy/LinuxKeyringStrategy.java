@@ -244,10 +244,13 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
      * <p>The error must not be used after this call. It is freed by the caller of the failed
      * libsecret function, which owns it.
      *
-     * @param gError the non-null pointer to the {@code GError} to free
+     * @param gError the pointer to the {@code GError} to free, possibly null
      * @throws NativeVaultException if the native call fails
      */
     private static void freeGError(MemorySegment gError) throws NativeVaultException {
+        if (isNullPointer(gError)) {
+            return;
+        }
         try {
             G_ERROR_FREE_HANDLE.invokeExact(gError);
         } catch (Throwable t) { // NOSONAR
@@ -266,11 +269,22 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
      * @param keySeg the NUL-terminated key, used as the value of the {@code key} attribute
      * @param operation the message used if the call fails or libsecret reports an error
      * @return the password pointer, or {@link MemorySegment#NULL} when no item matches
+     * @throws IllegalArgumentException if {@code arena} or {@code keySeg} is null, or {@code
+     *     operation} is blank
      * @throws NativeVaultException if the native call fails or libsecret reports an error (locked
      *     keyring, no D-Bus session, etc.)
      */
     private MemorySegment lookup(Arena arena, MemorySegment keySeg, String operation)
             throws NativeVaultException {
+        if (Objects.isNull(arena)) {
+            throw new IllegalArgumentException("Arena cannot be null");
+        }
+        if (isNullPointer(keySeg)) {
+            throw new IllegalArgumentException("KeySeg cannot be null");
+        }
+        if (StringUtils.isBlank(operation)) {
+            throw new IllegalArgumentException("Operation must not be blank");
+        }
         MemorySegment attrKeySeg = arena.allocateFrom(KEY, StandardCharsets.UTF_8);
         MemorySegment errorPtr = arena.allocate(ValueLayout.ADDRESS);
         MemorySegment result;
@@ -315,6 +329,43 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
             throw new IllegalStateException("Native secret is not NUL-terminated within bounds");
         }
         return length;
+    }
+
+    /**
+     * Releases a secret pointer allocated in libsecret secure memory.
+     *
+     * @param result the secret pointer to free, possibly null
+     * @throws NativeVaultException if {@code secret_password_free} fails
+     */
+    private static void freeSecret(MemorySegment result) throws NativeVaultException {
+        if (isNullPointer(result)) {
+            return;
+        }
+        try {
+            SECRET_FREE_HANDLE.invokeExact(result);
+        } catch (Throwable t) { // NOSONAR
+            throw nativeFailure("secret_password_free failed", t);
+        }
+    }
+
+    /**
+     * Releases a secret pointer while preserving an existing failure as primary.
+     *
+     * @param result the secret pointer to free, possibly null
+     * @param primary the exception already thrown, or {@code null} if none occurred
+     * @throws NativeVaultException if no primary exception exists and release fails
+     */
+    private static void freeSecretQuietly(MemorySegment result, Throwable primary)
+            throws NativeVaultException {
+        try {
+            freeSecret(result);
+        } catch (NativeVaultException releaseFailure) {
+            if (Objects.nonNull(primary)) {
+                primary.addSuppressed(releaseFailure);
+                return;
+            }
+            throw releaseFailure;
+        }
     }
 
     @Override
@@ -364,6 +415,7 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment keySeg = null;
             MemorySegment result = MemorySegment.NULL;
+            Throwable failure = null;
             try {
                 keySeg = allocateTerminated(arena, key, StandardCharsets.UTF_8);
                 result = lookup(arena, keySeg, "Linux Keyring lookup failed");
@@ -374,19 +426,19 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
                 return Optional.of(
                         decodeToChars(
                                 result.reinterpret(length).asByteBuffer(), StandardCharsets.UTF_8));
+            } catch (NativeVaultException | RuntimeException | Error e) { // NOSONAR
+                failure = e;
+                throw e;
+            } catch (Throwable t) { // NOSONAR
+                failure = t;
+                throw new NativeVaultException("Failed to retrieve secret from Linux Keyring", t);
             } finally {
-                if (!isNullPointer(result)) {
-                    SECRET_FREE_HANDLE.invokeExact(result);
+                try {
+                    freeSecretQuietly(result, failure);
+                } finally {
+                    zeroFill(keySeg);
                 }
-                zeroFill(keySeg);
             }
-        } catch (NativeVaultException e) {
-            throw e;
-        } catch (Throwable t) {
-            if (t instanceof Error error) {
-                throw error;
-            }
-            throw new NativeVaultException("Failed to retrieve secret from Linux Keyring", t);
         }
     }
 
@@ -435,23 +487,25 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment keySeg = null;
             MemorySegment result = MemorySegment.NULL;
+            Throwable failure = null;
             try {
                 keySeg = allocateTerminated(arena, key, StandardCharsets.UTF_8);
                 result = lookup(arena, keySeg, "Linux Keyring lookup failed");
                 return !isNullPointer(result);
+            } catch (NativeVaultException | RuntimeException | Error e) { // NOSONAR
+                failure = e;
+                throw e;
+            } catch (Throwable t) { // NOSONAR
+                failure = t;
+                throw new NativeVaultException(
+                        "Failed to check secret existence in Linux Keyring", t);
             } finally {
-                if (!isNullPointer(result)) {
-                    SECRET_FREE_HANDLE.invokeExact(result);
+                try {
+                    freeSecretQuietly(result, failure);
+                } finally {
+                    zeroFill(keySeg);
                 }
-                zeroFill(keySeg);
             }
-        } catch (NativeVaultException e) {
-            throw e;
-        } catch (Throwable t) {
-            if (t instanceof Error error) {
-                throw error;
-            }
-            throw new NativeVaultException("Failed to check secret existence in Linux Keyring", t);
         }
     }
 }

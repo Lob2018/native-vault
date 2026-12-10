@@ -4,6 +4,14 @@
 ## Unreleased - 2026-12-10
 
 
+🔧 chore pom.xml: Bump project version to 0.1.2
+
+([5bece5aa3f960da](https://github.com/Lob2018/native-vault/commit/5bece5aa3f960daf3742c550912e4e1c73092b61))
+
+📚 docs Doxygen
+
+([3d64e484db99ab9](https://github.com/Lob2018/native-vault/commit/3d64e484db99ab9971a59f08c422ba46358eb9f4))
+
 ♻️ refactor AbstractVaultStrategy, LinuxKeyringStrategy, NativeVaultITest, AbstractVaultStrategyBoundaryITest: Reject NUL characters uniformly across vault inputs
 - AbstractVaultStrategy:
   - Add validateSecret(char[]) checking null, empty, NUL characters, and platform byte limits.
