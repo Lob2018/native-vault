@@ -147,6 +147,10 @@ Static Private Member Functions</h2></td></tr>
 <tr class="memdesc:a3dd9f8b408dc38eceb329630b39fca6e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length in bytes of a NUL-terminated native string, without the terminator.  <br /></td></tr>
 <tr class="memitem:af76fa6000ac7e14463766d3a9c2a293c" id="r_af76fa6000ac7e14463766d3a9c2a293c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af76fa6000ac7e14463766d3a9c2a293c">freeGError</a> (MemorySegment gError)  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:af76fa6000ac7e14463766d3a9c2a293c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Frees a GLib <code class="JavaDocCode">GError</code> with <code class="JavaDocCode">g_error_free</code>.  <br /></td></tr>
+<tr class="memitem:a122c0143952455725ec7383f7336b85a" id="r_a122c0143952455725ec7383f7336b85a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a122c0143952455725ec7383f7336b85a">freeSecret</a> (MemorySegment result)  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
+<tr class="memdesc:a122c0143952455725ec7383f7336b85a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases a secret pointer allocated in libsecret secure memory.  <br /></td></tr>
+<tr class="memitem:a17b49b542e6ae44e863b4881cc2169cf" id="r_a17b49b542e6ae44e863b4881cc2169cf"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17b49b542e6ae44e863b4881cc2169cf">freeSecretQuietly</a> (MemorySegment result, Throwable primary)  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
+<tr class="memdesc:a17b49b542e6ae44e863b4881cc2169cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Releases a secret pointer while preserving an existing failure as primary.  <br /></td></tr>
 <tr class="memitem:a9686ceaab090eac95b18e637c83bf930" id="r_a9686ceaab090eac95b18e637c83bf930"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9686ceaab090eac95b18e637c83bf930">throwIfError</a> (MemorySegment errorPtr, String operation)  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:a9686ceaab090eac95b18e637c83bf930"><td class="mdescLeft">&#160;</td><td class="mdescRight">Throws a <code><a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a></code> carrying the GLib message when libsecret filled the <code class="JavaDocCode">GError</code> out parameter, and frees that <code class="JavaDocCode">GError</code>.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -377,7 +381,7 @@ Static Private Attributes</h2></td></tr>
 <div id="dynsection-5-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-5-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_af90bda527cb7979b67c75350d30fedd9_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_af90bda527cb7979b67c75350d30fedd9_cgraph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -409,7 +413,7 @@ Static Private Attributes</h2></td></tr>
 <p>The error must not be used after this call. It is freed by the caller of the failed libsecret function, which owns it.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">gError</td><td>the non-null pointer to the <code class="JavaDocCode">GError</code> to free </td></tr>
+    <tr><td class="paramname">gError</td><td>the pointer to the <code class="JavaDocCode">GError</code> to free, possibly null </td></tr>
   </table>
   </dd>
 </dl>
@@ -419,6 +423,95 @@ Static Private Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a122c0143952455725ec7383f7336b85a" name="a122c0143952455725ec7383f7336b85a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a122c0143952455725ec7383f7336b85a">&#9670;&#160;</a></span>freeSecret()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.LinuxKeyringStrategy.freeSecret </td>
+          <td>(</td>
+          <td class="paramtype">MemorySegment</td>          <td class="paramname"><span class="paramname"><em>result</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases a secret pointer allocated in libsecret secure memory. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>the secret pointer to free, possibly null </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a></td><td>if <code class="JavaDocCode">secret_password_free</code> fails </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a17b49b542e6ae44e863b4881cc2169cf" name="a17b49b542e6ae44e863b4881cc2169cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17b49b542e6ae44e863b4881cc2169cf">&#9670;&#160;</a></span>freeSecretQuietly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.LinuxKeyringStrategy.freeSecretQuietly </td>
+          <td>(</td>
+          <td class="paramtype">MemorySegment</td>          <td class="paramname"><span class="paramname"><em>result</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Throwable</td>          <td class="paramname"><span class="paramname"><em>primary</em></span>&#160;) throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Releases a secret pointer while preserving an existing failure as primary. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">result</td><td>the secret pointer to free, possibly null </td></tr>
+    <tr><td class="paramname">primary</td><td>the exception already thrown, or <code class="JavaDocCode">null</code> if none occurred </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a></td><td>if no primary exception exists and release fails </td></tr>
+  </table>
+  </dd>
+</dl>
+<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-6-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_a17b49b542e6ae44e863b4881cc2169cf_cgraph.svg" width="518" height="72"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -467,14 +560,16 @@ Static Private Attributes</h2></td></tr>
 <dl class="section return"><dt>Returns</dt><dd>the password pointer, or <code><a class="el" href="">MemorySegment#NULL</a></code> when no item matches </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">arena</code> or <code class="JavaDocCode">keySeg</code> is null, or <code class="JavaDocCode"><br/>
+    operation</code> is blank </td></tr>
     <tr><td class="paramname"><a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html" title="Exception thrown when a native vault operation fails.">NativeVaultException</a></td><td>if the native call fails or libsecret reports an error (locked keyring, no D-Bus session, etc.) </td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-6" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-6-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-7-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-6-content" class="dyncontent" style="display:none;">
+<div id="dynsection-7-content" class="dyncontent" style="display:none;">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_a7f217c31b8efc28e420a954d58b0b8a2_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -496,11 +591,11 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Reimplemented in <a class="el" href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a75302c380d7a799b892d49d3b81a79b3">fr.softsf.vault.strategy.AbstractVaultStrategy</a>, and <a class="el" href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#adf628ba9a0ca04954bbec04699fa7895">fr.softsf.vault.strategy.MacKeychainStrategy</a>.</p>
-<div id="dynsection-7" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-7-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-7-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_a6e1814fc9909e7586232acac0249a2b7_cgraph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-8-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_a6e1814fc9909e7586232acac0249a2b7_cgraph.svg" width="100%" height="458"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -525,10 +620,10 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Reimplemented in <a class="el" href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a15217f263bff77cbc489f884248e7863">fr.softsf.vault.strategy.AbstractVaultStrategy</a>, and <a class="el" href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#adc566c61a21820c55f139965e9a5faf8">fr.softsf.vault.strategy.MacKeychainStrategy</a>.</p>
-<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-8-content" class="dyncontent" style="display:none;">
+<div id="dynsection-9-content" class="dyncontent" style="display:none;">
 <div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_af05331da149ba9e778224fa87e536223_cgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
@@ -578,10 +673,10 @@ Static Private Attributes</h2></td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-9-content" class="dyncontent" style="display:none;">
+<div id="dynsection-10-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy_a9686ceaab090eac95b18e637c83bf930_cgraph.svg" width="528" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 

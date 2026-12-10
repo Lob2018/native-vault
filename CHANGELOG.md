@@ -4,6 +4,15 @@
 ## Unreleased - 2026-12-10
 
 
+♻️ refactor LinuxKeyringStrategy: Preserve primary exceptions when freeing libsecret pointers
+- LinuxKeyringStrategy:
+  - Add freeSecret(MemorySegment) and freeSecretQuietly(MemorySegment, Throwable) with Javadocs.
+  - Update retrieve(char[]) and exists(char[]) to track failures and free returned secret pointers in finally while keeping zeroFill(keySeg).
+  - Guard null pointers in freeGError(MemorySegment) and validate arguments in lookup(Arena, MemorySegment, String).
+- Tests pass.
+
+([40be4c1477cd2b9](https://github.com/Lob2018/native-vault/commit/40be4c1477cd2b9ba426b65d3f11af30ae6c12d8))
+
 🔧 chore pom.xml: Bump project version to 0.1.2
 
 ([5bece5aa3f960da](https://github.com/Lob2018/native-vault/commit/5bece5aa3f960daf3742c550912e4e1c73092b61))

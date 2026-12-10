@@ -84,6 +84,8 @@ package "fr.softsf.vault.strategy" {
         {static} - void freeGError(MemorySegment gError)
         - MemorySegment lookup(Arena arena, MemorySegment keySeg, String operation)
         {static} - long cStringLength(MemorySegment pointer)
+        {static} - void freeSecret(MemorySegment result)
+        {static} - void freeSecretQuietly(MemorySegment result, Throwable primary)
     }
 
     class MacKeychainStrategy {

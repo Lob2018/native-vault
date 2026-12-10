@@ -7,6 +7,8 @@ var classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy =
     [ "delete", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#ad993c6402de356e8dc0e018cc0347dcf", null ],
     [ "exists", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af90bda527cb7979b67c75350d30fedd9", null ],
     [ "freeGError", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af76fa6000ac7e14463766d3a9c2a293c", null ],
+    [ "freeSecret", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a122c0143952455725ec7383f7336b85a", null ],
+    [ "freeSecretQuietly", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a17b49b542e6ae44e863b4881cc2169cf", null ],
     [ "lookup", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a7f217c31b8efc28e420a954d58b0b8a2", null ],
     [ "retrieve", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a6e1814fc9909e7586232acac0249a2b7", null ],
     [ "store", "classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#af05331da149ba9e778224fa87e536223", null ],

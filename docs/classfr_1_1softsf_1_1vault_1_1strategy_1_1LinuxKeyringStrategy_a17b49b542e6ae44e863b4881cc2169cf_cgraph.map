@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.LinuxKeyringStrategy.freeSecretQuietly" name="fr.softsf.vault.strategy.LinuxKeyringStrategy.freeSecretQuietly">
+<area shape="rect" id="Node000001" title="Releases a secret pointer while preserving an existing failure as primary." alt="" coords="5,5,235,67"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a122c0143952455725ec7383f7336b85a" title="Releases a secret pointer allocated in libsecret secure memory." alt="" coords="283,14,512,58"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,34,270,36,265,36,235,39"/>
+</map>

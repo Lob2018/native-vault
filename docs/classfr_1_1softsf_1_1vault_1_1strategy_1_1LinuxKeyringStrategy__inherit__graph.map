@@ -1,7 +1,7 @@
 <map id="fr.softsf.vault.strategy.LinuxKeyringStrategy" name="fr.softsf.vault.strategy.LinuxKeyringStrategy">
-<area shape="rect" id="Node000001" title="Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with GError reporti..." alt="" coords="5,5,286,1095"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html" title="Sealed polymorphic strategy interface defining OS&#45;native credential store contracts using character a..." alt="" coords="11,1143,280,2358"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,1107,148,1143,143,1143,146,1112"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html" title="macOS Keychain implementation of the VaultStrategy interface utilizing the FFM API with proper CoreFo..." alt="" coords="7,2406,284,3767"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="146,2370,148,2406,143,2406,146,2376"/>
+<area shape="rect" id="Node000001" title="Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with GError reporti..." alt="" coords="5,5,286,1191"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html" title="Sealed polymorphic strategy interface defining OS&#45;native credential store contracts using character a..." alt="" coords="11,1239,280,2454"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,1203,148,1239,143,1239,146,1208"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html" title="macOS Keychain implementation of the VaultStrategy interface utilizing the FFM API with proper CoreFo..." alt="" coords="7,2502,284,3862"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="146,2466,148,2502,143,2502,146,2471"/>
 </map>
