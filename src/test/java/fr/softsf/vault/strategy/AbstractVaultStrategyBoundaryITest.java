@@ -7,6 +7,7 @@ package fr.softsf.vault.strategy;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.lang.foreign.ValueLayout;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
 import java.nio.charset.StandardCharsets;
@@ -36,24 +37,62 @@ class AbstractVaultStrategyBoundaryITest {
     private static final String OS_NAME = System.getProperty("os.name").toLowerCase(Locale.ROOT);
     private static final boolean IS_WINDOWS = OS_NAME.contains("win");
     private static final boolean IS_MAC = OS_NAME.contains("mac");
+    private static final char[] DEFAULT_NAMESPACE = {
+        'f', 'r', '.', 's', 'o', 'f', 't', 's', 'f', '.', 'm', 'y', 'a', 'p', 'p'
+    };
 
     private NativeVault vault;
     private char[] maxKey;
     private long maxSecretSize;
 
+    /** Creates a fresh copy of the default test namespace. */
+    private static char[] namespaceCopy() {
+        return Arrays.copyOf(DEFAULT_NAMESPACE, DEFAULT_NAMESPACE.length);
+    }
+
+    /** Zero-fills all non-null character arrays passed in argument. */
+    private static void wipe(char[]... arrays) {
+        if (arrays == null) {
+            return;
+        }
+        for (char[] array : arrays) {
+            if (array != null) {
+                Arrays.fill(array, '\0');
+            }
+        }
+    }
+
+    /** Creates a concrete strategy matching the current operating system. */
+    private static AbstractVaultStrategy createPlatformStrategy() {
+        char[] namespace = namespaceCopy();
+        try {
+            if (IS_WINDOWS) {
+                return new WindowsCredentialManagerStrategy(namespace);
+            }
+            if (IS_MAC) {
+                return new MacKeychainStrategy(namespace);
+            }
+            return new LinuxKeyringStrategy(namespace);
+        } finally {
+            wipe(namespace);
+        }
+    }
+
     /** Sets up the test environment before each test execution. */
     @BeforeEach
     void setUp() throws NativeVaultException {
-        char[] namespace = {
-            'f', 'r', '.', 's', 'o', 'f', 't', 's', 'f', '.', 'm', 'y', 'a', 'p', 'p'
-        };
-        vault = new NativeVault(namespace);
+        char[] namespace = namespaceCopy();
+        try {
+            vault = new NativeVault(namespace);
+        } finally {
+            wipe(namespace);
+        }
 
         int maxKeyChars =
                 IS_WINDOWS
                         ? AbstractVaultStrategy.MAX_KEY_BYTE_SIZE / 2
                         : AbstractVaultStrategy.MAX_KEY_BYTE_SIZE;
-        int maxUserKeyLength = maxKeyChars - (IS_WINDOWS ? (namespace.length + 1) : 0);
+        int maxUserKeyLength = maxKeyChars - (IS_WINDOWS ? (DEFAULT_NAMESPACE.length + 1) : 0);
 
         maxKey = new char[maxUserKeyLength];
         Arrays.fill(maxKey, 'k');
@@ -79,7 +118,7 @@ class AbstractVaultStrategyBoundaryITest {
             try {
                 vault.removeSecret(maxKey);
             } finally {
-                Arrays.fill(maxKey, '\0');
+                wipe(maxKey);
             }
         }
     }
@@ -89,15 +128,16 @@ class AbstractVaultStrategyBoundaryITest {
     void givenMaxExactValidKeyAndSecret_whenSetSecret_thenSuccess() throws NativeVaultException {
         char[] maxSecret = new char[(int) maxSecretSize];
         Arrays.fill(maxSecret, 's');
+        char[] retrievedChars = null;
 
         try {
             vault.setSecret(maxKey, maxSecret);
             Optional<char[]> retrieved = vault.getSecret(maxKey);
             assertTrue(retrieved.isPresent());
-            assertArrayEquals(maxSecret, retrieved.get());
-            Arrays.fill(retrieved.get(), '\0');
+            retrievedChars = retrieved.get();
+            assertArrayEquals(maxSecret, retrievedChars);
         } finally {
-            Arrays.fill(maxSecret, '\0');
+            wipe(maxSecret, retrievedChars);
         }
     }
 
@@ -118,8 +158,7 @@ class AbstractVaultStrategyBoundaryITest {
             assertNotNull(cause.getMessage());
             assertTrue(cause.getMessage().contains("Key exceeds maximum allowed byte size"));
         } finally {
-            Arrays.fill(invalidKey, '\0');
-            Arrays.fill(validSecret, '\0');
+            wipe(invalidKey, validSecret);
         }
     }
 
@@ -140,46 +179,81 @@ class AbstractVaultStrategyBoundaryITest {
             assertNotNull(cause.getMessage());
             assertTrue(cause.getMessage().contains("Secret exceeds maximum allowed byte size"));
         } finally {
-            Arrays.fill(normalKey, '\0');
-            Arrays.fill(tooLargeSecret, '\0');
+            wipe(normalKey, tooLargeSecret);
         }
     }
 
-    /** Tests name validation for null, blank labels, and null, empty, or NUL-containing names. */
+    /** Tests name validation for invalid labels or names, including single and middle NUL chars. */
     @Test
     void givenInvalidNameOrLabel_whenValidateName_thenThrowIllegalArgumentException() {
         char[] validName = {'a', 'b'};
         char[] emptyName = new char[0];
-        char[] nulName = {'a', '\0', 'b'};
+        char[] singleNulName = {'\0'};
+        char[] middleNulName = {'a', '\0', 'b'};
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> AbstractVaultStrategy.validateName(validName, null));
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> AbstractVaultStrategy.validateName(validName, "   "));
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> AbstractVaultStrategy.validateName(null, "Key"));
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> AbstractVaultStrategy.validateName(emptyName, "Key"));
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> AbstractVaultStrategy.validateName(nulName, "Key"));
+        try {
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateName(validName, null));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateName(validName, "   "));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateName(null, "Key"));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateName(emptyName, "Key"));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateName(singleNulName, "Namespace"));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateName(middleNulName, "Key"));
+        } finally {
+            wipe(validName, middleNulName);
+        }
     }
 
-    /** Tests key validation for null, empty, and NUL-containing keys. */
+    /** Tests key validation for null, empty, and single or middle NUL-containing keys. */
     @Test
     void givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException() {
         char[] emptyKey = new char[0];
-        char[] nulKey = {'k', '\0'};
+        char[] singleNulKey = {'\0'};
+        char[] middleNulKey = {'k', 'e', '\0', 'y'};
 
-        assertThrows(IllegalArgumentException.class, () -> AbstractVaultStrategy.validateKey(null));
-        assertThrows(
-                IllegalArgumentException.class, () -> AbstractVaultStrategy.validateKey(emptyKey));
-        assertThrows(
-                IllegalArgumentException.class, () -> AbstractVaultStrategy.validateKey(nulKey));
+        try {
+            assertThrows(
+                    IllegalArgumentException.class, () -> AbstractVaultStrategy.validateKey(null));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateKey(emptyKey));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateKey(singleNulKey));
+            assertThrows(
+                    IllegalArgumentException.class,
+                    () -> AbstractVaultStrategy.validateKey(middleNulKey));
+        } finally {
+            wipe(middleNulKey);
+        }
+    }
+
+    /** Tests secret validation when a single or middle NUL character is passed. */
+    @Test
+    void givenNulSecret_whenValidateSecret_thenThrowIllegalArgumentException() {
+        AbstractVaultStrategy strategy = createPlatformStrategy();
+        char[] singleNulSecret = {'\0'};
+        char[] middleNulSecret = {'s', 'e', '\0', 'c'};
+
+        try {
+            assertThrows(
+                    IllegalArgumentException.class, () -> strategy.validateSecret(singleNulSecret));
+            assertThrows(
+                    IllegalArgumentException.class, () -> strategy.validateSecret(middleNulSecret));
+        } finally {
+            wipe(middleNulSecret);
+        }
     }
 
     /** Tests null pointer detection for null, NULL, zero-address, and non-null segments. */
@@ -202,8 +276,8 @@ class AbstractVaultStrategyBoundaryITest {
             MemorySegment segment = arena.allocate(8);
             segment.fill((byte) 0x5A);
             AbstractVaultStrategy.zeroFill(segment);
-            assertEquals(0, segment.get(java.lang.foreign.ValueLayout.JAVA_BYTE, 0));
-            assertEquals(0, segment.get(java.lang.foreign.ValueLayout.JAVA_BYTE, 7));
+            assertEquals(0, segment.get(ValueLayout.JAVA_BYTE, 0));
+            assertEquals(0, segment.get(ValueLayout.JAVA_BYTE, 7));
         }
 
         char[] chars = {'s', 'e', 'c', 'r', 'e', 't'};
@@ -227,7 +301,7 @@ class AbstractVaultStrategyBoundaryITest {
         try {
             assertArrayEquals("vault-token".toCharArray(), decoded);
         } finally {
-            AbstractVaultStrategy.zeroFill(decoded);
+            wipe(decoded);
         }
 
         assertThrows(
@@ -248,20 +322,22 @@ class AbstractVaultStrategyBoundaryITest {
             MemorySegment raw =
                     AbstractVaultStrategy.allocateSegment(arena, data, StandardCharsets.UTF_8);
             assertEquals(2, raw.byteSize());
-            assertEquals((byte) 'o', raw.get(java.lang.foreign.ValueLayout.JAVA_BYTE, 0));
-            assertEquals((byte) 'k', raw.get(java.lang.foreign.ValueLayout.JAVA_BYTE, 1));
+            assertEquals((byte) 'o', raw.get(ValueLayout.JAVA_BYTE, 0));
+            assertEquals((byte) 'k', raw.get(ValueLayout.JAVA_BYTE, 1));
 
             MemorySegment utf8Terminated =
                     AbstractVaultStrategy.allocateTerminated(arena, data, StandardCharsets.UTF_8);
             assertEquals(3, utf8Terminated.byteSize());
-            assertEquals(0, utf8Terminated.get(java.lang.foreign.ValueLayout.JAVA_BYTE, 2));
+            assertEquals(0, utf8Terminated.get(ValueLayout.JAVA_BYTE, 2));
 
             MemorySegment utf16Terminated =
                     AbstractVaultStrategy.allocateTerminated(
                             arena, data, StandardCharsets.UTF_16LE);
             assertEquals(6, utf16Terminated.byteSize());
-            assertEquals(0, utf16Terminated.get(java.lang.foreign.ValueLayout.JAVA_BYTE, 4));
-            assertEquals(0, utf16Terminated.get(java.lang.foreign.ValueLayout.JAVA_BYTE, 5));
+            assertEquals(0, utf16Terminated.get(ValueLayout.JAVA_BYTE, 4));
+            assertEquals(0, utf16Terminated.get(ValueLayout.JAVA_BYTE, 5));
+        } finally {
+            wipe(data);
         }
     }
 
@@ -271,20 +347,16 @@ class AbstractVaultStrategyBoundaryITest {
         char[] ns = {'a', 'p', 'p'};
         char[] key = {'t', 'o', 'k', 'e', 'n'};
         char[] combined = AbstractVaultStrategy.concatNamespaceAndKey(ns, key);
-        try {
-            assertArrayEquals("app.token".toCharArray(), combined);
-        } finally {
-            AbstractVaultStrategy.zeroFill(combined);
-        }
-
         char[] hugePart = new char[AbstractVaultStrategy.MAX_KEY_BYTE_SIZE];
         Arrays.fill(hugePart, 'x');
+
         try {
+            assertArrayEquals("app.token".toCharArray(), combined);
             assertThrows(
                     IllegalArgumentException.class,
                     () -> AbstractVaultStrategy.concatNamespaceAndKey(hugePart, key));
         } finally {
-            AbstractVaultStrategy.zeroFill(hugePart);
+            wipe(ns, key, combined, hugePart);
         }
     }
 
@@ -331,8 +403,7 @@ class AbstractVaultStrategyBoundaryITest {
                             NativeVaultException.class, () -> vault.setSecret(validKey, tooLarge));
             assertInstanceOf(IllegalArgumentException.class, ex.getCause());
         } finally {
-            Arrays.fill(validKey, '\0');
-            Arrays.fill(tooLarge, '\0');
+            wipe(validKey, tooLarge);
         }
     }
 
@@ -361,7 +432,7 @@ class AbstractVaultStrategyBoundaryITest {
                     IllegalArgumentException.class,
                     () -> AbstractVaultStrategy.allocateSegment(arena, valid, null));
         } finally {
-            Arrays.fill(valid, '\0');
+            wipe(valid);
         }
     }
 }

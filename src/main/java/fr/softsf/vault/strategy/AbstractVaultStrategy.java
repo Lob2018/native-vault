@@ -44,8 +44,8 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
      *
      * @param name the name to validate
      * @param label the label used in exception messages
-     * @throws IllegalArgumentException if {@code label} is blank, or if {@code name} is null,
-     *     empty, or contains a NUL character
+     * @throws IllegalArgumentException if {@code label} is null or blank, or if {@code name} is
+     *     null, empty, or contains a NUL character
      */
     static void validateName(char[] name, String label) {
         if (Objects.isNull(label)) {
@@ -60,9 +60,45 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
         if (name.length == 0) {
             throw new IllegalArgumentException(label + " name cannot be empty");
         }
-        for (char c : name) {
+        rejectNulChar(name, label + " name cannot contain NUL characters");
+    }
+
+    /**
+     * Validates the secret constraints based on the specific platform strategy implementation.
+     *
+     * @param secret the secret to validate
+     * @throws IllegalArgumentException if the secret is null, empty, contains a NUL character, or
+     *     exceeds platform limits
+     */
+    final void validateSecret(char[] secret) {
+        if (Objects.isNull(secret)) {
+            throw new IllegalArgumentException("Secret cannot be null");
+        }
+        if (secret.length == 0) {
+            throw new IllegalArgumentException("Secret cannot be empty");
+        }
+        rejectNulChar(secret, "Secret cannot contain NUL characters");
+        long limit =
+                switch (this) {
+                    case WindowsCredentialManagerStrategy _ ->
+                            WINDOWS_CREDENTIAL_MANAGER_MAX_SECRET_BYTE_SIZE;
+                    case MacKeychainStrategy _ -> MACOS_KEYCHAIN_MAX_SECRET_BYTE_SIZE;
+                    case LinuxKeyringStrategy _ -> LINUX_SECRET_SERVICE_MAX_SECRET_BYTE_SIZE;
+                };
+        validateDataSize(secret, limit, "Secret");
+    }
+
+    /**
+     * Checks that a character array contains no NUL ({@code '\0'}) character.
+     *
+     * @param chars the character array to inspect
+     * @param message the exception message when a NUL character is found
+     * @throws IllegalArgumentException if {@code chars} contains {@code '\0'}
+     */
+    private static void rejectNulChar(char[] chars, String message) {
+        for (char c : chars) {
             if (c == '\0') {
-                throw new IllegalArgumentException(label + " name cannot contain NUL characters");
+                throw new IllegalArgumentException(message);
             }
         }
     }
@@ -116,29 +152,6 @@ public abstract sealed class AbstractVaultStrategy implements VaultStrategy
         }
         validateName(key, "Key");
         validateDataSize(key, MAX_KEY_BYTE_SIZE, "Key");
-    }
-
-    /**
-     * Validates the secret constraints based on the specific platform strategy implementation.
-     *
-     * @param secret the secret to validate
-     * @throws IllegalArgumentException if the secret is null, empty, or exceeds platform limits
-     */
-    final void validateSecret(char[] secret) {
-        if (Objects.isNull(secret)) {
-            throw new IllegalArgumentException("Secret cannot be null");
-        }
-        if (secret.length == 0) {
-            throw new IllegalArgumentException("Secret cannot be empty");
-        }
-        long limit =
-                switch (this) {
-                    case WindowsCredentialManagerStrategy _ ->
-                            WINDOWS_CREDENTIAL_MANAGER_MAX_SECRET_BYTE_SIZE;
-                    case MacKeychainStrategy _ -> MACOS_KEYCHAIN_MAX_SECRET_BYTE_SIZE;
-                    case LinuxKeyringStrategy _ -> LINUX_SECRET_SERVICE_MAX_SECRET_BYTE_SIZE;
-                };
-        validateDataSize(secret, limit, "Secret");
     }
 
     /**

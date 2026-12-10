@@ -142,7 +142,7 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
      * @throws IllegalArgumentException if {@code schemaName} is null, empty or contains NUL
      */
     public LinuxKeyringStrategy(char[] schemaName) {
-        validateName(schemaName, "Schema name");
+        validateName(schemaName, "Schema");
         // GC-managed arena: the name, attribute name and schema segments share its scope, which
         // stays reachable through schemaSegment (and is kept alive during every native call).
         this.label = buildLabel(schemaName);
@@ -185,7 +185,7 @@ public final class LinuxKeyringStrategy extends AbstractVaultStrategy {
      *     character
      */
     private static String buildLabel(char[] schemaName) {
-        validateName(schemaName, "Schema name");
+        validateName(schemaName, "Schema");
         int limit = Math.min(schemaName.length, MAX_LABEL_CHARS);
         StringBuilder builder = new StringBuilder(limit);
         for (int i = 0; i < limit; i++) {

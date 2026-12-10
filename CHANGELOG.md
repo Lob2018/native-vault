@@ -4,6 +4,10 @@
 ## Unreleased - 2026-12-09
 
 
+🔧 chore pom.xml: Bump project version to 0.1.1
+
+([0609565367d8ec7](https://github.com/Lob2018/native-vault/commit/0609565367d8ec725eeea6517553a5927a5a243f))
+
 🐛 fix release.yml: Fix test_macos_x86_64 job reference
 - release.yml :
     - Fix test_macos_x86_64 dependency name in release job needs list

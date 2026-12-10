@@ -255,4 +255,54 @@ class NativeVaultITest {
             Arrays.fill(key, '\0');
         }
     }
+
+    /** Tests that single or middle NUL characters in namespace, key, or secret are rejected. */
+    @Test
+    void givenNulInNamespaceKeyOrSecret_whenUsed_thenThrowException() {
+        char[] singleNul = {'\0'};
+        char[] middleNul = {'a', '\0', 'b'};
+        char[] validKey = {'k', 'e', 'y'};
+        char[] validSecret = {'s', 'e', 'c'};
+
+        try {
+            NativeVaultException nsSingleEx =
+                    assertThrows(NativeVaultException.class, () -> new NativeVault(singleNul));
+            NativeVaultException nsSingleInner =
+                    assertInstanceOf(NativeVaultException.class, nsSingleEx.getCause());
+            assertInstanceOf(IllegalArgumentException.class, nsSingleInner.getCause());
+
+            NativeVaultException nsMiddleEx =
+                    assertThrows(NativeVaultException.class, () -> new NativeVault(middleNul));
+            NativeVaultException nsMiddleInner =
+                    assertInstanceOf(NativeVaultException.class, nsMiddleEx.getCause());
+            assertInstanceOf(IllegalArgumentException.class, nsMiddleInner.getCause());
+
+            NativeVaultException keySingleEx =
+                    assertThrows(
+                            NativeVaultException.class,
+                            () -> vault.setSecret(singleNul, validSecret));
+            assertInstanceOf(IllegalArgumentException.class, keySingleEx.getCause());
+
+            NativeVaultException keyMiddleEx =
+                    assertThrows(
+                            NativeVaultException.class,
+                            () -> vault.setSecret(middleNul, validSecret));
+            assertInstanceOf(IllegalArgumentException.class, keyMiddleEx.getCause());
+
+            NativeVaultException secretSingleEx =
+                    assertThrows(
+                            NativeVaultException.class, () -> vault.setSecret(validKey, singleNul));
+            assertInstanceOf(IllegalArgumentException.class, secretSingleEx.getCause());
+
+            NativeVaultException secretMiddleEx =
+                    assertThrows(
+                            NativeVaultException.class, () -> vault.setSecret(validKey, middleNul));
+            assertInstanceOf(IllegalArgumentException.class, secretMiddleEx.getCause());
+        } finally {
+            Arrays.fill(singleNul, '\0');
+            Arrays.fill(middleNul, '\0');
+            Arrays.fill(validKey, '\0');
+            Arrays.fill(validSecret, '\0');
+        }
+    }
 }
