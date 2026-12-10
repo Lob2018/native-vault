@@ -120,6 +120,8 @@ Package Functions</h2></td></tr>
 <tr class="memdesc:af9525c4f174f582cb25292ce7b1aae19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests updating multiple existing secrets successfully using character array parameters.  <br /></td></tr>
 <tr class="memitem:a162f790c3194c27c27adbf838d4b4fbc" id="r_a162f790c3194c27c27adbf838d4b4fbc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a162f790c3194c27c27adbf838d4b4fbc">givenNonExistentKey_whenGetOrHasSecret_thenEmptyOrFalseIsReturned</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
 <tr class="memdesc:a162f790c3194c27c27adbf838d4b4fbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests behavior when querying non-existent secrets.  <br /></td></tr>
+<tr class="memitem:aebe79ec4ee428b82e19a4679bf9e7c15" id="r_aebe79ec4ee428b82e19a4679bf9e7c15"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebe79ec4ee428b82e19a4679bf9e7c15">givenNulInNamespaceKeyOrSecret_whenUsed_thenThrowException</a> ()</td></tr>
+<tr class="memdesc:aebe79ec4ee428b82e19a4679bf9e7c15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests that single or middle NUL characters in namespace, key, or secret are rejected.  <br /></td></tr>
 <tr class="memitem:a31f98d54b8eca430a0cbf418d1ef2623" id="r_a31f98d54b8eca430a0cbf418d1ef2623"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31f98d54b8eca430a0cbf418d1ef2623">givenNullOrEmptyCharArrayInputs_whenMethodsCalled_thenIllegalArgumentExceptionIsThrown</a> ()</td></tr>
 <tr class="memdesc:a31f98d54b8eca430a0cbf418d1ef2623"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tests invalid character array inputs throwing IllegalArgumentException.  <br /></td></tr>
 <tr class="memitem:aef547c701c0bd18f876095f7b57d0871" id="r_aef547c701c0bd18f876095f7b57d0871"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef547c701c0bd18f876095f7b57d0871">givenStoredSecret_whenRemoveSecret_thenSecretIsDeleted</a> ()  throws <a class="el" href="classfr_1_1softsf_1_1vault_1_1exception_1_1NativeVaultException.html">NativeVaultException</a> </td></tr>
@@ -277,6 +279,33 @@ Static Private Attributes</h2></td></tr>
 <div id="dynsection-3-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1NativeVaultITest_a162f790c3194c27c27adbf838d4b4fbc_cgraph.svg" width="564" height="90"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="aebe79ec4ee428b82e19a4679bf9e7c15" name="aebe79ec4ee428b82e19a4679bf9e7c15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebe79ec4ee428b82e19a4679bf9e7c15">&#9670;&#160;</a></span>givenNulInNamespaceKeyOrSecret_whenUsed_thenThrowException()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.NativeVaultITest.givenNulInNamespaceKeyOrSecret_whenUsed_thenThrowException </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Tests that single or middle NUL characters in namespace, key, or secret are rejected. </p>
 
 </div>
 </div>

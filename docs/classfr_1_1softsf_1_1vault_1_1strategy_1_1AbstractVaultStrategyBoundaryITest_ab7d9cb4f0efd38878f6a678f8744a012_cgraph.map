@@ -1,18 +1,21 @@
 <map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenNamespaceAndKey_whenConcatNamespaceAndKey_thenCombineOrThrow" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenNamespaceAndKey_whenConcatNamespaceAndKey_thenCombineOrThrow">
-<area shape="rect" id="Node000001" title="Tests concatenation of namespace and key as well as failure on invalid combined length." alt="" coords="5,110,366,189"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a543875ecc8dcc3a0ac51130f316f1bfa" title="Concatenates the namespace and the user key with an intermediate dot separator and validates all part..." alt="" coords="414,84,699,146"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="366,130,401,129,396,130,366,135"/>
-<area shape="rect" id="Node000007" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a616807be3fb16da61f893b8344accd6d" title="Overwrites the specified memory segment with zeros to ensure security." alt="" coords="762,160,974,205"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="366,156,748,175,745,179,366,161"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="747,91,989,136"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="699,112,734,114,729,114,700,117"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="700,143,750,157,745,156,699,149"/>
-<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="1057,5,1275,67"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="957,88,1039,69,1044,68,958,93"/>
-<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="1037,91,1295,136"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="990,111,1025,113,1019,114,990,116"/>
-<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="1343,14,1539,58"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1276,34,1329,36,1324,36,1276,39"/>
-<area shape="rect" id="Node000008" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="1042,160,1290,205"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="975,180,1029,183,1023,183,975,185"/>
+<area shape="rect" id="Node000001" title="Tests concatenation of namespace and key as well as failure on invalid combined length." alt="" coords="5,148,366,226"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a543875ecc8dcc3a0ac51130f316f1bfa" title="Concatenates the namespace and the user key with an intermediate dot separator and validates all part..." alt="" coords="416,117,702,179"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="366,165,403,164,398,165,367,171"/>
+<area shape="rect" id="Node000010" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881" title="Zero&#45;fills all non&#45;null character arrays passed in argument." alt="" coords="414,203,704,248"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="366,203,400,209,395,209,366,208"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="752,91,994,136"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="702,130,739,128,734,129,702,135"/>
+<area shape="rect" id="Node000008" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a616807be3fb16da61f893b8344accd6d" title="Overwrites the specified memory segment with zeros to ensure security." alt="" coords="767,160,979,205"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="702,161,754,169,749,169,702,167"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="1062,5,1280,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="962,88,1044,69,1049,68,963,93"/>
+<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="1042,91,1300,136"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="995,111,1030,113,1024,114,995,116"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="1377,14,1573,58"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1280,34,1364,36,1358,36,1281,39"/>
+<area shape="rect" id="Node000007" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a7900e0830dfb43299d3dfb840e55711c" title="Checks that a character array contains no NUL (&#39;\0&#39;) character." alt="" coords="1348,91,1602,136"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="1300,111,1335,113,1329,114,1300,116"/>
+<area shape="rect" id="Node000009" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="1047,160,1295,205"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="980,180,1034,183,1028,183,980,185"/>
 </map>

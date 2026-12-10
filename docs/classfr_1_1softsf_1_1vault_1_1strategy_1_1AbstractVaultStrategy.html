@@ -189,6 +189,8 @@ Static Package Attributes</h2></td></tr>
 Static Private Member Functions</h2></td></tr>
 <tr class="memitem:ab5fc6149020bf8167eb403a5c6418371" id="r_ab5fc6149020bf8167eb403a5c6418371"><td class="memItemLeft" align="right" valign="top">static ByteBuffer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5fc6149020bf8167eb403a5c6418371">encodeChecked</a> (Arena arena, char[] data, Charset charset)</td></tr>
 <tr class="memdesc:ab5fc6149020bf8167eb403a5c6418371"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates the arguments shared by the allocation helpers, then encodes the characters.  <br /></td></tr>
+<tr class="memitem:a7900e0830dfb43299d3dfb840e55711c" id="r_a7900e0830dfb43299d3dfb840e55711c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7900e0830dfb43299d3dfb840e55711c">rejectNulChar</a> (char[] chars, String message)</td></tr>
+<tr class="memdesc:a7900e0830dfb43299d3dfb840e55711c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checks that a character array contains no NUL (<code class="JavaDocCode">'\0'</code>) character.  <br /></td></tr>
 <tr class="memitem:a38730ba2f94b64a08b4a555ed12ac3aa" id="r_a38730ba2f94b64a08b4a555ed12ac3aa"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38730ba2f94b64a08b4a555ed12ac3aa">validateDataSize</a> (char[] data, long limit, String errorMessage)</td></tr>
 <tr class="memdesc:a38730ba2f94b64a08b4a555ed12ac3aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validates data array size constraints against a specified byte limit.  <br /></td></tr>
 </table><table class="memberdecls">
@@ -631,6 +633,50 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a7900e0830dfb43299d3dfb840e55711c" name="a7900e0830dfb43299d3dfb840e55711c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7900e0830dfb43299d3dfb840e55711c">&#9670;&#160;</a></span>rejectNulChar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void fr.softsf.vault.strategy.AbstractVaultStrategy.rejectNulChar </td>
+          <td>(</td>
+          <td class="paramtype">char[]</td>          <td class="paramname"><span class="paramname"><em>chars</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>message</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Checks that a character array contains no NUL (<code class="JavaDocCode">'\0'</code>) character. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">chars</td><td>the character array to inspect </td></tr>
+    <tr><td class="paramname">message</td><td>the exception message when a NUL character is found </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">chars</code> contains <code class="JavaDocCode">'\0'</code> </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a75302c380d7a799b892d49d3b81a79b3" name="a75302c380d7a799b892d49d3b81a79b3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a75302c380d7a799b892d49d3b81a79b3">&#9670;&#160;</a></span>retrieve()</h2>
 
@@ -849,10 +895,16 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">label</code> is blank, or if <code class="JavaDocCode">name</code> is null, empty, or contains a NUL character </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>if <code class="JavaDocCode">label</code> is null or blank, or if <code class="JavaDocCode">name</code> is null, empty, or contains a NUL character </td></tr>
   </table>
   </dd>
 </dl>
+<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-8-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy_a3b7e6fdb046256fa9167e387cddf405a_cgraph.svg" width="571" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -888,15 +940,15 @@ Additional Inherited Members</h2></td></tr>
 </dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">IllegalArgumentException</td><td>if the secret is null, empty, or exceeds platform limits </td></tr>
+    <tr><td class="paramname">IllegalArgumentException</td><td>if the secret is null, empty, contains a NUL character, or exceeds platform limits </td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-8" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-8-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-8-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy_a8d4ad2ef26310f0e005024bdf1b256a8_cgraph.svg" width="100%" height="482"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div id="dynsection-9-content" class="dyncontent" style="display:none;">
+<div class="center"><div class="zoom"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy_a8d4ad2ef26310f0e005024bdf1b256a8_cgraph.svg" width="100%" height="534"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1030,10 +1082,10 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<div id="dynsection-9" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
-<div id="dynsection-9-summary" class="dynsummary" style="display:block;">
+<div id="dynsection-10" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;"><span class="dynarrow"><span class="arrowhead closed"></span></span>Here is the call graph for this function:</div>
+<div id="dynsection-10-summary" class="dynsummary" style="display:block;">
 </div>
-<div id="dynsection-9-content" class="dyncontent" style="display:none;">
+<div id="dynsection-10-content" class="dyncontent" style="display:none;">
 <div class="center"><iframe scrolling="no" loading="lazy" frameborder="0" src="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy_a616807be3fb16da61f893b8344accd6d_cgraph.svg" width="520" height="56"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 

@@ -9,6 +9,7 @@ var classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy =
     [ "exists", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#aa0f4d53166382c781b1969158c7b0d32", null ],
     [ "isNullPointer", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39", null ],
     [ "nativeFailure", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b", null ],
+    [ "rejectNulChar", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a7900e0830dfb43299d3dfb840e55711c", null ],
     [ "retrieve", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a75302c380d7a799b892d49d3b81a79b3", null ],
     [ "store", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a15217f263bff77cbc489f884248e7863", null ],
     [ "validateDataSize", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa", null ],

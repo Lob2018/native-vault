@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenOversizedSecret_whenSetSecret_thenThrowNativeVaultException" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenOversizedSecret_whenSetSecret_thenThrowNativeVaultException">
+<area shape="rect" id="Node000001" title="Tests strategy secret validation for oversized secrets via vault operations." alt="" coords="5,5,356,84"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881" title="Zero&#45;fills all non&#45;null character arrays passed in argument." alt="" coords="404,22,694,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="356,42,391,45,386,45,356,47"/>
+</map>

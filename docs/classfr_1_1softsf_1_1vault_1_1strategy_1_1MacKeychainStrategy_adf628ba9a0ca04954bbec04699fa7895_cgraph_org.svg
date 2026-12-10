@@ -166,8 +166,8 @@
 <g id="edge21_Node000001_Node000015" class="edge">
 <title>Node1&#45;&gt;Node15</title>
 <g id="a_edge21_Node000001_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M86.73,-342.07C98.88,-303.37 133.81,-208.85 197.5,-160.21 285.32,-93.15 328.18,-110.56 437.75,-96.21 524.79,-84.82 548.26,-84.47 635.25,-96.21 738.46,-110.15 853.69,-145.17 927.08,-170.05"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="925.57,-173.24 936.16,-173.16 927.83,-166.61 925.57,-173.24"/>
+<path fill="none" stroke="#63b8ff" d="M86.32,-342.05C97.81,-302.35 131.78,-203.85 197.5,-154.21 285.16,-88.01 328.67,-109.19 437.75,-96.21 629.29,-73.42 689.2,-33.92 871.75,-96.21 911.99,-109.95 949.47,-141.64 973.89,-165.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="971.09,-168.04 980.6,-172.72 976.09,-163.13 971.09,-168.04"/>
 </a>
 </g>
 </g>
@@ -194,9 +194,9 @@
 <g id="Node000017" class="node">
 <title>Node17</title>
 <g id="a_Node000017"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" target="_top" xlink:title="Validates the key constraints.">
-<polygon fill="white" stroke="#666666" points="390.5,-202.96 208.75,-202.96 208.75,-169.46 390.5,-169.46 390.5,-202.96"/>
-<text xml:space="preserve" text-anchor="start" x="216.75" y="-189.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="middle" x="299.62" y="-176.71" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.validateKey</text>
+<polygon fill="white" stroke="#666666" points="390.5,-196.96 208.75,-196.96 208.75,-163.46 390.5,-163.46 390.5,-196.96"/>
+<text xml:space="preserve" text-anchor="start" x="216.75" y="-183.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="299.62" y="-170.71" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.validateKey</text>
 </a>
 </g>
 </g>
@@ -204,25 +204,25 @@
 <g id="edge25_Node000001_Node000017" class="edge">
 <title>Node1&#45;&gt;Node17</title>
 <g id="a_edge25_Node000001_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M94.42,-342.29C114.2,-316.75 154.61,-267.98 197.5,-236.21 212.09,-225.41 229.37,-215.87 245.48,-208.1"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="246.91,-211.3 254.49,-203.9 243.95,-204.96 246.91,-211.3"/>
+<path fill="none" stroke="#63b8ff" d="M94.94,-342.12C115.08,-316.79 155.6,-268.79 197.5,-236.21 213.92,-223.45 233.63,-211.84 251.26,-202.54"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="252.73,-205.72 260.02,-198.04 249.52,-199.5 252.73,-205.72"/>
 </a>
 </g>
 </g>
-<!-- Node20 -->
-<g id="Node000020" class="node">
-<title>Node20</title>
-<g id="a_Node000020"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#abc2012b219cf69c58080a847b002364f" target="_top" xlink:title="Runs a task, then releases every tracked CoreFoundation object.">
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#abc2012b219cf69c58080a847b002364f" target="_top" xlink:title="Runs a task, then releases every tracked CoreFoundation object.">
 <polygon fill="white" stroke="#666666" points="393.88,-48.96 205.38,-48.96 205.38,-15.46 393.88,-15.46 393.88,-48.96"/>
 <text xml:space="preserve" text-anchor="start" x="213.38" y="-35.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
 <text xml:space="preserve" text-anchor="middle" x="299.62" y="-22.71" font-family="Helvetica,sans-Serif" font-size="10.00">MacKeychainStrategy.withKeychain</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node20 -->
-<g id="edge29_Node000001_Node000020" class="edge">
-<title>Node1&#45;&gt;Node20</title>
-<g id="a_edge29_Node000001_Node000020"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node21 -->
+<g id="edge30_Node000001_Node000021" class="edge">
+<title>Node1&#45;&gt;Node21</title>
+<g id="a_edge30_Node000001_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M83.35,-341.97C88.97,-291.42 112.34,-142.2 197.5,-63.21 200.78,-60.18 204.34,-57.43 208.12,-54.96"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="209.64,-58.13 216.56,-50.11 206.15,-52.06 209.64,-58.13"/>
 </a>
@@ -428,10 +428,10 @@
 <g id="Node000018" class="node">
 <title>Node18</title>
 <g id="a_Node000018"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" target="_top" xlink:title="Validates data array size constraints against a specified byte limit.">
-<polygon fill="white" stroke="#666666" points="618.38,-151.34 454.62,-151.34 454.62,-105.09 618.38,-105.09 618.38,-151.34"/>
-<text xml:space="preserve" text-anchor="start" x="462.62" y="-137.84" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="start" x="462.62" y="-125.09" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.validate</text>
-<text xml:space="preserve" text-anchor="middle" x="536.5" y="-112.34" font-family="Helvetica,sans-Serif" font-size="10.00">DataSize</text>
+<polygon fill="white" stroke="#666666" points="618.38,-203.34 454.62,-203.34 454.62,-157.09 618.38,-157.09 618.38,-203.34"/>
+<text xml:space="preserve" text-anchor="start" x="462.62" y="-189.84" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="start" x="462.62" y="-177.09" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.validate</text>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-164.34" font-family="Helvetica,sans-Serif" font-size="10.00">DataSize</text>
 </a>
 </g>
 </g>
@@ -439,8 +439,8 @@
 <g id="edge26_Node000017_Node000018" class="edge">
 <title>Node17&#45;&gt;Node18</title>
 <g id="a_edge26_Node000017_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M370.46,-168.97C393.33,-163.32 419.09,-156.96 443.35,-150.97"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="444.03,-154.41 452.9,-148.61 442.35,-147.61 444.03,-154.41"/>
+<path fill="none" stroke="#63b8ff" d="M390.76,-180.21C407.95,-180.21 425.97,-180.21 443.23,-180.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="442.93,-183.71 452.93,-180.21 442.93,-176.71 442.93,-183.71"/>
 </a>
 </g>
 </g>
@@ -448,9 +448,9 @@
 <g id="Node000019" class="node">
 <title>Node19</title>
 <g id="a_Node000019"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" target="_top" xlink:title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character.">
-<polygon fill="white" stroke="#666666" points="633,-202.96 440,-202.96 440,-169.46 633,-169.46 633,-202.96"/>
-<text xml:space="preserve" text-anchor="start" x="448" y="-189.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="middle" x="536.5" y="-176.71" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.validateName</text>
+<polygon fill="white" stroke="#666666" points="633,-138.96 440,-138.96 440,-105.46 633,-105.46 633,-138.96"/>
+<text xml:space="preserve" text-anchor="start" x="448" y="-125.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-112.71" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.validateName</text>
 </a>
 </g>
 </g>
@@ -458,8 +458,8 @@
 <g id="edge28_Node000017_Node000019" class="edge">
 <title>Node17&#45;&gt;Node19</title>
 <g id="a_edge28_Node000017_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M390.76,-186.21C403.04,-186.21 415.75,-186.21 428.29,-186.21"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="428.24,-189.71 438.24,-186.21 428.24,-182.71 428.24,-189.71"/>
+<path fill="none" stroke="#63b8ff" d="M370.46,-162.97C396.96,-156.42 427.36,-148.92 454.79,-142.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="455.6,-145.55 464.47,-139.76 453.92,-138.76 455.6,-145.55"/>
 </a>
 </g>
 </g>
@@ -467,56 +467,37 @@
 <g id="edge27_Node000018_Node000008" class="edge">
 <title>Node18&#45;&gt;Node8</title>
 <g id="a_edge27_Node000018_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M614.64,-151.8C621.68,-154.45 628.65,-157.27 635.25,-160.21 670.37,-175.89 708.1,-198.14 734.77,-214.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="732.82,-217.78 743.14,-220.18 736.56,-211.87 732.82,-217.78"/>
+<path fill="none" stroke="#63b8ff" d="M618.67,-200.42C641.8,-206.18 666.99,-212.45 690.09,-218.2"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="689.22,-221.59 699.77,-220.61 690.91,-214.8 689.22,-221.59"/>
 </a>
 </g>
 </g>
-<!-- Node21 -->
-<g id="Node000021" class="node">
-<title>Node21</title>
-<g id="a_Node000021"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a58a9f6410cb39c3bfe6324c2f59e7d6e" target="_top" xlink:title="Releases the tracked CoreFoundation objects (CFRelease), whatever happened before.">
-<polygon fill="white" stroke="#666666" points="857.5,-48.96 685.5,-48.96 685.5,-15.46 857.5,-15.46 857.5,-48.96"/>
-<text xml:space="preserve" text-anchor="start" x="693.5" y="-35.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="middle" x="771.5" y="-22.71" font-family="Helvetica,sans-Serif" font-size="10.00">MacKeychainStrategy.releaseAll</text>
+<!-- Node20 -->
+<g id="Node000020" class="node">
+<title>Node20</title>
+<g id="a_Node000020"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a7900e0830dfb43299d3dfb840e55711c" target="_top" xlink:title="Checks that a character array contains no NUL (&#39;\0&#39;) character.">
+<polygon fill="white" stroke="#666666" points="866.88,-138.96 676.12,-138.96 676.12,-105.46 866.88,-105.46 866.88,-138.96"/>
+<text xml:space="preserve" text-anchor="start" x="684.12" y="-125.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="771.5" y="-112.71" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.rejectNulChar</text>
 </a>
 </g>
 </g>
-<!-- Node20&#45;&gt;Node21 -->
-<g id="edge30_Node000020_Node000021" class="edge">
-<title>Node20&#45;&gt;Node21</title>
-<g id="a_edge30_Node000020_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M377.5,-15.02C397.05,-11.37 418.09,-8.06 437.75,-6.21 525.14,2 547.87,2.11 635.25,-6.21 651.01,-7.72 667.67,-10.18 683.7,-13.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="682.73,-16.39 693.2,-14.75 683.99,-9.5 682.73,-16.39"/>
-</a>
-</g>
-</g>
-<!-- Node23 -->
-<g id="Node000023" class="node">
-<title>Node23</title>
-<g id="a_Node000023"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a9168b579931420db1b02bca64a9508a1" target="_top" xlink:title="Releases the tracked CoreFoundation objects after a failed operation without hiding that failure: if ...">
-<polygon fill="white" stroke="#666666" points="633.75,-48.96 439.25,-48.96 439.25,-15.46 633.75,-15.46 633.75,-48.96"/>
-<text xml:space="preserve" text-anchor="start" x="447.25" y="-35.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="middle" x="536.5" y="-22.71" font-family="Helvetica,sans-Serif" font-size="10.00">MacKeychainStrategy.releaseQuietly</text>
-</a>
-</g>
-</g>
-<!-- Node20&#45;&gt;Node23 -->
-<g id="edge33_Node000020_Node000023" class="edge">
-<title>Node20&#45;&gt;Node23</title>
-<g id="a_edge33_Node000020_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M394.13,-32.21C405.05,-32.21 416.25,-32.21 427.35,-32.21"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="427.34,-35.71 437.34,-32.21 427.34,-28.71 427.34,-35.71"/>
+<!-- Node19&#45;&gt;Node20 -->
+<g id="edge29_Node000019_Node000020" class="edge">
+<title>Node19&#45;&gt;Node20</title>
+<g id="a_edge29_Node000019_Node000020"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M633.28,-122.21C643.6,-122.21 654.15,-122.21 664.58,-122.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="664.33,-125.71 674.33,-122.21 664.33,-118.71 664.33,-125.71"/>
 </a>
 </g>
 </g>
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a0a36af77c25803c7d3e3d3d03e97267d" target="_top" xlink:title="Calls CFRelease to release a CoreFoundation object.">
-<polygon fill="white" stroke="#666666" points="1089.12,-84.96 917.88,-84.96 917.88,-51.46 1089.12,-51.46 1089.12,-84.96"/>
-<text xml:space="preserve" text-anchor="start" x="925.88" y="-71.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="middle" x="1003.5" y="-58.71" font-family="Helvetica,sans-Serif" font-size="10.00">MacKeychainStrategy.cfRelease</text>
+<g id="a_Node000022"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a58a9f6410cb39c3bfe6324c2f59e7d6e" target="_top" xlink:title="Releases the tracked CoreFoundation objects (CFRelease), whatever happened before.">
+<polygon fill="white" stroke="#666666" points="857.5,-48.96 685.5,-48.96 685.5,-15.46 857.5,-15.46 857.5,-48.96"/>
+<text xml:space="preserve" text-anchor="start" x="693.5" y="-35.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="771.5" y="-22.71" font-family="Helvetica,sans-Serif" font-size="10.00">MacKeychainStrategy.releaseAll</text>
 </a>
 </g>
 </g>
@@ -524,24 +505,62 @@
 <g id="edge31_Node000021_Node000022" class="edge">
 <title>Node21&#45;&gt;Node22</title>
 <g id="a_edge31_Node000021_Node000022"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M377.5,-15.02C397.05,-11.37 418.09,-8.06 437.75,-6.21 525.14,2 547.87,2.11 635.25,-6.21 651.01,-7.72 667.67,-10.18 683.7,-13.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="682.73,-16.39 693.2,-14.75 683.99,-9.5 682.73,-16.39"/>
+</a>
+</g>
+</g>
+<!-- Node24 -->
+<g id="Node000024" class="node">
+<title>Node24</title>
+<g id="a_Node000024"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a9168b579931420db1b02bca64a9508a1" target="_top" xlink:title="Releases the tracked CoreFoundation objects after a failed operation without hiding that failure: if ...">
+<polygon fill="white" stroke="#666666" points="633.75,-48.96 439.25,-48.96 439.25,-15.46 633.75,-15.46 633.75,-48.96"/>
+<text xml:space="preserve" text-anchor="start" x="447.25" y="-35.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="536.5" y="-22.71" font-family="Helvetica,sans-Serif" font-size="10.00">MacKeychainStrategy.releaseQuietly</text>
+</a>
+</g>
+</g>
+<!-- Node21&#45;&gt;Node24 -->
+<g id="edge34_Node000021_Node000024" class="edge">
+<title>Node21&#45;&gt;Node24</title>
+<g id="a_edge34_Node000021_Node000024"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M394.13,-32.21C405.05,-32.21 416.25,-32.21 427.35,-32.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="427.34,-35.71 437.34,-32.21 427.34,-28.71 427.34,-35.71"/>
+</a>
+</g>
+</g>
+<!-- Node23 -->
+<g id="Node000023" class="node">
+<title>Node23</title>
+<g id="a_Node000023"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a0a36af77c25803c7d3e3d3d03e97267d" target="_top" xlink:title="Calls CFRelease to release a CoreFoundation object.">
+<polygon fill="white" stroke="#666666" points="1089.12,-84.96 917.88,-84.96 917.88,-51.46 1089.12,-51.46 1089.12,-84.96"/>
+<text xml:space="preserve" text-anchor="start" x="925.88" y="-71.46" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="1003.5" y="-58.71" font-family="Helvetica,sans-Serif" font-size="10.00">MacKeychainStrategy.cfRelease</text>
+</a>
+</g>
+</g>
+<!-- Node22&#45;&gt;Node23 -->
+<g id="edge32_Node000022_Node000023" class="edge">
+<title>Node22&#45;&gt;Node23</title>
+<g id="a_edge32_Node000022_Node000023"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M857.82,-45.57C873.71,-48.06 890.41,-50.67 906.6,-53.2"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="905.79,-56.62 916.21,-54.71 906.87,-49.7 905.79,-56.62"/>
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node3 -->
-<g id="edge32_Node000022_Node000003" class="edge">
-<title>Node22&#45;&gt;Node3</title>
-<g id="a_edge32_Node000022_Node000003"><a xlink:title=" ">
+<!-- Node23&#45;&gt;Node3 -->
+<g id="edge33_Node000023_Node000003" class="edge">
+<title>Node23&#45;&gt;Node3</title>
+<g id="a_edge33_Node000023_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1023.03,-85.14C1042.96,-103.8 1075.03,-135.15 1099.25,-165.21 1144.9,-221.88 1189.69,-294.93 1212.4,-333.54"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1209.11,-334.85 1217.18,-341.72 1215.16,-331.32 1209.11,-334.85"/>
 </a>
 </g>
 </g>
-<!-- Node23&#45;&gt;Node21 -->
-<g id="edge34_Node000023_Node000021" class="edge">
-<title>Node23&#45;&gt;Node21</title>
-<g id="a_edge34_Node000023_Node000021"><a xlink:title=" ">
+<!-- Node24&#45;&gt;Node22 -->
+<g id="edge35_Node000024_Node000022" class="edge">
+<title>Node24&#45;&gt;Node22</title>
+<g id="a_edge35_Node000024_Node000022"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M633.95,-32.21C647.12,-32.21 660.64,-32.21 673.82,-32.21"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="673.77,-35.71 683.77,-32.21 673.77,-28.71 673.77,-35.71"/>
 </a>

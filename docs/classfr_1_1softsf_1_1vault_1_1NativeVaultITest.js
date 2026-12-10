@@ -4,6 +4,7 @@ var classfr_1_1softsf_1_1vault_1_1NativeVaultITest =
     [ "givenCharArrayKeyAndSecret_whenSetAndGetSecret_thenSecretIsRetrieved", "classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#a15a3840dd52bb3ef95c46bf86e3f22c3", null ],
     [ "givenExistingSecret_whenUpdateSecret_thenSecretIsUpdated", "classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#af9525c4f174f582cb25292ce7b1aae19", null ],
     [ "givenNonExistentKey_whenGetOrHasSecret_thenEmptyOrFalseIsReturned", "classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#a162f790c3194c27c27adbf838d4b4fbc", null ],
+    [ "givenNulInNamespaceKeyOrSecret_whenUsed_thenThrowException", "classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#aebe79ec4ee428b82e19a4679bf9e7c15", null ],
     [ "givenNullOrEmptyCharArrayInputs_whenMethodsCalled_thenIllegalArgumentExceptionIsThrown", "classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#a31f98d54b8eca430a0cbf418d1ef2623", null ],
     [ "givenStoredSecret_whenRemoveSecret_thenSecretIsDeleted", "classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#aef547c701c0bd18f876095f7b57d0871", null ],
     [ "givenTooLargeSecret_whenSetSecret_thenIllegalArgumentExceptionIsThrown", "classfr_1_1softsf_1_1vault_1_1NativeVaultITest.html#a438ddffbf664fa084e9aac29ae140da8", null ],

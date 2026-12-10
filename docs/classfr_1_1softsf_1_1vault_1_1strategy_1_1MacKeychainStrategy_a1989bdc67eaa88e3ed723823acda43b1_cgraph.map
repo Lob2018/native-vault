@@ -1,51 +1,53 @@
 <map id="fr.softsf.vault.strategy.MacKeychainStrategy.delete" name="fr.softsf.vault.strategy.MacKeychainStrategy.delete">
-<area shape="rect" id="Node000001" title="Deletes a secret from the native credential store." alt="" coords="5,244,211,289"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a108983ebcd0c69ea5642ae5de4378355" title="Creates a CoreFoundation string from the given character data (CoreFoundation copies it)." alt="" coords="572,208,832,253"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,258,559,237,556,242,212,263"/>
-<area shape="rect" id="Node000010" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6f52ac10be449e6bda08f49be626f920" title="Builds the query identifying one Keychain item: class (generic password), service (namespace) and acc..." alt="" coords="262,99,515,144"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="140,242,194,206,257,170,310,148,306,152,260,174,197,211,143,246"/>
-<area shape="rect" id="Node000012" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ab43a15d6bc56591c9709e27f07a5ef99" title="Builds the exception reporting a failed Keychain call." alt="" coords="263,184,514,229"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="210,242,268,231,264,234,213,247"/>
-<area shape="rect" id="Node000013" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#aec520c2187264c5522bed17f2741a0bb" title="Calls SecItemDelete to remove the Keychain items matching a query." alt="" coords="259,338,518,382"/>
-<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="177,287,307,331,302,334,178,292"/>
-<area shape="rect" id="Node000014" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ae1f5ddd54c5305cc89c29dca53f3da83" title="Registers a CoreFoundation object so that it is released once the operation ends, and returns it unch..." alt="" coords="604,19,801,64"/>
-<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="118,243,139,207,170,162,210,119,257,84,297,66,339,52,426,34,511,27,590,29,585,31,511,32,427,39,341,57,299,71,260,89,213,123,174,166,144,209,123,245"/>
-<area shape="rect" id="Node000015" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="581,412,823,457"/>
-<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="128,287,184,343,220,370,260,392,336,417,415,432,494,439,568,443,563,444,493,445,414,437,334,422,258,397,217,375,180,347,128,292"/>
-<area shape="rect" id="Node000018" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#abc2012b219cf69c58080a847b002364f" title="Runs a task, then releases every tracked CoreFoundation object." alt="" coords="263,499,514,544"/>
-<area shape="poly" id="edge23_Node000001_Node000018" title=" " alt="" coords="125,287,182,360,220,402,260,441,295,467,332,491,327,491,292,471,257,445,216,405,178,363,124,292"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a8b520604446cb2e7eb0b1ced98fee694" title="Allocates a segment holding the encoded data followed by a NUL terminator (one zero byte,..." alt="" coords="908,268,1126,329"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="809,251,895,272,890,272,809,256"/>
-<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="1511,303,1760,348"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="832,219,965,214,1123,216,1294,227,1380,238,1464,253,1523,271,1579,296,1574,296,1521,276,1462,259,1379,244,1294,233,1123,221,965,220,833,224"/>
-<area shape="rect" id="Node000007" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6efa2e82d226ff809cd2c710ae625175" title="Checks that a CoreFoundation creation function returned an object." alt="" coords="886,79,1148,124"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="740,205,807,169,885,134,909,128,904,130,887,138,809,174,743,210"/>
-<area shape="rect" id="Node000009" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a616807be3fb16da61f893b8344accd6d" title="Overwrites the specified memory segment with zeros to ensure security." alt="" coords="911,148,1123,193"/>
-<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="822,205,898,193,893,195,824,210"/>
-<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ab5fc6149020bf8167eb403a5c6418371" title="Validates the arguments shared by the allocation helpers, then encodes the characters." alt="" coords="1196,268,1463,313"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1126,293,1183,294,1178,295,1127,298"/>
-<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="1231,338,1428,382"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1126,317,1218,338,1213,338,1126,323"/>
-<area shape="rect" id="Node000008" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="1205,79,1454,124"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1148,99,1192,101,1187,102,1149,104"/>
-<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="1120,145,1213,127,1208,128,1122,150"/>
-<area shape="rect" id="Node000011" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ad57b4ea9b41a70f21c2bbab678b31a99" title="Creates a CoreFoundation dictionary from the provided keys and values arrays." alt="" coords="566,88,838,133"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="514,115,553,115,548,117,516,119"/>
-<area shape="poly" id="edge12_Node000011_Node000006" title=" " alt="" coords="789,85,886,64,974,50,1051,34,1121,19,1185,7,1248,3,1314,9,1385,28,1464,64,1496,85,1524,111,1549,140,1570,172,1604,234,1625,290,1620,287,1599,236,1566,174,1545,144,1520,115,1493,89,1462,69,1383,33,1313,14,1248,8,1186,12,1122,24,1053,39,975,56,887,69,791,90"/>
-<area shape="poly" id="edge13_Node000011_Node000007" title=" " alt="" coords="838,104,873,105,868,106,839,109"/>
-<area shape="poly" id="edge16_Node000013_Node000006" title=" " alt="" coords="518,362,1148,389,1196,392,1330,402,1389,402,1462,392,1522,375,1575,356,1580,354,1524,380,1464,397,1389,407,1330,407,1195,397,1148,395,519,368"/>
-<area shape="poly" id="edge18_Node000014_Node000008" title=" " alt="" coords="801,41,964,48,1148,64,1209,75,1204,76,1147,69,964,53,802,46"/>
-<area shape="rect" id="Node000016" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="908,404,1126,465"/>
-<area shape="poly" id="edge20_Node000015_Node000016" title=" " alt="" coords="824,432,895,434,890,435,824,437"/>
-<area shape="rect" id="Node000017" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="888,490,1146,534"/>
-<area shape="poly" id="edge22_Node000015_Node000017" title=" " alt="" coords="797,455,911,485,906,485,796,460"/>
-<area shape="poly" id="edge21_Node000016_Node000005" title=" " alt="" coords="1126,406,1215,387,1220,386,1127,411"/>
-<area shape="rect" id="Node000019" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a58a9f6410cb39c3bfe6324c2f59e7d6e" title="Releases the tracked CoreFoundation objects (CFRelease), whatever happened before." alt="" coords="902,559,1132,604"/>
-<area shape="poly" id="edge24_Node000018_Node000019" title=" " alt="" coords="514,521,670,529,839,544,899,556,894,556,838,549,669,534,514,526"/>
-<area shape="rect" id="Node000021" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a9168b579931420db1b02bca64a9508a1" title="Releases the tracked CoreFoundation objects after a failed operation without hiding that failure: if ..." alt="" coords="572,559,832,604"/>
-<area shape="poly" id="edge27_Node000018_Node000021" title=" " alt="" coords="509,542,570,556,564,555,508,547"/>
-<area shape="rect" id="Node000020" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a0a36af77c25803c7d3e3d3d03e97267d" title="Calls CFRelease to release a CoreFoundation object." alt="" coords="1215,508,1444,553"/>
-<area shape="poly" id="edge25_Node000019_Node000020" title=" " alt="" coords="1132,560,1197,552,1203,551,1133,565"/>
-<area shape="poly" id="edge26_Node000020_Node000006" title=" " alt="" coords="1363,505,1586,357,1591,356,1365,510"/>
-<area shape="poly" id="edge28_Node000021_Node000019" title=" " alt="" coords="832,579,890,581,884,581,832,584"/>
+<area shape="rect" id="Node000001" title="Deletes a secret from the native credential store." alt="" coords="5,453,211,498"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a108983ebcd0c69ea5642ae5de4378355" title="Creates a CoreFoundation string from the given character data (CoreFoundation copies it)." alt="" coords="572,296,832,341"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="135,451,190,413,223,394,258,379,333,355,410,339,486,328,559,322,555,324,487,333,411,344,334,361,260,383,225,399,193,417,139,455"/>
+<area shape="rect" id="Node000010" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6f52ac10be449e6bda08f49be626f920" title="Builds the query identifying one Keychain item: class (generic password), service (namespace) and acc..." alt="" coords="262,393,515,438"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="210,451,269,440,264,443,212,456"/>
+<area shape="rect" id="Node000012" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ab43a15d6bc56591c9709e27f07a5ef99" title="Builds the exception reporting a failed Keychain call." alt="" coords="263,652,514,697"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="125,496,179,567,217,605,260,637,271,645,266,645,257,642,214,609,175,570,123,501"/>
+<area shape="rect" id="Node000013" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#aec520c2187264c5522bed17f2741a0bb" title="Calls SecItemDelete to remove the Keychain items matching a query." alt="" coords="259,513,518,558"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="211,495,269,509,264,511,212,500"/>
+<area shape="rect" id="Node000014" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ae1f5ddd54c5305cc89c29dca53f3da83" title="Registers a CoreFoundation object so that it is released once the operation ends, and returns it unch..." alt="" coords="604,465,801,510"/>
+<area shape="poly" id="edge17_Node000001_Node000014" title=" " alt="" coords="211,475,589,483,586,488,211,480"/>
+<area shape="rect" id="Node000015" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="581,83,823,127"/>
+<area shape="poly" id="edge19_Node000001_Node000015" title=" " alt="" coords="128,451,184,395,257,334,355,271,456,214,634,132,630,136,459,219,358,275,260,338,187,399,132,454"/>
+<area shape="rect" id="Node000019" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#abc2012b219cf69c58080a847b002364f" title="Runs a task, then releases every tracked CoreFoundation object." alt="" coords="263,583,514,627"/>
+<area shape="poly" id="edge24_Node000001_Node000019" title=" " alt="" coords="139,496,195,533,260,568,278,577,273,577,258,573,192,537,139,501"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a8b520604446cb2e7eb0b1ced98fee694" title="Allocates a segment holding the encoded data followed by a NUL terminator (one zero byte,..." alt="" coords="908,160,1126,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="754,293,885,237,920,226,915,228,887,242,756,298"/>
+<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3c9c2acbea6beb942649b879c6c0cd3b" title="Converts a Throwable raised by a native method handle invocation (which is declared to throw Throwabl..." alt="" coords="1511,476,1760,521"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="805,293,886,281,1052,266,1121,262,1185,264,1247,272,1312,288,1383,314,1464,351,1506,375,1545,405,1607,465,1602,464,1541,409,1503,380,1462,355,1381,319,1311,293,1246,277,1184,269,1121,267,1053,271,887,286,807,298"/>
+<area shape="rect" id="Node000007" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a6efa2e82d226ff809cd2c710ae625175" title="Checks that a CoreFoundation creation function returned an object." alt="" coords="886,365,1148,410"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="807,339,900,361,895,362,807,344"/>
+<area shape="rect" id="Node000009" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a616807be3fb16da61f893b8344accd6d" title="Overwrites the specified memory segment with zeros to ensure security." alt="" coords="911,296,1123,341"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="832,316,898,318,893,319,833,321"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ab5fc6149020bf8167eb403a5c6418371" title="Validates the arguments shared by the allocation helpers, then encodes the characters." alt="" coords="1196,168,1463,213"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1126,188,1183,190,1178,191,1127,193"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="1231,91,1428,135"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1125,161,1224,139,1219,141,1127,166"/>
+<area shape="rect" id="Node000008" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ad21470e33ea4681a9ae09cac4404ee39" title="Tells whether a native pointer is null." alt="" coords="1205,365,1454,410"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="1148,385,1192,387,1187,388,1149,390"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="1121,339,1213,361,1208,362,1121,344"/>
+<area shape="rect" id="Node000011" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ad57b4ea9b41a70f21c2bbab678b31a99" title="Creates a CoreFoundation dictionary from the provided keys and values arrays." alt="" coords="566,393,838,438"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="515,413,553,415,548,416,516,418"/>
+<area shape="poly" id="edge12_Node000011_Node000006" title=" " alt="" coords="839,425,1498,485,1493,487,839,430"/>
+<area shape="poly" id="edge13_Node000011_Node000007" title=" " alt="" coords="838,401,873,400,868,401,839,406"/>
+<area shape="poly" id="edge16_Node000013_Node000006" title=" " alt="" coords="518,529,838,520,1498,502,1493,504,838,525,519,535"/>
+<area shape="poly" id="edge18_Node000014_Node000008" title=" " alt="" coords="801,472,1147,420,1201,413,1195,414,1148,425,802,477"/>
+<area shape="rect" id="Node000016" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="908,74,1126,136"/>
+<area shape="poly" id="edge20_Node000015_Node000016" title=" " alt="" coords="823,102,895,104,890,106,824,108"/>
+<area shape="rect" id="Node000017" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="888,5,1146,50"/>
+<area shape="poly" id="edge22_Node000015_Node000017" title=" " alt="" coords="795,80,911,53,906,55,797,84"/>
+<area shape="poly" id="edge21_Node000016_Node000005" title=" " alt="" coords="1126,105,1218,109,1213,111,1127,110"/>
+<area shape="rect" id="Node000018" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a7900e0830dfb43299d3dfb840e55711c" title="Checks that a character array contains no NUL (&#39;\0&#39;) character." alt="" coords="1202,5,1456,50"/>
+<area shape="poly" id="edge23_Node000017_Node000018" title=" " alt="" coords="1145,25,1189,27,1184,28,1147,30"/>
+<area shape="rect" id="Node000020" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a58a9f6410cb39c3bfe6324c2f59e7d6e" title="Releases the tracked CoreFoundation objects (CFRelease), whatever happened before." alt="" coords="902,587,1132,631"/>
+<area shape="poly" id="edge25_Node000019_Node000020" title=" " alt="" coords="514,603,890,607,885,609,515,608"/>
+<area shape="rect" id="Node000022" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a9168b579931420db1b02bca64a9508a1" title="Releases the tracked CoreFoundation objects after a failed operation without hiding that failure: if ..." alt="" coords="572,641,832,686"/>
+<area shape="poly" id="edge28_Node000019_Node000022" title=" " alt="" coords="511,625,567,638,562,638,511,631"/>
+<area shape="rect" id="Node000021" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a0a36af77c25803c7d3e3d3d03e97267d" title="Calls CFRelease to release a CoreFoundation object." alt="" coords="1215,587,1444,631"/>
+<area shape="poly" id="edge26_Node000020_Node000021" title=" " alt="" coords="1132,606,1202,609,1197,609,1132,612"/>
+<area shape="poly" id="edge27_Node000021_Node000006" title=" " alt="" coords="1407,583,1462,565,1564,528,1569,527,1464,570,1409,589"/>
+<area shape="poly" id="edge29_Node000022_Node000020" title=" " alt="" coords="832,638,884,632,890,631,833,644"/>
 </map>

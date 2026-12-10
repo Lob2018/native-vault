@@ -1,8 +1,25 @@
 # Changelog
 
 
-## Unreleased - 2026-12-09
+## Unreleased - 2026-12-10
 
+
+♻️ refactor AbstractVaultStrategy, LinuxKeyringStrategy, NativeVaultITest, AbstractVaultStrategyBoundaryITest: Reject NUL characters uniformly across vault inputs
+- AbstractVaultStrategy:
+  - Add validateSecret(char[]) checking null, empty, NUL characters, and platform byte limits.
+  - Extract private static rejectNulChar(char[], String) and use it in validateName and validateSecret.
+  - Update Javadoc for validateName and rejectNulChar.
+- LinuxKeyringStrategy:
+  - Pass &quot;Schema&quot; instead of &quot;Schema name&quot; to validateName in constructor and buildLabel.
+  - Update Javadoc for constructor and buildLabel.
+- NativeVaultITest:
+  - Add givenNulInNamespaceKeyOrSecret_whenUsed_thenThrowException testing single and middle NUL characters in namespace, key, and secret.
+- AbstractVaultStrategyBoundaryITest:
+  - Add DEFAULT_NAMESPACE, namespaceCopy(), wipe(char[]...), and createPlatformStrategy().
+  - Add NUL validation tests for name, key, and secret and wipe sensitive char arrays in finally blocks.
+- Tests pass.
+
+([a0ce6a1c2dfb1a9](https://github.com/Lob2018/native-vault/commit/a0ce6a1c2dfb1a94f0fa50f7784ef250658c61c0))
 
 🔧 chore pom.xml: Bump project version to 0.1.1
 

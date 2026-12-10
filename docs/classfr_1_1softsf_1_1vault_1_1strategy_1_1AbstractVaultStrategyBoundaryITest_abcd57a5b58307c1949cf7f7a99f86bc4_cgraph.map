@@ -1,0 +1,7 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.createPlatformStrategy" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.createPlatformStrategy">
+<area shape="rect" id="Node000001" title="Creates a concrete strategy matching the current operating system." alt="" coords="5,32,306,93"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#abf7c429d2a72ccbe9e8e44b9dede8865" title="Creates a fresh copy of the default test namespace." alt="" coords="354,5,721,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="306,46,341,45,336,46,307,51"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881" title="Zero&#45;fills all non&#45;null character arrays passed in argument." alt="" coords="392,75,682,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="306,73,379,82,374,83,306,79"/>
+</map>

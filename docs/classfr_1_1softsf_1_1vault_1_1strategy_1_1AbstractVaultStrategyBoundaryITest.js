@@ -1,5 +1,6 @@
 var classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest =
 [
+    [ "createPlatformStrategy", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#abcd57a5b58307c1949cf7f7a99f86bc4", null ],
     [ "givenArenaAndData_whenAllocateSegmentOrTerminated_thenPopulateExpectedBytes", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a01a1e119c33d4c27ef57984f7aad89fd", null ],
     [ "givenBuffersAndArrays_whenZeroFillOrWipe_thenClearContents", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a6b84dd157a88db69acbc751749da6958", null ],
     [ "givenExceedingMaxKeySize_whenSetSecret_thenThrowException", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a77e61f75df15e90607a5133006da77bb", null ],
@@ -10,11 +11,15 @@ var classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest
     [ "givenMaxExactValidKeyAndSecret_whenSetSecret_thenSuccess", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#afb40adee16f118cb4dd872dccb014ef3", null ],
     [ "givenMemorySegments_whenIsNullPointer_thenReturnExpectedResult", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#abb570a328a5dee57282980da7e9aba16", null ],
     [ "givenNamespaceAndKey_whenConcatNamespaceAndKey_thenCombineOrThrow", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#ab7d9cb4f0efd38878f6a678f8744a012", null ],
+    [ "givenNulSecret_whenValidateSecret_thenThrowIllegalArgumentException", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a0dfbd2970fd971b395b64a354d584091", null ],
     [ "givenOversizedSecret_whenSetSecret_thenThrowNativeVaultException", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a78e452db8bd7c5238350595bd8b619bf", null ],
     [ "givenThrowable_whenNativeFailure_thenWrapOrRethrowError", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a8072363426d8bbf6034b9456af4aad63", null ],
     [ "givenValidOrNullInput_whenDecodeToChars_thenDecodeOrThrow", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#aa58277d34a376d3e0bc01875d7408a03", null ],
+    [ "namespaceCopy", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#abf7c429d2a72ccbe9e8e44b9dede8865", null ],
     [ "setUp", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a2f14cc5b2618446f4b3a83c7ccb09ded", null ],
     [ "tearDown", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#aa3b629cd2433369ee6a7e60b7778f2f9", null ],
+    [ "wipe", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881", null ],
+    [ "DEFAULT_NAMESPACE", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a6b83f460a10e6d24883b0df726f33eeb", null ],
     [ "IS_MAC", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a800d7d4fe8b8032ffa01648e642ab4da", null ],
     [ "IS_WINDOWS", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#afc472deb5f4079f6d46841ababfbb4be", null ],
     [ "maxKey", "classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#abc44cdea7923bcb94d0d7a2a41ccc47a", null ],

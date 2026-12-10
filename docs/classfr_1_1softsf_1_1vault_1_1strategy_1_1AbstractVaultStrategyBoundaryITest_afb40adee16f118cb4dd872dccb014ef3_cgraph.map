@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenMaxExactValidKeyAndSecret_whenSetSecret_thenSuccess" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenMaxExactValidKeyAndSecret_whenSetSecret_thenSuccess">
+<area shape="rect" id="Node000001" title="Tests boundary conditions for maximum exact valid key and secret sizes across platforms." alt="" coords="5,5,317,84"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881" title="Zero&#45;fills all non&#45;null character arrays passed in argument." alt="" coords="365,22,655,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="317,42,352,44,347,45,317,47"/>
+</map>

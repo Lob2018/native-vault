@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenExceedingMaxSecretSize_whenSetSecret_thenThrowException" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenExceedingMaxSecretSize_whenSetSecret_thenThrowException">
+<area shape="rect" id="Node000001" title="Tests that exceeding the platform maximum secret boundary throws NativeVaultException." alt="" coords="5,5,301,84"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881" title="Zero&#45;fills all non&#45;null character arrays passed in argument." alt="" coords="349,22,639,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="301,42,336,44,331,45,301,47"/>
+</map>

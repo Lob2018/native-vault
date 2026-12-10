@@ -1,11 +1,15 @@
 <map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenInvalidKey_whenValidateKey_thenThrowIllegalArgumentException">
-<area shape="rect" id="Node000001" title="Tests key validation for null, empty, and NUL&#45;containing keys." alt="" coords="5,36,330,114"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="378,52,620,97"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="330,72,365,75,359,75,330,77"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="688,5,906,67"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="620,56,670,53,675,52,621,62"/>
-<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="668,91,925,136"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="621,88,655,95,650,95,621,93"/>
-<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="973,14,1170,58"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="906,34,960,36,955,36,906,39"/>
+<area shape="rect" id="Node000001" title="Tests key validation for null, empty, and single or middle NUL&#45;containing keys." alt="" coords="5,70,330,149"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a11400ec3200645dfc2fe1bbaa9cff623" title="Validates the key constraints." alt="" coords="402,52,644,97"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="330,91,389,88,384,89,331,96"/>
+<area shape="rect" id="Node000007" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881" title="Zero&#45;fills all non&#45;null character arrays passed in argument." alt="" coords="378,122,668,166"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="330,123,365,128,360,129,330,128"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a38730ba2f94b64a08b4a555ed12ac3aa" title="Validates data array size constraints against a specified byte limit." alt="" coords="736,5,954,67"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="644,58,723,51,718,51,645,63"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a3b7e6fdb046256fa9167e387cddf405a" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="716,91,973,136"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="644,87,703,96,698,96,644,92"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="1050,14,1247,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="954,34,1037,36,1032,36,954,39"/>
+<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a7900e0830dfb43299d3dfb840e55711c" title="Checks that a character array contains no NUL (&#39;\0&#39;) character." alt="" coords="1021,91,1276,136"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="974,111,1008,113,1003,114,974,116"/>
 </map>

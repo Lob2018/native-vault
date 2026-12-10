@@ -1,0 +1,5 @@
+<map id="fr.softsf.vault.strategy.AbstractVaultStrategy.validateName" name="fr.softsf.vault.strategy.AbstractVaultStrategy.validateName">
+<area shape="rect" id="Node000001" title="Validates a name (namespace, schema name or key): not null, not empty, no NUL character." alt="" coords="5,5,263,50"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a7900e0830dfb43299d3dfb840e55711c" title="Checks that a character array contains no NUL (&#39;\0&#39;) character." alt="" coords="311,5,565,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="263,25,298,28,292,28,263,30"/>
+</map>

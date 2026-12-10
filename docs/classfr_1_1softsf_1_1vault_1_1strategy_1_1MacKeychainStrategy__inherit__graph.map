@@ -1,11 +1,11 @@
 <map id="fr.softsf.vault.strategy.MacKeychainStrategy" name="fr.softsf.vault.strategy.MacKeychainStrategy">
-<area shape="rect" id="Node000001" title="macOS Keychain implementation of the VaultStrategy interface utilizing the FFM API with proper CoreFo..." alt="" coords="314,2378,590,3739"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html" title="Sealed polymorphic strategy interface defining OS&#45;native credential store contracts using character a..." alt="" coords="318,1155,586,2330"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,2342,455,2379,449,2378,452,2348"/>
+<area shape="rect" id="Node000001" title="macOS Keychain implementation of the VaultStrategy interface utilizing the FFM API with proper CoreFo..." alt="" coords="314,2418,590,3778"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html" title="Sealed polymorphic strategy interface defining OS&#45;native credential store contracts using character a..." alt="" coords="318,1155,586,2370"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,2382,455,2418,449,2417,452,2387"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,511,288,601"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="162,613,320,1220,315,1220,162,618"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="161,612,320,1230,315,1231,161,618"/>
 <area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html" title="Linux Keyring implementation of the VaultStrategy interface utilizing the FFM API with GError reporti..." alt="" coords="312,11,592,1101"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="452,1113,455,1155,449,1155,452,1119"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="452,1113,455,1155,449,1155,452,1118"/>
 <area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1WindowsCredentialManagerStrategy.html" title="Windows Credential Manager implementation of the VaultStrategy interface utilizing the FFM API with N..." alt="" coords="616,5,936,1107"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="621,1124,589,1251,584,1249,622,1118"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="624,1123,589,1262,584,1261,625,1118"/>
 </map>

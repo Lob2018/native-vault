@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 602;
+var viewWidth = 646;
 var viewHeight = 106;
 var sectionId = 'dynsection-7';
 </script>
@@ -108,9 +108,9 @@ var sectionId = 'dynsection-7';
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" target="_top" xlink:title="Overwrites the whole backing array of a heap byte buffer with zeros.">
-<polygon fill="white" stroke="#666666" points="594,-91.5 446.75,-91.5 446.75,-58 594,-58 594,-91.5"/>
-<text xml:space="preserve" text-anchor="start" x="454.75" y="-78" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
-<text xml:space="preserve" text-anchor="middle" x="520.38" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.wipe</text>
+<polygon fill="white" stroke="#666666" points="615.75,-91.5 468.5,-91.5 468.5,-58 615.75,-58 615.75,-91.5"/>
+<text xml:space="preserve" text-anchor="start" x="476.5" y="-78" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="542.12" y="-65.25" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.wipe</text>
 </a>
 </g>
 </g>
@@ -118,8 +118,27 @@ var sectionId = 'dynsection-7';
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M396.51,-74.75C409.11,-74.75 422.15,-74.75 434.82,-74.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="434.81,-78.25 444.81,-74.75 434.81,-71.25 434.81,-78.25"/>
+<path fill="none" stroke="#63b8ff" d="M396.48,-74.75C416.04,-74.75 436.98,-74.75 456.68,-74.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="456.6,-78.25 466.6,-74.75 456.6,-71.25 456.6,-78.25"/>
+</a>
+</g>
+</g>
+<!-- Node5 -->
+<g id="Node000005" class="node">
+<title>Node5</title>
+<g id="a_Node000005"><a xlink:href="classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a7900e0830dfb43299d3dfb840e55711c" target="_top" xlink:title="Checks that a character array contains no NUL (&#39;\0&#39;) character.">
+<polygon fill="white" stroke="#666666" points="637.5,-33.5 446.75,-33.5 446.75,0 637.5,0 637.5,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="454.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">fr.softsf.vault.strategy.</text>
+<text xml:space="preserve" text-anchor="middle" x="542.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">AbstractVaultStrategy.rejectNulChar</text>
+</a>
+</g>
+</g>
+<!-- Node4&#45;&gt;Node5 -->
+<g id="edge4_Node000004_Node000005" class="edge">
+<title>Node4&#45;&gt;Node5</title>
+<g id="a_edge4_Node000004_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M411.04,-16.75C418.97,-16.75 427.01,-16.75 435.01,-16.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="434.75,-20.25 444.75,-16.75 434.75,-13.25 434.75,-20.25"/>
 </a>
 </g>
 </g>

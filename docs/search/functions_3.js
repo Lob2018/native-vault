@@ -9,6 +9,7 @@ var searchData=
   ['createcfdata_6',['createCFData',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a651a6b67eaf4c37e063b540121152710',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
   ['createcfstring_7',['createCFString',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#a108983ebcd0c69ea5642ae5de4378355',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
   ['createdictionary_8',['createDictionary',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1MacKeychainStrategy.html#ad57b4ea9b41a70f21c2bbab678b31a99',1,'fr::softsf::vault::strategy::MacKeychainStrategy']]],
-  ['crossplatformvaultloader_9',['CrossPlatformVaultLoader',['../classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#a9aece8767ab7dd74c519215fc0fa079c',1,'fr::softsf::vault::internal::CrossPlatformVaultLoader']]],
-  ['cstringlength_10',['cStringLength',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a3dd9f8b408dc38eceb329630b39fca6e',1,'fr::softsf::vault::strategy::LinuxKeyringStrategy']]]
+  ['createplatformstrategy_9',['createPlatformStrategy',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#abcd57a5b58307c1949cf7f7a99f86bc4',1,'fr::softsf::vault::strategy::AbstractVaultStrategyBoundaryITest']]],
+  ['crossplatformvaultloader_10',['CrossPlatformVaultLoader',['../classfr_1_1softsf_1_1vault_1_1internal_1_1CrossPlatformVaultLoader.html#a9aece8767ab7dd74c519215fc0fa079c',1,'fr::softsf::vault::internal::CrossPlatformVaultLoader']]],
+  ['cstringlength_11',['cStringLength',['../classfr_1_1softsf_1_1vault_1_1strategy_1_1LinuxKeyringStrategy.html#a3dd9f8b408dc38eceb329630b39fca6e',1,'fr::softsf::vault::strategy::LinuxKeyringStrategy']]]
 ];

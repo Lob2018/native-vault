@@ -1,13 +1,15 @@
 <map id="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenArenaAndData_whenAllocateSegmentOrTerminated_thenPopulateExpectedBytes" name="fr.softsf.vault.strategy.AbstractVaultStrategyBoundaryITest.givenArenaAndData_whenAllocateSegmentOrTerminated_thenPopulateExpectedBytes">
-<area shape="rect" id="Node000001" title="Tests segment allocation and NUL&#45;terminated segment allocation for UTF&#45;8 and UTF&#45;16LE." alt="" coords="5,40,362,118"/>
-<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a0a11bb7d7cca89f8ff9a55bcdbad689e" title="Allocates and populates a memory segment for the given character data." alt="" coords="410,5,627,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="362,53,397,51,392,52,363,59"/>
-<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a8b520604446cb2e7eb0b1ced98fee694" title="Allocates a segment holding the encoded data followed by a NUL terminator (one zero byte,..." alt="" coords="410,91,627,152"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="362,99,397,106,391,106,362,104"/>
-<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ab5fc6149020bf8167eb403a5c6418371" title="Validates the arguments shared by the allocation helpers, then encodes the characters." alt="" coords="675,18,942,62"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="627,35,662,38,657,38,628,40"/>
-<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="710,91,907,136"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="628,63,710,87,705,87,627,68"/>
-<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="627,88,709,68,714,67,628,94"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="627,116,698,117,692,117,628,121"/>
+<area shape="rect" id="Node000001" title="Tests segment allocation and NUL&#45;terminated segment allocation for UTF&#45;8 and UTF&#45;16LE." alt="" coords="5,82,362,161"/>
+<area shape="rect" id="Node000002" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a0a11bb7d7cca89f8ff9a55bcdbad689e" title="Allocates and populates a memory segment for the given character data." alt="" coords="446,91,664,152"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="362,119,433,121,428,122,362,124"/>
+<area shape="rect" id="Node000005" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#a8b520604446cb2e7eb0b1ced98fee694" title="Allocates a segment holding the encoded data followed by a NUL terminator (one zero byte,..." alt="" coords="446,5,664,67"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="357,79,433,64,428,65,358,84"/>
+<area shape="rect" id="Node000006" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategyBoundaryITest.html#a4d2f58002f99bf45328e9d80e7d14881" title="Zero&#45;fills all non&#45;null character arrays passed in argument." alt="" coords="410,176,700,221"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="362,156,432,173,427,173,362,161"/>
+<area shape="rect" id="Node000003" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#ab5fc6149020bf8167eb403a5c6418371" title="Validates the arguments shared by the allocation helpers, then encodes the characters." alt="" coords="748,18,1015,62"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="664,92,772,67,777,66,665,97"/>
+<area shape="rect" id="Node000004" href="$classfr_1_1softsf_1_1vault_1_1strategy_1_1AbstractVaultStrategy.html#adfa4ab1ab18b7ea2fc66160e06b6148d" title="Overwrites the whole backing array of a heap byte buffer with zeros." alt="" coords="784,91,980,136"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="664,116,771,116,765,117,664,121"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="664,35,735,38,730,39,664,40"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="664,59,772,87,767,87,664,65"/>
 </map>
